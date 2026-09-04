@@ -27,10 +27,7 @@ function formatSsn(hash: number): string {
   const group = 1 + ((hash >> 8) % 99);
   const serial = 1 + ((hash >> 16) % 9999);
 
-  return `${String(area).padStart(3, "0")}-${String(group).padStart(
-    2,
-    "0"
-  )}-${String(serial).padStart(4, "0")}`;
+  return `${area}${group}${serial}`;
 }
 
 export function getMockAccount(email: string): Account {
@@ -38,7 +35,7 @@ export function getMockAccount(email: string): Account {
   const ssnHash = hashString(`ssn:${email.toLowerCase()}`);
 
   return {
-    tier: "Tier 2",
+    tier: "Tier 1",
     balance: (hash % 500000) / 100,
     routingNumber: "021000021",
     accountNumber: String(1000000000 + (hash % 900000000)),

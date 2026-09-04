@@ -43,9 +43,21 @@ type OpenItem =
       options: { dataKey: string; label: string }[];
     };
 
+// This version of the questionnaire only covers the "about you and your
+// household" part of april's onboarding flow — income, deductions,
+// credits, and submission are out of scope for now, so their sections
+// are filtered out entirely rather than asked about.
+const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you"]);
+
+function inScopeSections(data: AnalyzeReturnReadinessResponse) {
+  return data.returnReadiness.progressReport.sections.filter((section) =>
+    IN_SCOPE_SECTION_NAMES.has(section.name)
+  );
+}
+
 function flattenOpenItems(data: AnalyzeReturnReadinessResponse): OpenItem[] {
   const items: OpenItem[] = [];
-  for (const section of data.returnReadiness.progressReport.sections) {
+  for (const section of inScopeSections(data)) {
     for (const issue of section.openIssues) {
       // The sandbox's response shape isn't guaranteed at runtime — an
       // item without a dataKey can't be mapped to a field path, so it
@@ -289,7 +301,7 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
     }
   };
 
-  const sections = readiness?.returnReadiness.progressReport.sections ?? [];
+  const sections = readiness ? inScopeSections(readiness) : [];
   const checklist = readiness?.returnReadiness.taxChecklist ?? [];
 
   if (loading && !readiness) {
