@@ -11,6 +11,7 @@ import {
   updateStoredDocument,
   type StoredDocument,
 } from "../lib/documentStore";
+import { DocumentsIcon } from "./Icons";
 
 interface DocumentsTabProps {
   email: string;
@@ -78,14 +79,20 @@ const DocumentsTab = ({ email }: DocumentsTabProps) => {
 
   return (
     <div className="home__documents">
-      <input
-        type="file"
-        onChange={handleFileSelected}
-        className="home__file-input"
-      />
+      <div className="card documents__upload">
+        <div className="documents__upload-copy">
+          <h3>Upload a tax document</h3>
+          <p>W-2s, 1099s, and other supporting documents</p>
+        </div>
+        <input
+          type="file"
+          onChange={handleFileSelected}
+          className="home__file-input"
+        />
+      </div>
 
       {pendingFile && (
-        <div className="home__upload-prompt">
+        <div className="card home__upload-prompt">
           <p className="home__upload-filename">{pendingFile.name}</p>
           <label className="home__upload-label" htmlFor="documentType">
             What kind of document is this?
@@ -122,11 +129,12 @@ const DocumentsTab = ({ email }: DocumentsTabProps) => {
       )}
 
       {documents.length > 0 && (
-        <ul className="home__document-list">
+        <ul className="card home__document-list">
           {documents.map((doc) => (
             <li key={doc.id} className="home__document-row">
+              <DocumentsIcon className="home__document-icon" />
               <span className="home__document-name">
-                {doc.name}
+                <span>{doc.name}</span>
                 <span className="home__document-type">
                   {DOCUMENT_TYPE_LABELS[doc.documentType]}
                 </span>

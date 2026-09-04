@@ -33,6 +33,7 @@ function App() {
   const [userAuthStatus, setUserAuthStatus] = useState<UserAuthStatus>(
     "pending"
   );
+  const [userAuthError, setUserAuthError] = useState<string | null>(null);
   const [userAuthCode, setUserAuthCode] = useState<string | null>(null);
   const [showApril, setShowApril] = useState(false);
 
@@ -41,6 +42,7 @@ function App() {
 
   const refreshUserAuth = async (userEmail: string): Promise<boolean> => {
     setUserAuthStatus("pending");
+    setUserAuthError(null);
     try {
       const { userAuthCode: code } = await authorizeUser(userEmail);
       setUserAuthCode(code);
@@ -56,6 +58,7 @@ function App() {
       return true;
     } catch (err) {
       console.error("User authorization failed", err);
+      setUserAuthError(err instanceof Error ? err.message : String(err));
       setUserAuthStatus("error");
       return false;
     }
@@ -68,6 +71,17 @@ function App() {
         console.error("Partner authorization failed", err);
         setAuthStatus("error");
       });
+  }, []);
+
+  // Restore the logged-in user on page load/reload so the session
+  // persists rather than always dropping back to the login page.
+  useEffect(() => {
+    const storedEmail = localStorage.getItem("april_user_email");
+    if (storedEmail) {
+      setEmail(storedEmail);
+      refreshUserAuth(storedEmail);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Every 14 minutes, re-authorize the partner and (if logged in) the
@@ -150,6 +164,7 @@ function App() {
     setEmail(null);
     setUserAuthCode(null);
     setUserAuthStatus("pending");
+    setUserAuthError(null);
     setShowApril(false);
   };
 
@@ -162,7 +177,7 @@ function App() {
   if (authStatus === "pending") {
     return (
       <div className="landing">
-        <p>Loading…</p>
+        <p className="landing__loading">Loading…</p>
       </div>
     );
   }
@@ -170,7 +185,11 @@ function App() {
   if (authStatus === "error") {
     return (
       <div className="landing">
-        <p>Something went wrong. Please try again later.</p>
+        <div className="landing__card">
+          <p className="landing__error">
+            Something went wrong. Please try again later.
+          </p>
+        </div>
       </div>
     );
   }
@@ -194,7 +213,8 @@ function App() {
         isFilingReady={userAuthStatus === "ready"}
         error={
           userAuthStatus === "error"
-            ? "Something went wrong setting up your account. Please try logging in again."
+            ? userAuthError ??
+              "Something went wrong setting up your account. Please try logging in again."
             : null
         }
       />

@@ -1,0 +1,437 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  analyzeReturnReadiness,
+  submitReadinessAnswer,
+  submitReadinessAnswers,
+  type AnalyzeReturnReadinessResponse,
+} from "../lib/aprilApi";
+import {
+  getStoredAnswers,
+  recordAnsweredQuestion,
+  type AnsweredQuestion,
+} from "../lib/questionnaireStore";
+
+interface TaxQuestionnaireTabProps {
+  email: string;
+}
+
+type OpenItem =
+  | {
+      kind: "issue";
+      sectionName: string;
+      dataKey: string;
+      prefill: string;
+      helperText: string;
+    }
+  | {
+      kind: "requirement";
+      sectionName: string;
+      dataKey: string;
+      questionText: string;
+      options: unknown[];
+      helperText: string | null;
+    }
+  | {
+      kind: "checkboxGroup";
+      sectionName: string;
+      // Composite identity (member dataKeys, joined) — there's no single
+      // field this question maps to, so it's used the same way a single
+      // dataKey is used elsewhere: as a React key, for the just-answered
+      // hide-list, and as the stored answer's identity.
+      dataKey: string;
+      questionText: string;
+      options: { dataKey: string; label: string }[];
+    };
+
+function flattenOpenItems(data: AnalyzeReturnReadinessResponse): OpenItem[] {
+  const items: OpenItem[] = [];
+  for (const section of data.returnReadiness.progressReport.sections) {
+    for (const issue of section.openIssues) {
+      // The sandbox's response shape isn't guaranteed at runtime — an
+      // item without a dataKey can't be mapped to a field path, so it
+      // can't be submitted. Skip it instead of showing an unanswerable
+      // question that crashes on submit.
+      if (!issue.dataKey) {
+        console.warn("Skipping open issue with no dataKey", issue);
+        continue;
+      }
+      items.push({
+        kind: "issue",
+        sectionName: section.name,
+        dataKey: issue.dataKey,
+        prefill: issue.observedValue ?? "",
+        helperText: issue.errorMessage,
+      });
+    }
+
+    // april represents a multi-select question (e.g. "How did you earn
+    // money in 2025?") as one requirement per checkbox: they share the
+    // same dataCollectionText, each names its own checkbox via
+    // optionLabel, and each has no dataCollectionOptions of its own
+    // (the "option" is the requirement itself). Group those into a
+    // single checkbox-group question instead of showing the same
+    // question text over and over, once per checkbox.
+    const checkboxGroups = new Map<string, { dataKey: string; label: string }[]>();
+    for (const req of section.openRequirements) {
+      if (!req.dataKey) {
+        console.warn("Skipping open requirement with no dataKey", req);
+        continue;
+      }
+      if (req.optionLabel && req.dataCollectionOptions.length === 0) {
+        const group = checkboxGroups.get(req.dataCollectionText) ?? [];
+        group.push({ dataKey: req.dataKey, label: req.optionLabel });
+        checkboxGroups.set(req.dataCollectionText, group);
+        continue;
+      }
+      items.push({
+        kind: "requirement",
+        sectionName: section.name,
+        dataKey: req.dataKey,
+        questionText: req.dataCollectionText,
+        options: req.dataCollectionOptions,
+        helperText: req.metadata?.tooltip ?? req.metadata?.requiredText ?? null,
+      });
+    }
+    for (const [questionText, options] of checkboxGroups) {
+      items.push({
+        kind: "checkboxGroup",
+        sectionName: section.name,
+        dataKey: options
+          .map((o) => o.dataKey)
+          .sort()
+          .join("|"),
+        questionText,
+        options,
+      });
+    }
+  }
+  return items;
+}
+
+function humanizeDataKey(dataKey: string): string {
+  const last = dataKey.split(".").pop() ?? dataKey;
+  const spaced = last.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function optionValue(option: unknown): string {
+  if (typeof option === "string") return option;
+  if (option && typeof option === "object") {
+    const o = option as Record<string, unknown>;
+    return String(o.value ?? o.optionValue ?? o.label ?? "");
+  }
+  return String(option);
+}
+
+function optionLabel(option: unknown): string {
+  if (typeof option === "string") return option;
+  if (option && typeof option === "object") {
+    const o = option as Record<string, unknown>;
+    return String(o.label ?? o.optionLabel ?? o.value ?? "");
+  }
+  return String(option);
+}
+
+// A requirement's options count as a yes/no question when they're
+// exactly two values matching "yes"/"no" or "true"/"false"
+// (case-insensitive) — april's own options use either spelling
+// depending on the field (e.g. isHaveDependents uses "true"/"false").
+function isYesNoOptions(options: unknown[]): boolean {
+  if (options.length !== 2) return false;
+  const values = options.map((o) => optionValue(o).trim().toLowerCase());
+  const isYesNo = values.includes("yes") && values.includes("no");
+  const isTrueFalse = values.includes("true") && values.includes("false");
+  return isYesNo || isTrueFalse;
+}
+
+function answerToBoolean(answer: string): boolean {
+  return ["yes", "true"].includes(answer.trim().toLowerCase());
+}
+
+const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
+  const [readiness, setReadiness] = useState<AnalyzeReturnReadinessResponse | null>(
+    null
+  );
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
+  const [submitting, setSubmitting] = useState(false);
+  const [answeredQuestions, setAnsweredQuestions] = useState<AnsweredQuestion[]>(
+    () => getStoredAnswers(email)
+  );
+  // Dropped once analyzeReturnReadiness stops listing the dataKey — the
+  // sandbox's readiness recompute lags behind a data-in write, so a
+  // refetch right after submitting can still echo back the question the
+  // user just answered. Hiding it locally lets the UI move on right away.
+  const [justAnsweredKeys, setJustAnsweredKeys] = useState<Set<string>>(
+    new Set()
+  );
+  // Guards against overlapping loadReadiness() calls — e.g. StrictMode's
+  // double-invoked mount effect fires two GETs in flight at once, and
+  // without this, whichever happens to resolve last (not necessarily the
+  // one that was started last) wins and can silently swap the displayed
+  // question out from under the user.
+  const loadIdRef = useRef(0);
+
+  const applyReadinessData = (data: AnalyzeReturnReadinessResponse) => {
+    setReadiness(data);
+
+    // Once a dataKey drops out of the fetched open items, the backend
+    // has caught up — stop hiding it locally so it can resurface later
+    // (e.g. as a fresh issue) if it ever needs to.
+    const stillOpen = new Set(flattenOpenItems(data).map((item) => item.dataKey));
+    setJustAnsweredKeys((prev) => {
+      const next = new Set([...prev].filter((key) => stillOpen.has(key)));
+      return next.size === prev.size ? prev : next;
+    });
+  };
+
+  const loadReadiness = async () => {
+    const requestId = ++loadIdRef.current;
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await analyzeReturnReadiness();
+      if (loadIdRef.current !== requestId) return;
+      applyReadinessData(data);
+    } catch (err) {
+      if (loadIdRef.current !== requestId) return;
+      console.error("Fetching return readiness failed", err);
+      setError("Couldn't load your tax questionnaire. Please try again.");
+    } finally {
+      if (loadIdRef.current === requestId) setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadReadiness();
+  }, []);
+
+  const items = readiness
+    ? flattenOpenItems(readiness).filter((item) => !justAnsweredKeys.has(item.dataKey))
+    : [];
+  const current = items[0] ?? null;
+
+  useEffect(() => {
+    setAnswer(current?.kind === "issue" ? current.prefill : "");
+    setSelectedKeys(new Set());
+  }, [current?.dataKey]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!current) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      let freshReadiness: AnalyzeReturnReadinessResponse;
+      let entry: AnsweredQuestion;
+
+      if (current.kind === "checkboxGroup") {
+        // Every option needs an explicit answer — checked options are
+        // true, unchecked ones are false — written in a single request.
+        const answers: Record<string, boolean> = {};
+        for (const option of current.options) {
+          answers[option.dataKey] = selectedKeys.has(option.dataKey);
+        }
+        ({ readiness: freshReadiness } = await submitReadinessAnswers(answers));
+
+        const chosenLabels = current.options
+          .filter((option) => selectedKeys.has(option.dataKey))
+          .map((option) => option.label);
+        entry = {
+          dataKey: current.dataKey,
+          sectionName: current.sectionName,
+          questionText: current.questionText,
+          answer: chosenLabels.length > 0 ? chosenLabels.join(", ") : "None",
+          answeredAt: new Date().toISOString(),
+        };
+      } else {
+        const isYesNo =
+          current.kind === "requirement" && isYesNoOptions(current.options);
+        const valueToSubmit: string | boolean = isYesNo
+          ? answerToBoolean(answer)
+          : answer;
+
+        // submitReadinessAnswer always follows its data-in POST with a
+        // fresh analyzeReturnReadiness GET internally — apply that
+        // result directly instead of issuing a second, redundant GET.
+        ({ readiness: freshReadiness } = await submitReadinessAnswer(
+          current.dataKey,
+          valueToSubmit
+        ));
+
+        const selectedOption =
+          current.kind === "requirement"
+            ? current.options.find((o) => optionValue(o) === answer)
+            : undefined;
+        entry = {
+          dataKey: current.dataKey,
+          sectionName: current.sectionName,
+          questionText:
+            current.kind === "requirement"
+              ? current.questionText
+              : humanizeDataKey(current.dataKey),
+          answer: selectedOption ? optionLabel(selectedOption) : answer,
+          answeredAt: new Date().toISOString(),
+        };
+      }
+
+      setJustAnsweredKeys((prev) => new Set(prev).add(current.dataKey));
+      loadIdRef.current++; // supersede any loadReadiness() still in flight
+      applyReadinessData(freshReadiness);
+      setAnsweredQuestions(recordAnsweredQuestion(email, entry));
+    } catch (err) {
+      console.error("Submitting answer failed", err);
+      setError("Couldn't save your answer. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const sections = readiness?.returnReadiness.progressReport.sections ?? [];
+  const checklist = readiness?.returnReadiness.taxChecklist ?? [];
+
+  if (loading && !readiness) {
+    return <p className="questionnaire__loading">Loading your tax questionnaire…</p>;
+  }
+
+  return (
+    <div className="questionnaire">
+      {error && <p className="home__error">{error}</p>}
+
+      {sections.length > 0 && (
+        <div className="stat-grid">
+          {sections.map((section) => (
+            <div key={section.category} className="stat-card">
+              <div className="stat-card__label">{section.name}</div>
+              <div className="stat-card__value">
+                {section.isAllRequirementsInSectionComplete
+                  ? "Complete"
+                  : `${Math.round(section.progress * 100)}%`}
+              </div>
+              <div className="questionnaire__progress-track">
+                <div
+                  className="questionnaire__progress-fill"
+                  style={{ width: `${Math.round(section.progress * 100)}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {current && (
+        <form className="card questionnaire__question" onSubmit={handleSubmit}>
+          {current.kind === "issue" ? (
+            <>
+              <p className="questionnaire__section-label">{current.sectionName}</p>
+              <h3>Let's fix: {humanizeDataKey(current.dataKey)}</h3>
+              <p className="questionnaire__helper questionnaire__helper--error">
+                {current.helperText}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="questionnaire__section-label">{current.sectionName}</p>
+              <h3>{current.questionText}</h3>
+              {current.kind === "requirement" && current.helperText && (
+                <p className="questionnaire__helper">{current.helperText}</p>
+              )}
+            </>
+          )}
+
+          {current.kind === "checkboxGroup" ? (
+            <div className="questionnaire__checkbox-group">
+              {current.options.map((option) => (
+                <label key={option.dataKey} className="questionnaire__checkbox-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedKeys.has(option.dataKey)}
+                    onChange={(e) => {
+                      setSelectedKeys((prev) => {
+                        const next = new Set(prev);
+                        if (e.target.checked) next.add(option.dataKey);
+                        else next.delete(option.dataKey);
+                        return next;
+                      });
+                    }}
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+          ) : current.kind === "requirement" && current.options.length > 0 ? (
+            <select
+              className="home__settings-input"
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+            >
+              <option value="" disabled>
+                Choose an answer…
+              </option>
+              {current.options.map((option, i) => (
+                <option key={i} value={optionValue(option)}>
+                  {optionLabel(option)}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type="text"
+              className="home__settings-input"
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+              autoFocus
+            />
+          )}
+
+          <button
+            type="submit"
+            className="landing__cta questionnaire__submit"
+            disabled={submitting || (current.kind !== "checkboxGroup" && !answer)}
+          >
+            {submitting ? "Saving…" : "Save and continue"}
+          </button>
+        </form>
+      )}
+
+      {!loading && !current && sections.length > 0 && (
+        <div className="card questionnaire__done">
+          <h3>You're all set!</h3>
+          <p>Every open question has been answered.</p>
+        </div>
+      )}
+
+      {!loading && !current && answeredQuestions.length > 0 && (
+        <ul className="card home__document-list questionnaire__answers">
+          {answeredQuestions.map((entry) => (
+            <li key={entry.dataKey} className="home__document-row">
+              <span className="home__document-name">
+                <span>{entry.questionText}</span>
+                <span className="home__document-type">{entry.answer}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {checklist.length > 0 && (
+        <ul className="card home__document-list questionnaire__checklist">
+          {checklist.map((item) => (
+            <li key={item.name} className="home__document-row">
+              <span className="home__document-name">
+                <span>{item.name}</span>
+                <span className="home__document-type">
+                  {item.relevantDocumentTypes.join(", ") || "No documents required"}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default TaxQuestionnaireTab;

@@ -4,6 +4,8 @@ import {
   saveStoredSettings,
   type UserSettings,
 } from "../lib/settingsStore";
+import { invokeGlobalUserData } from "../lib/aprilApi";
+import { getMockAccount } from "../lib/mockAccount";
 
 interface SettingsTabProps {
   email: string;
@@ -14,6 +16,8 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
     getStoredSettings(email),
   );
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const updateField =
     (field: keyof UserSettings) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -21,95 +25,152 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
       setSaved(false);
     };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     saveStoredSettings(email, settings);
-    setSaved(true);
+
+    setSaving(true);
+    setError(null);
+    try {
+      const account = getMockAccount(email);
+      await invokeGlobalUserData({
+        userData: {
+          primary: {
+            basicInfo: {
+              firstName: settings.firstName,
+              middleName: settings.middleName ?? "",
+              lastName: settings.lastName,
+              birthDate: settings.birthday,
+              socialSecurityNumber: account.ssn,
+              homeAddress: {
+                country: "US",
+                state: settings.state,
+                city: settings.city,
+                addressLine1: settings.addressLine1,
+                addressLine2: settings.addressLine2,
+                zipCode: settings.zip,
+              },
+              phoneNumber: settings.phone,
+            },
+          },
+          filing: {
+            refundDepositMethod: "PARTNER_DIRECT_ACCOUNT",
+            refundBankAccount: {
+              accountNumber: account.accountNumber,
+              routingNumber: account.routingNumber,
+              accountType: "CHECKING",
+              isBusinessAccount: false,
+              isDebitEligible: true,
+            },
+          },
+        },
+      });
+      setSaved(true);
+    } catch (err) {
+      console.error("Syncing settings to april failed", err);
+      setError("Saved locally, but couldn't sync with april. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
-    <form className="home__settings" onSubmit={handleSubmit}>
-      <label className="home__settings-label" htmlFor="firstName">
-        First name
-      </label>
-      <input
-        id="firstName"
-        className="home__settings-input"
-        value={settings.firstName}
-        onChange={updateField("firstName")}
-        placeholder="Jane"
-      />
+    <form className="card home__settings" onSubmit={handleSubmit}>
+      <div className="home__settings-field">
+        <label className="home__settings-label" htmlFor="firstName">
+          First name
+        </label>
+        <input
+          id="firstName"
+          className="home__settings-input"
+          value={settings.firstName}
+          onChange={updateField("firstName")}
+          placeholder="Jane"
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="middleName">
-        Middle name
-      </label>
-      <input
-        id="middleName"
-        className="home__settings-input"
-        value={settings.middleName}
-        onChange={updateField("middleName")}
-        placeholder="M"
-      />
+      <div className="home__settings-field">
+        <label className="home__settings-label" htmlFor="middleName">
+          Middle name
+        </label>
+        <input
+          id="middleName"
+          className="home__settings-input"
+          value={settings.middleName}
+          onChange={updateField("middleName")}
+          placeholder="M"
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="lastName">
-        Last name
-      </label>
-      <input
-        id="lastName"
-        className="home__settings-input"
-        value={settings.lastName}
-        onChange={updateField("lastName")}
-        placeholder="Doe"
-      />
+      <div className="home__settings-field">
+        <label className="home__settings-label" htmlFor="lastName">
+          Last name
+        </label>
+        <input
+          id="lastName"
+          className="home__settings-input"
+          value={settings.lastName}
+          onChange={updateField("lastName")}
+          placeholder="Doe"
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="birthday">
-        Date of birth
-      </label>
-      <input
-        id="birthday"
-        type="date"
-        className="home__settings-input"
-        value={settings.birthday}
-        onChange={updateField("birthday")}
-      />
+      <div className="home__settings-field">
+        <label className="home__settings-label" htmlFor="birthday">
+          Date of birth
+        </label>
+        <input
+          id="birthday"
+          type="date"
+          className="home__settings-input"
+          value={settings.birthday}
+          onChange={updateField("birthday")}
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="phone">
-        Phone number
-      </label>
-      <input
-        id="phone"
-        type="tel"
-        className="home__settings-input"
-        value={settings.phone}
-        onChange={updateField("phone")}
-        maxLength={10}
-        placeholder="1234567890"
-      />
+      <div className="home__settings-field">
+        <label className="home__settings-label" htmlFor="phone">
+          Phone number
+        </label>
+        <input
+          id="phone"
+          type="tel"
+          className="home__settings-input"
+          value={settings.phone}
+          onChange={updateField("phone")}
+          maxLength={10}
+          placeholder="1234567890"
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="addressLine1">
-        Address line 1
-      </label>
-      <input
-        id="addressLine1"
-        className="home__settings-input"
-        value={settings.addressLine1}
-        onChange={updateField("addressLine1")}
-        placeholder="123 Main St"
-      />
+      <div className="home__settings-field home__settings-field--full">
+        <label className="home__settings-label" htmlFor="addressLine1">
+          Address line 1
+        </label>
+        <input
+          id="addressLine1"
+          className="home__settings-input"
+          value={settings.addressLine1}
+          onChange={updateField("addressLine1")}
+          placeholder="123 Main St"
+        />
+      </div>
 
-      <label className="home__settings-label" htmlFor="addressLine2">
-        Address line 2
-      </label>
-      <input
-        id="addressLine2"
-        className="home__settings-input"
-        value={settings.addressLine2}
-        onChange={updateField("addressLine2")}
-        placeholder="Apt 4B"
-      />
+      <div className="home__settings-field home__settings-field--full">
+        <label className="home__settings-label" htmlFor="addressLine2">
+          Address line 2
+        </label>
+        <input
+          id="addressLine2"
+          className="home__settings-input"
+          value={settings.addressLine2}
+          onChange={updateField("addressLine2")}
+          placeholder="Apt 4B"
+        />
+      </div>
 
       <div className="home__settings-row">
-        <div>
+        <div className="home__settings-field">
           <label className="home__settings-label" htmlFor="city">
             City
           </label>
@@ -120,7 +181,7 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
             onChange={updateField("city")}
           />
         </div>
-        <div>
+        <div className="home__settings-field">
           <label className="home__settings-label" htmlFor="state">
             State
           </label>
@@ -131,7 +192,7 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
             onChange={updateField("state")}
           />
         </div>
-        <div>
+        <div className="home__settings-field">
           <label className="home__settings-label" htmlFor="zip">
             ZIP
           </label>
@@ -144,10 +205,15 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
         </div>
       </div>
 
-      <button type="submit" className="landing__cta home__settings-save">
-        Save
+      <button
+        type="submit"
+        className="landing__cta home__settings-save"
+        disabled={saving}
+      >
+        {saving ? "Saving…" : "Save"}
       </button>
-      {saved && <p className="home__settings-saved">Saved</p>}
+      {error && <p className="home__error">{error}</p>}
+      {saved && !error && <p className="home__settings-saved">Saved</p>}
     </form>
   );
 };

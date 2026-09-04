@@ -46,6 +46,7 @@ export function getUserAuthCode(): string | null {
 // Call once on app start. Exchanges the partner credentials (held
 // server-side) for a partner access token used to bootstrap the app.
 export async function authorizePartner(): Promise<AuthorizeResponse> {
+  console.log("[aprilApi] POST /api/authorize");
   const res = await fetch("/api/authorize", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -69,6 +70,7 @@ export async function authorizePartner(): Promise<AuthorizeResponse> {
 export async function authorizeUser(
   email: string
 ): Promise<UserAuthCodeResponse> {
+  console.log("[aprilApi] POST /api/user-auth-code");
   const res = await fetch("/api/user-auth-code", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -120,6 +122,7 @@ export async function uploadDocument(
   // Routed through the dev-server proxy (see vite.config.ts) — april's
   // sandbox API doesn't send CORS headers, so this call is blocked if
   // made directly from the browser.
+  console.log("[aprilApi] POST /api/documents/upload");
   const res = await fetch("/api/documents/upload", {
     method: "POST",
     headers: {
@@ -152,6 +155,7 @@ export async function setUserPricing(
     throw new Error("Not authorized — call authorizeUser() first");
   }
 
+  console.log(`[aprilApi] POST ${APRIL_API_BASE}v2/user/pricing`);
   const res = await fetch(`${APRIL_API_BASE}v2/user/pricing`, {
     method: "POST",
     headers: {
@@ -204,6 +208,11 @@ export interface GlobalUserData {
 
 interface InvokeGlobalResponse {
   status: ApiStatus;
+  // A data-in write must always be followed by a fresh readiness read —
+  // otherwise callers could act on stale progress/open-items data from
+  // before the write landed. Bundling it here means every data-in call
+  // gets this for free instead of relying on each caller to remember.
+  readiness: AnalyzeReturnReadinessResponse;
 }
 
 // Pre-fills the user's filing data in april. Requires the user access
@@ -215,21 +224,181 @@ export async function invokeGlobalUserData(
     throw new Error("Not authorized — call authorizeUser() first");
   }
 
+  console.log(`[aprilApi] POST ${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`);
   const res = await fetch(`${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${userAccessToken}`,
     },
-    body: JSON.stringify(userData),
+    body: JSON.stringify({
+      ...userData,
+      syncStrategy: "INSERT_OR_UPDATE",
+      isVerified: true,
+      // waitForTaxCalculations: true
+    }),
   });
 
-  const data: InvokeGlobalResponse = await res.json();
+  const data: { status: ApiStatus } = await res.json();
   if (!res.ok || data.status?.code !== "OK") {
     throw new Error(`Global user data invoke failed: ${data.status?.message ?? res.status}`);
   }
 
+  const readiness = await analyzeReturnReadiness();
+  return { status: data.status, readiness };
+}
+
+export interface ReadinessOpenRequirement {
+  dataKey: string;
+  dataCollectionText: string;
+  optionLabel: string | null;
+  dataCollectionOptions: unknown[];
+  metadata: {
+    tooltip: string | null;
+    requiredText: string | null;
+  };
+}
+
+export interface ReadinessOpenIssue {
+  dataKey: string;
+  observedValue: string | null;
+  errorMessage: string;
+}
+
+export interface ReadinessSection {
+  name: string;
+  category: string;
+  progress: number;
+  isAllRequirementsInSectionComplete: boolean;
+  openRequirements: ReadinessOpenRequirement[];
+  openIssues: ReadinessOpenIssue[];
+}
+
+export interface ReadinessChecklistItem {
+  name: string;
+  relevantDocumentTypes: string[];
+  requirementIndicatorDataKeys: string[];
+}
+
+export interface AnalyzeReturnReadinessResponse {
+  responseMetadata: {
+    requestId: string;
+    userId: string;
+    partnerUserId: string;
+    taxYear: number;
+    responseTimestamp: string;
+  };
+  returnReadiness: {
+    progressReport: { sections: ReadinessSection[] };
+    taxChecklist: ReadinessChecklistItem[];
+  };
+  status: { code: string; httpCode?: number; message?: string };
+}
+
+// Fetches the user's current return-readiness state: per-section progress,
+// open requirements (unanswered questions) and open issues (invalid
+// previously-submitted values). Requires the user access token from
+// authorizeUser().
+export async function analyzeReturnReadiness(): Promise<AnalyzeReturnReadinessResponse> {
+  if (!userAccessToken) {
+    throw new Error("Not authorized — call authorizeUser() first");
+  }
+
+  console.log(`[aprilApi] GET ${APRIL_API_BASE}v2/analyzeReturnReadiness`);
+  const res = await fetch(`${APRIL_API_BASE}v2/analyzeReturnReadiness`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${userAccessToken}`,
+    },
+  });
+
+  const data: AnalyzeReturnReadinessResponse = await res.json();
+  if (!res.ok || data.status?.code !== "OK") {
+    throw new Error(
+      `Analyzing return readiness failed: ${data.status?.message ?? res.status}`
+    );
+  }
+
   return data;
+}
+
+function setNestedValue(
+  target: Record<string, unknown>,
+  path: string,
+  value: unknown
+): void {
+  const keys = path.split(".");
+  let cursor = target;
+  keys.forEach((key, i) => {
+    if (i === keys.length - 1) {
+      cursor[key] = value;
+      return;
+    }
+    cursor[key] = (cursor[key] as Record<string, unknown>) ?? {};
+    cursor = cursor[key] as Record<string, unknown>;
+  });
+}
+
+// Submits one or more questionnaire answers at once. Each key is the
+// dot-path from a readiness requirement/issue (e.g.
+// "primary.basicInfo.occupation"); every entry is nested into the same
+// userData object and sent in a single data-in write through the same
+// endpoint invokeGlobalUserData() uses, rather than the full fixed
+// GlobalUserData shape. Used for both a single answer and a multi-select
+// group (e.g. "How did you earn money?"), where every option — checked
+// or not — needs an explicit true/false written in one request.
+export async function submitReadinessAnswers(
+  answers: Record<string, string | number | boolean>
+): Promise<InvokeGlobalResponse> {
+  if (!userAccessToken) {
+    throw new Error("Not authorized — call authorizeUser() first");
+  }
+  const entries = Object.entries(answers);
+  if (entries.length === 0) {
+    throw new Error("submitReadinessAnswers requires at least one answer");
+  }
+
+  const userData: Record<string, unknown> = {};
+  for (const [dataKey, value] of entries) {
+    if (!dataKey) {
+      throw new Error("submitReadinessAnswers requires non-empty dataKeys");
+    }
+    setNestedValue(userData, dataKey, value);
+  }
+
+  console.log(`[aprilApi] POST ${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`);
+  const res = await fetch(`${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${userAccessToken}`,
+    },
+    body: JSON.stringify({
+      userData,
+      syncStrategy: "INSERT_OR_UPDATE",
+      isVerified: true,
+      // waitForTaxCalculations: true
+    }),
+  });
+
+  const data: { status: ApiStatus } = await res.json();
+  if (!res.ok || data.status?.code !== "OK") {
+    throw new Error(
+      `Submitting answer failed: ${data.status?.message ?? res.status}`
+    );
+  }
+
+  const readiness = await analyzeReturnReadiness();
+  return { status: data.status, readiness };
+}
+
+// Submits a single questionnaire answer — see submitReadinessAnswers().
+export async function submitReadinessAnswer(
+  dataKey: string,
+  value: string | number | boolean
+): Promise<InvokeGlobalResponse> {
+  return submitReadinessAnswers({ [dataKey]: value });
 }
 
 // Template for every other april endpoint: attaches a bearer token and
@@ -244,6 +413,7 @@ export async function aprilRequest<T>(
     throw new Error("Not authorized — call authorizePartner() first");
   }
 
+  console.log(`[aprilApi] ${options.method ?? "GET"} ${APRIL_API_BASE}${path}`);
   const res = await fetch(`${APRIL_API_BASE}${path}`, {
     ...options,
     headers: {
