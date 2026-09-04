@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>April (mock)</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        gap: 1rem;
+        background: #fafafa;
+      }
+      button {
+        padding: 0.6em 1.2em;
+        font-size: 1em;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Mock april flow</h2>
+    <p>This stands in for the real embedded april app.</p>
+    <button id="activity">Simulate user activity</button>
+    <button id="exit">Exit flow</button>
+
+    <script>
+      // Any click here counts as "activity" in the mock.
+      document.addEventListener("click", () => {
+        window.parent.postMessage({ type: "onUserActivity" }, window.location.origin);
+      });
+
+      document.getElementById("exit").addEventListener("click", () => {
+        window.parent.postMessage({ type: "exitApril" }, window.location.origin);
+      });
+    </script>
+  </body>
+</html>

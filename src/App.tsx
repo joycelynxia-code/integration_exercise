@@ -1,0 +1,207 @@
+import { useEffect, useRef, useState } from "react";
+import AprilIframe from "./components/AprilIframe";
+import LoginPage from "./components/LoginPage";
+import HomePage from "./components/HomePage";
+import {
+  authorizePartner,
+  authorizeUser,
+  invokeGlobalUserData,
+  setUserPricing,
+} from "./lib/aprilApi";
+import { getMockAccount } from "./lib/mockAccount";
+import { getStoredSettings } from "./lib/settingsStore";
+
+// Base URL for the april filing flow; the userAuthCode from
+// authorizeUser() is appended when the user starts filing.
+const APRIL_BASE_PATH = "https://tax-sandbox.getapril.com";
+
+const TIER_PRICING: Record<ReturnType<typeof getMockAccount>["tier"], number> = {
+  "Tier 1": 10,
+  "Tier 2": 20,
+};
+
+// Re-authorize on this cadence to keep tokens fresh for the life of
+// the session.
+const TOKEN_REFRESH_INTERVAL_MS = 14 * 60 * 1000;
+
+type AuthStatus = "pending" | "ready" | "error";
+type UserAuthStatus = "pending" | "ready" | "error";
+
+function App() {
+  const [authStatus, setAuthStatus] = useState<AuthStatus>("pending");
+  const [email, setEmail] = useState<string | null>(null);
+  const [userAuthStatus, setUserAuthStatus] = useState<UserAuthStatus>(
+    "pending"
+  );
+  const [userAuthCode, setUserAuthCode] = useState<string | null>(null);
+  const [showApril, setShowApril] = useState(false);
+
+  const emailRef = useRef(email);
+  emailRef.current = email;
+
+  const refreshUserAuth = async (userEmail: string): Promise<boolean> => {
+    setUserAuthStatus("pending");
+    try {
+      const { userAuthCode: code } = await authorizeUser(userEmail);
+      setUserAuthCode(code);
+
+      const { tier } = getMockAccount(userEmail);
+      try {
+        await setUserPricing(TIER_PRICING[tier]);
+      } catch (err) {
+        console.error("Setting user pricing failed", err);
+      }
+
+      setUserAuthStatus("ready");
+      return true;
+    } catch (err) {
+      console.error("User authorization failed", err);
+      setUserAuthStatus("error");
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    authorizePartner()
+      .then(() => setAuthStatus("ready"))
+      .catch((err) => {
+        console.error("Partner authorization failed", err);
+        setAuthStatus("error");
+      });
+  }, []);
+
+  // Every 14 minutes, re-authorize the partner and (if logged in) the
+  // current user, so tokens don't go stale mid-session.
+  useEffect(() => {
+    const id = setInterval(() => {
+      authorizePartner().catch((err) =>
+        console.error("Partner re-authorization failed", err)
+      );
+      if (emailRef.current) {
+        refreshUserAuth(emailRef.current);
+      }
+    }, TOKEN_REFRESH_INTERVAL_MS);
+
+    return () => clearInterval(id);
+  }, []);
+
+  const handleLogin = (userEmail: string) => {
+    localStorage.setItem("april_user_email", userEmail);
+    setEmail(userEmail);
+    refreshUserAuth(userEmail);
+  };
+
+  // Generate a fresh userAuthCode every time the user opts to file, rather
+  // than reusing whatever code was issued at login or the last refresh.
+  const handleFileTaxes = async () => {
+    if (!email) return;
+    const success = await refreshUserAuth(email);
+    if (!success) return;
+
+    const settings = getStoredSettings(email);
+    const account = getMockAccount(email);
+
+    try {
+      await invokeGlobalUserData({
+        userData: {
+          primary: {
+            basicInfo: {
+              firstName: settings.firstName,
+              middleName: settings.middleName ?? "",
+              lastName: settings.lastName,
+              birthDate: settings.birthday,
+              socialSecurityNumber: account.ssn,
+              homeAddress: {
+                country: "US",
+                state: settings.state,
+                city: settings.city,
+                addressLine1: settings.addressLine1,
+                addressLine2: settings.addressLine2,
+                zipCode: settings.zip,
+              },
+              phoneNumber: settings.phone,
+            },
+          },
+          filing: {
+            refundDepositMethod: "PARTNER_DIRECT_ACCOUNT",
+            refundBankAccount: {
+              accountNumber: account.accountNumber,
+              routingNumber: account.routingNumber,
+              accountType: "CHECKING",
+              isBusinessAccount: false,
+              isDebitEligible: true,
+            },
+          },
+        },
+      });
+    } catch (err) {
+      console.error("Pre-filling user data failed", err);
+    }
+
+    setShowApril(true);
+  };
+
+  const handleExit = () => {
+    setShowApril(false);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("april_user_email");
+    setEmail(null);
+    setUserAuthCode(null);
+    setUserAuthStatus("pending");
+    setShowApril(false);
+  };
+
+  const handleUserActivity = () => {
+    // Dummy hook for refreshing session/activity timers.
+    // Wire this up to your real session logic later.
+    console.log("user activity ping from april iframe");
+  };
+
+  if (authStatus === "pending") {
+    return (
+      <div className="landing">
+        <p>Loading…</p>
+      </div>
+    );
+  }
+
+  if (authStatus === "error") {
+    return (
+      <div className="landing">
+        <p>Something went wrong. Please try again later.</p>
+      </div>
+    );
+  }
+
+  if (showApril && userAuthCode) {
+    return (
+      <AprilIframe
+        path={`${APRIL_BASE_PATH}?userAuthCode=${userAuthCode}`}
+        onExit={handleExit}
+        onUserActivity={handleUserActivity}
+      />
+    );
+  }
+
+  if (email) {
+    return (
+      <HomePage
+        email={email}
+        onFileTaxes={handleFileTaxes}
+        onLogout={handleLogout}
+        isFilingReady={userAuthStatus === "ready"}
+        error={
+          userAuthStatus === "error"
+            ? "Something went wrong setting up your account. Please try logging in again."
+            : null
+        }
+      />
+    );
+  }
+
+  return <LoginPage onLogin={handleLogin} />;
+}
+
+export default App;
