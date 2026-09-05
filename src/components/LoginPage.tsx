@@ -1,6 +1,6 @@
 import { useState, FormEvent } from "react";
-import { ShieldIcon } from "./Icons";
 import { isValidEmail } from "../lib/validators";
+import logo from "../assets/logo.png";
 
 interface LoginPageProps {
   onLogin: (email: string) => void;
@@ -30,8 +30,7 @@ const LoginPage = ({
     <div className="landing">
       <div className="landing__card">
         <div className="landing__brand">
-          <ShieldIcon />
-          Uno
+          <img src={logo} alt="Uno" className="landing__brand-logo" />
         </div>
         <p className="landing__subtitle">Log in to your account</p>
 

@@ -5,6 +5,7 @@ import {
   type UserSettings,
 } from "../lib/settingsStore";
 import { invokeGlobalUserData } from "../lib/aprilApi";
+import { hasCreatedAprilAccount } from "../lib/accountStore";
 import { getMockAccount } from "../lib/mockAccount";
 
 interface SettingsTabProps {
@@ -28,6 +29,15 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     saveStoredSettings(email, settings);
+
+    // Nothing to sync yet — the april account (and its first data-in)
+    // is only created once the user agrees to the tax questionnaire's
+    // consent notice. Save locally only, rather than failing on
+    // "Not authorized".
+    if (!hasCreatedAprilAccount(email)) {
+      setSaved(true);
+      return;
+    }
 
     setSaving(true);
     setError(null);
@@ -213,7 +223,13 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
         {saving ? "Saving…" : "Save"}
       </button>
       {error && <p className="home__error">{error}</p>}
-      {saved && !error && <p className="home__settings-saved">Saved</p>}
+      {saved && !error && (
+        <p className="home__settings-saved">
+          {hasCreatedAprilAccount(email)
+            ? "Saved"
+            : "Saved locally. Complete the tax questionnaire's consent step to sync this with april."}
+        </p>
+      )}
     </form>
   );
 };

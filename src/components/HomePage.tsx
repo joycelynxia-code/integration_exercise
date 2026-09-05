@@ -6,17 +6,17 @@ import TaxQuestionnaireTab from "./TaxQuestionnaireTab";
 import {
   BankIcon,
   DocumentsIcon,
-  FileTaxesIcon,
   LogoutIcon,
   QuestionnaireIcon,
   SettingsIcon,
-  ShieldIcon,
 } from "./Icons";
+import logo from "../assets/logo.png";
 
 interface HomePageProps {
   email: string;
   onFileTaxes: () => void;
   onLogout: () => void;
+  onCreateAccount: () => Promise<{ success: boolean; error?: string }>;
   isFilingReady?: boolean;
   error?: string | null;
 }
@@ -28,8 +28,8 @@ const TABS: { id: Tab; label: string; title: string; Icon: typeof BankIcon }[] =
   { id: "documents", label: "Documents", title: "Documents", Icon: DocumentsIcon },
   {
     id: "questionnaire",
-    label: "Tax Questionnaire",
-    title: "Tax Questionnaire",
+    label: "Tax Filing",
+    title: "Tax Filing",
     Icon: QuestionnaireIcon,
   },
   { id: "settings", label: "Settings", title: "Profile settings", Icon: SettingsIcon },
@@ -39,6 +39,7 @@ const HomePage = ({
   email,
   onFileTaxes,
   onLogout,
+  onCreateAccount,
   isFilingReady = false,
   error = null,
 }: HomePageProps) => {
@@ -49,8 +50,7 @@ const HomePage = ({
     <div className="home">
       <aside className="sidebar">
         <div className="sidebar__brand">
-          <ShieldIcon />
-          Uno
+          <img src={logo} alt="Uno" className="sidebar__brand-logo" />
         </div>
 
         <nav className="sidebar__nav">
@@ -71,15 +71,6 @@ const HomePage = ({
 
         <div className="sidebar__spacer" />
 
-        <button
-          type="button"
-          className="sidebar__file-btn"
-          onClick={onFileTaxes}
-          disabled={!isFilingReady}
-        >
-          <FileTaxesIcon />
-          {isFilingReady ? "File taxes" : "Setting up…"}
-        </button>
         <button type="button" className="sidebar__logout" onClick={onLogout}>
           <LogoutIcon />
           Log out
@@ -96,7 +87,14 @@ const HomePage = ({
           {error && <p className="home__error">{error}</p>}
           {activeTab === "bank" && <BankTab email={email} />}
           {activeTab === "documents" && <DocumentsTab email={email} />}
-          {activeTab === "questionnaire" && <TaxQuestionnaireTab email={email} />}
+          {activeTab === "questionnaire" && (
+            <TaxQuestionnaireTab
+              email={email}
+              onConsent={onCreateAccount}
+              onFileTaxes={onFileTaxes}
+              isFilingReady={isFilingReady}
+            />
+          )}
           {activeTab === "settings" && <SettingsTab email={email} />}
         </div>
       </main>

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { ShieldIcon } from "./Icons";
 import { EMPTY_SETTINGS, type UserSettings } from "../lib/settingsStore";
+import logo from "../assets/logo.png";
 import {
   isValidEmail,
   isValidPhone,
@@ -71,8 +71,7 @@ const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
     <div className="landing">
       <div className="landing__card landing__card--wide">
         <div className="landing__brand">
-          <ShieldIcon />
-          Uno
+          <img src={logo} alt="Uno" className="landing__brand-logo" />
         </div>
         <p className="landing__subtitle">Create your account</p>
 

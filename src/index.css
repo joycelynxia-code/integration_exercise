@@ -84,14 +84,11 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--navy);
 }
 
-.landing__brand svg {
-  color: var(--blue);
+.landing__brand-logo {
+  height: 2.75rem;
+  width: auto;
 }
 
 .landing__subtitle {
@@ -218,14 +215,12 @@ button:focus-visible {
 .sidebar__brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 1.2rem;
-  font-weight: 700;
   padding: 0.25rem 0.75rem 2rem;
 }
 
-.sidebar__brand svg {
-  color: #7db2f5;
+.sidebar__brand-logo {
+  height: 2rem;
+  width: auto;
 }
 
 .sidebar__nav {
@@ -261,29 +256,6 @@ button:focus-visible {
 
 .sidebar__spacer {
   flex: 1;
-}
-
-.sidebar__file-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background-color: var(--green);
-  border-color: var(--green);
-  color: #fff;
-  padding: 0.75em 1em;
-}
-
-.sidebar__file-btn:hover:not(:disabled) {
-  background-color: var(--green-dark);
-  border-color: var(--green-dark);
-}
-
-.sidebar__file-btn:disabled {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: transparent;
-  color: rgba(255, 255, 255, 0.5);
-  cursor: not-allowed;
 }
 
 .sidebar__logout {
@@ -734,19 +706,6 @@ button:focus-visible {
   margin-top: 1.5rem;
 }
 
-.questionnaire__checkbox-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.questionnaire__checkbox-option {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95em;
-}
-
 @media (max-width: 720px) {
   .home {
     flex-direction: column;
@@ -773,7 +732,6 @@ button:focus-visible {
     display: none;
   }
 
-  .sidebar__file-btn,
   .sidebar__logout {
     flex-shrink: 0;
   }

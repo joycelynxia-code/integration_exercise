@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   analyzeReturnReadiness,
   submitReadinessAnswer,
-  submitReadinessAnswers,
   type AnalyzeReturnReadinessResponse,
 } from "../lib/aprilApi";
+import { hasCreatedAprilAccount } from "../lib/accountStore";
 import {
   getStoredAnswers,
   recordAnsweredQuestion,
@@ -13,6 +13,14 @@ import {
 
 interface TaxQuestionnaireTabProps {
   email: string;
+  // Creates the user's april account (authorizes them and sends the
+  // first data-in write) — called once, when the user agrees to the
+  // consent notice below. Resolves once that's done or failed.
+  onConsent: () => Promise<{ success: boolean; error?: string }>;
+  // Refreshes a fresh filing code and opens april's iframe — called
+  // from the "You're all set!" screen once every question is answered.
+  onFileTaxes: () => void;
+  isFilingReady?: boolean;
 }
 
 type OpenItem =
@@ -30,17 +38,6 @@ type OpenItem =
       questionText: string;
       options: unknown[];
       helperText: string | null;
-    }
-  | {
-      kind: "checkboxGroup";
-      sectionName: string;
-      // Composite identity (member dataKeys, joined) — there's no single
-      // field this question maps to, so it's used the same way a single
-      // dataKey is used elsewhere: as a React key, for the just-answered
-      // hide-list, and as the stored answer's identity.
-      dataKey: string;
-      questionText: string;
-      options: { dataKey: string; label: string }[];
     };
 
 // This version of the questionnaire only covers the "about you and your
@@ -78,23 +75,9 @@ function flattenSectionItems(
     });
   }
 
-  // april represents a multi-select question (e.g. "How did you earn
-  // money in 2025?") as one requirement per checkbox: they share the
-  // same dataCollectionText, each names its own checkbox via
-  // optionLabel, and each has no dataCollectionOptions of its own
-  // (the "option" is the requirement itself). Group those into a
-  // single checkbox-group question instead of showing the same
-  // question text over and over, once per checkbox.
-  const checkboxGroups = new Map<string, { dataKey: string; label: string }[]>();
   for (const req of section.openRequirements) {
     if (!req.dataKey) {
       console.warn("Open requirement with no dataKey — skipping, handled in iframe", req);
-      continue;
-    }
-    if (req.optionLabel && req.dataCollectionOptions.length === 0) {
-      const group = checkboxGroups.get(req.dataCollectionText) ?? [];
-      group.push({ dataKey: req.dataKey, label: req.optionLabel });
-      checkboxGroups.set(req.dataCollectionText, group);
       continue;
     }
     items.push({
@@ -106,31 +89,7 @@ function flattenSectionItems(
       helperText: req.metadata?.tooltip ?? req.metadata?.requiredText ?? null,
     });
   }
-  for (const [questionText, options] of checkboxGroups) {
-    items.push({
-      kind: "checkboxGroup",
-      sectionName: section.name,
-      dataKey: options
-        .map((o) => o.dataKey)
-        .sort()
-        .join("|"),
-      questionText,
-      options,
-    });
-  }
   return items;
-}
-
-// The dataKey(s) an item actually resolves against server-side. For most
-// kinds this is just the item's own dataKey, but a checkboxGroup's
-// dataKey is a synthetic composite (its member dataKeys, sorted and
-// joined) — used so a partially-answered group's still-open remainder
-// can still be matched and hidden by answeredKeys even after the
-// group's composite identity shifts on the next fetch.
-function leafDataKeys(item: OpenItem): string[] {
-  return item.kind === "checkboxGroup"
-    ? item.options.map((o) => o.dataKey)
-    : [item.dataKey];
 }
 
 // The current question is always the first open item of the first
@@ -158,17 +117,42 @@ function humanizeDataKey(dataKey: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-function isDateQuestion(...texts: (string | undefined)[]): boolean {
+function isDateQuestion(texts: (string | undefined)[]): boolean {
   return texts.some(
     (text) => text != null && /birth|\bdate\b|\bdob\b/i.test(text)
   );
 }
 
+// The free-text fields worth checking for a date hint: a requirement's
+// own question text, the underlying data key, or an issue's helper text.
+function dateProbeTexts(item: OpenItem): (string | undefined)[] {
+  return [
+    item.kind === "requirement" ? item.questionText : undefined,
+    item.dataKey,
+    item.kind === "issue" ? item.helperText : undefined,
+  ];
+}
+
+type OptionField = "value" | "optionValue" | "label" | "optionLabel";
+
+// Looks up the first present (non-null, non-undefined) field on an
+// option object, tried in the given priority order. Returns undefined
+// if `option` isn't a plain object or none of the fields are present —
+// callers decide how to stringify/fall back from there.
+function optionField(option: unknown, ...keys: OptionField[]): unknown {
+  if (option && typeof option === "object") {
+    const o = option as Record<string, unknown>;
+    for (const key of keys) {
+      if (o[key] != null) return o[key];
+    }
+  }
+  return undefined;
+}
+
 function optionValue(option: unknown): string {
   if (typeof option === "string") return option;
   if (option && typeof option === "object") {
-    const o = option as Record<string, unknown>;
-    return String(o.value ?? o.optionValue ?? o.label ?? "");
+    return String(optionField(option, "value", "optionValue", "label") ?? "");
   }
   return String(option);
 }
@@ -176,8 +160,7 @@ function optionValue(option: unknown): string {
 function optionLabel(option: unknown): string {
   if (typeof option === "string") return option;
   if (option && typeof option === "object") {
-    const o = option as Record<string, unknown>;
-    return String(o.label ?? o.optionLabel ?? o.value ?? "");
+    return String(optionField(option, "label", "optionLabel", "value") ?? "");
   }
   return String(option);
 }
@@ -211,33 +194,43 @@ function optionRawValue(option: unknown): string | number | boolean {
   ) {
     return option;
   }
-  if (option && typeof option === "object") {
-    const o = option as Record<string, unknown>;
-    const v = o.value ?? o.optionValue ?? o.label;
-    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
-      return v;
-    }
+  const v = optionField(option, "value", "optionValue", "label");
+  if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+    return v;
   }
   return optionValue(option);
 }
 
-const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
+const TaxQuestionnaireTab = ({
+  email,
+  onConsent,
+  onFileTaxes,
+  isFilingReady = false,
+}: TaxQuestionnaireTabProps) => {
   const [readiness, setReadiness] = useState<AnalyzeReturnReadinessResponse | null>(
     null
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const [submitting, setSubmitting] = useState(false);
   const [answeredQuestions, setAnsweredQuestions] = useState<AnsweredQuestion[]>(
     () => getStoredAnswers(email)
   );
-  // Every leaf dataKey (see leafDataKeys) the user has submitted an
-  // answer for in this session, kept for good — never pruned once the
-  // backend catches up. Two reasons: (1) the sandbox's readiness
-  // recompute lags behind a data-in write, so a refetch right after
-  // submitting can still echo back the question just answered; (2) some
+  // Whether the user has agreed to the data-sharing notice below and
+  // their april account has been created — gates fetching/submitting
+  // anything until then. Remembered per user (via onConsent's
+  // recordAprilAccountCreated) so it's only asked once, not on every
+  // visit.
+  const [consented, setConsented] = useState(() => hasCreatedAprilAccount(email));
+  // Set while onConsent() (authorize + first data-in) is in flight, so
+  // the consent screen can show progress and disable its button.
+  const [consenting, setConsenting] = useState(false);
+  // Every dataKey the user has submitted an answer for in this session,
+  // kept for good — never pruned once the backend catches up. Two
+  // reasons: (1) the sandbox's readiness recompute lags behind a
+  // data-in write, so a refetch right after submitting can still echo
+  // back the question just answered; (2) some
   // april fields are mutually dependent and reopen each other forever
   // (answer A, B reopens; answer B, A reopens) — a real backend cycle
   // this app can't resolve by re-asking. Hiding a key permanently once
@@ -270,19 +263,30 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
   };
 
   useEffect(() => {
-    loadReadiness();
-  }, []);
+    if (consented) loadReadiness();
+  }, [consented]);
+
+  const handleConsent = async () => {
+    setConsenting(true);
+    setError(null);
+    const result = await onConsent();
+    setConsenting(false);
+    if (result.success) {
+      setConsented(true);
+    } else {
+      setError(
+        result.error ?? "Couldn't set up your april account. Please try again."
+      );
+    }
+  };
 
   const items = readiness
-    ? currentSectionItems(readiness).filter(
-        (item) => !leafDataKeys(item).some((key) => answeredKeys.has(key))
-      )
+    ? currentSectionItems(readiness).filter((item) => !answeredKeys.has(item.dataKey))
     : [];
   const current = items[0] ?? null;
 
   useEffect(() => {
     setAnswer(current?.kind === "issue" ? current.prefill : "");
-    setSelectedKeys(new Set());
   }, [current?.dataKey]);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -291,66 +295,39 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
     setSubmitting(true);
     setError(null);
     try {
+      const selectedOption =
+        current.kind === "requirement"
+          ? current.options.find((o) => optionValue(o) === answer)
+          : undefined;
+      const isYesNo =
+        current.kind === "requirement" && isYesNoOptions(current.options);
+      const valueToSubmit: string | number | boolean = isYesNo
+        ? answerToBoolean(answer)
+        : selectedOption
+          ? optionRawValue(selectedOption)
+          : answer;
+
+      // submitReadinessAnswer always follows its data-in POST with a
+      // fresh analyzeReturnReadiness GET internally — apply that
+      // result directly instead of issuing a second, redundant GET.
       let freshReadiness: AnalyzeReturnReadinessResponse;
-      let entry: AnsweredQuestion;
+      ({ readiness: freshReadiness } = await submitReadinessAnswer(
+        current.dataKey,
+        valueToSubmit
+      ));
 
-      if (current.kind === "checkboxGroup") {
-        // Every option needs an explicit answer — checked options are
-        // true, unchecked ones are false — written in a single request.
-        const answers: Record<string, boolean> = {};
-        for (const option of current.options) {
-          answers[option.dataKey] = selectedKeys.has(option.dataKey);
-        }
-        ({ readiness: freshReadiness } = await submitReadinessAnswers(answers));
-
-        const chosenLabels = current.options
-          .filter((option) => selectedKeys.has(option.dataKey))
-          .map((option) => option.label);
-        entry = {
-          dataKey: current.dataKey,
-          sectionName: current.sectionName,
-          questionText: current.questionText,
-          answer: chosenLabels.length > 0 ? chosenLabels.join(", ") : "None",
-          answeredAt: new Date().toISOString(),
-        };
-      } else {
-        const selectedOption =
+      const entry: AnsweredQuestion = {
+        dataKey: current.dataKey,
+        sectionName: current.sectionName,
+        questionText:
           current.kind === "requirement"
-            ? current.options.find((o) => optionValue(o) === answer)
-            : undefined;
-        const isYesNo =
-          current.kind === "requirement" && isYesNoOptions(current.options);
-        const valueToSubmit: string | number | boolean = isYesNo
-          ? answerToBoolean(answer)
-          : selectedOption
-            ? optionRawValue(selectedOption)
-            : answer;
+            ? current.questionText
+            : humanizeDataKey(current.dataKey),
+        answer: selectedOption ? optionLabel(selectedOption) : answer,
+        answeredAt: new Date().toISOString(),
+      };
 
-        // submitReadinessAnswer always follows its data-in POST with a
-        // fresh analyzeReturnReadiness GET internally — apply that
-        // result directly instead of issuing a second, redundant GET.
-        ({ readiness: freshReadiness } = await submitReadinessAnswer(
-          current.dataKey,
-          valueToSubmit
-        ));
-
-        entry = {
-          dataKey: current.dataKey,
-          sectionName: current.sectionName,
-          questionText:
-            current.kind === "requirement"
-              ? current.questionText
-              : humanizeDataKey(current.dataKey),
-          answer: selectedOption ? optionLabel(selectedOption) : answer,
-          answeredAt: new Date().toISOString(),
-        };
-      }
-
-      setAnsweredKeys((prev) => {
-        const next = new Set(prev);
-        for (const key of leafDataKeys(current)) next.add(key);
-        return next;
-      });
+      setAnsweredKeys((prev) => new Set(prev).add(current.dataKey));
       loadIdRef.current++; // supersede any loadReadiness() still in flight
       setReadiness(freshReadiness);
       setAnsweredQuestions(recordAnsweredQuestion(email, entry));
@@ -361,6 +338,30 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
       setSubmitting(false);
     }
   };
+
+  if (!consented) {
+    return (
+      <div className="questionnaire">
+        <div className="card questionnaire__question">
+          <h3>Before you start</h3>
+          <p className="questionnaire__helper">
+            Starting the tax questionnaire will send your answers to april and
+            create an april account on your behalf. By continuing, you agree
+            to sharing your data with april for tax preparation.
+          </p>
+          {error && <p className="home__error">{error}</p>}
+          <button
+            type="button"
+            className="landing__cta questionnaire__submit"
+            onClick={handleConsent}
+            disabled={consenting}
+          >
+            {consenting ? "Setting up your account…" : "Agree and start questionnaire"}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const sections = readiness ? inScopeSections(readiness) : [];
   const checklist = readiness?.returnReadiness.taxChecklist ?? [];
@@ -414,27 +415,7 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
             </>
           )}
 
-          {current.kind === "checkboxGroup" ? (
-            <div className="questionnaire__checkbox-group">
-              {current.options.map((option) => (
-                <label key={option.dataKey} className="questionnaire__checkbox-option">
-                  <input
-                    type="checkbox"
-                    checked={selectedKeys.has(option.dataKey)}
-                    onChange={(e) => {
-                      setSelectedKeys((prev) => {
-                        const next = new Set(prev);
-                        if (e.target.checked) next.add(option.dataKey);
-                        else next.delete(option.dataKey);
-                        return next;
-                      });
-                    }}
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          ) : current.kind === "requirement" && current.options.length > 0 ? (
+          {current.kind === "requirement" && current.options.length > 0 ? (
             <select
               className="home__settings-input"
               value={answer}
@@ -451,15 +432,7 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
             </select>
           ) : (
             <input
-              type={
-                isDateQuestion(
-                  current.kind === "requirement" ? current.questionText : undefined,
-                  current.dataKey,
-                  current.kind === "issue" ? current.helperText : undefined
-                )
-                  ? "date"
-                  : "text"
-              }
+              type={isDateQuestion(dateProbeTexts(current)) ? "date" : "text"}
               className="home__settings-input"
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
@@ -470,7 +443,7 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
           <button
             type="submit"
             className="landing__cta questionnaire__submit"
-            disabled={submitting || (current.kind !== "checkboxGroup" && !answer)}
+            disabled={submitting || !answer}
           >
             {submitting ? "Saving…" : "Save and continue"}
           </button>
@@ -479,8 +452,16 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
 
       {!loading && !current && sections.length > 0 && (
         <div className="card questionnaire__done">
-          <h3>You're all set!</h3>
-          <p>Every open question has been answered.</p>
+          <h3>Intake questionnaire complete</h3>
+          {/* <p>Every open question has been answered.</p> */}
+          <button
+            type="button"
+            className="landing__cta questionnaire__submit"
+            onClick={onFileTaxes}
+            disabled={!isFilingReady}
+          >
+            {isFilingReady ? "Finish filing here" : "Setting up…"}
+          </button>
         </div>
       )}
 

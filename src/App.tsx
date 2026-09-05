@@ -11,6 +11,7 @@ import {
 } from "./lib/aprilApi";
 import { getMockAccount } from "./lib/mockAccount";
 import { getStoredSettings, saveStoredSettings, type UserSettings } from "./lib/settingsStore";
+import { hasCreatedAprilAccount, recordAprilAccountCreated } from "./lib/accountStore";
 
 // Base URL for the april filing flow; the userAuthCode from
 // authorizeUser() is appended when the user starts filing.
@@ -43,6 +44,9 @@ function App() {
   const emailRef = useRef(email);
   emailRef.current = email;
 
+  // Refreshes the user's april token for an account that already
+  // exists — does NOT create an account or send the initial data-in
+  // (see handleCreateAccount for that). Safe to call repeatedly.
   const refreshUserAuth = async (userEmail: string): Promise<boolean> => {
     setUserAuthStatus("pending");
     setUserAuthError(null);
@@ -67,63 +71,30 @@ function App() {
     }
   };
 
-  useEffect(() => {
-    authorizePartner()
-      .then(() => setAuthStatus("ready"))
-      .catch((err) => {
-        console.error("Partner authorization failed", err);
-        setAuthStatus("error");
-      });
-  }, []);
-
-  // Restore the logged-in user on page load/reload so the session
-  // persists rather than always dropping back to the login page.
-  useEffect(() => {
-    const storedEmail = localStorage.getItem("april_user_email");
-    if (storedEmail) {
-      setEmail(storedEmail);
-      refreshUserAuth(storedEmail);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Every 14 minutes, re-authorize the partner and (if logged in) the
-  // current user, so tokens don't go stale mid-session.
-  useEffect(() => {
-    const id = setInterval(() => {
-      authorizePartner().catch((err) =>
-        console.error("Partner re-authorization failed", err)
-      );
-      if (emailRef.current) {
-        refreshUserAuth(emailRef.current);
-      }
-    }, TOKEN_REFRESH_INTERVAL_MS);
-
-    return () => clearInterval(id);
-  }, []);
-
-  const handleLogin = (userEmail: string) => {
-    localStorage.setItem("april_user_email", userEmail);
-    setEmail(userEmail);
-    refreshUserAuth(userEmail);
-  };
-
-  const handleSignUp = (userEmail: string, settings: UserSettings) => {
-    saveStoredSettings(userEmail, settings);
-    handleLogin(userEmail);
-  };
-
-  // Generate a fresh userAuthCode every time the user opts to file, rather
-  // than reusing whatever code was issued at login or the last refresh.
-  const handleFileTaxes = async () => {
-    if (!email) return;
-    const success = await refreshUserAuth(email);
-    if (!success) return;
-
-    const settings = getStoredSettings(email);
-    const account = getMockAccount(email);
-
+  // Creates the user's april account: authorizes them (for the first
+  // time), then sends their profile as the first data-in write. Called
+  // once, when the user agrees to the tax questionnaire's data-sharing
+  // consent — not on every login, unlike the old behavior.
+  const handleCreateAccount = async (): Promise<{
+    success: boolean;
+    error?: string;
+  }> => {
+    if (!email) return { success: false, error: "Not logged in." };
+    setUserAuthStatus("pending");
+    setUserAuthError(null);
     try {
+      const { userAuthCode: code } = await authorizeUser(email);
+      setUserAuthCode(code);
+
+      const settings = getStoredSettings(email);
+      const account = getMockAccount(email);
+
+      try {
+        await setUserPricing(TIER_PRICING[account.tier]);
+      } catch (err) {
+        console.error("Setting user pricing failed", err);
+      }
+
       await invokeGlobalUserData({
         userData: {
           primary: {
@@ -156,10 +127,80 @@ function App() {
           },
         },
       });
-    } catch (err) {
-      console.error("Pre-filling user data failed", err);
-    }
 
+      recordAprilAccountCreated(email);
+      setUserAuthStatus("ready");
+      return { success: true };
+    } catch (err) {
+      console.error("Creating april account failed", err);
+      const message = err instanceof Error ? err.message : String(err);
+      setUserAuthError(message);
+      setUserAuthStatus("error");
+      return { success: false, error: message };
+    }
+  };
+
+  useEffect(() => {
+    authorizePartner()
+      .then(() => setAuthStatus("ready"))
+      .catch((err) => {
+        console.error("Partner authorization failed", err);
+        setAuthStatus("error");
+      });
+  }, []);
+
+  // Restore the logged-in user on page load/reload so the session
+  // persists rather than always dropping back to the login page. Only
+  // refresh their april token if their account already exists — a user
+  // who hasn't consented yet has nothing to refresh.
+  useEffect(() => {
+    const storedEmail = localStorage.getItem("april_user_email");
+    if (storedEmail) {
+      setEmail(storedEmail);
+      if (hasCreatedAprilAccount(storedEmail)) {
+        refreshUserAuth(storedEmail);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Every 14 minutes, re-authorize the partner and (if logged in, and
+  // their account already exists) the current user, so tokens don't go
+  // stale mid-session.
+  useEffect(() => {
+    const id = setInterval(() => {
+      authorizePartner().catch((err) =>
+        console.error("Partner re-authorization failed", err)
+      );
+      if (emailRef.current && hasCreatedAprilAccount(emailRef.current)) {
+        refreshUserAuth(emailRef.current);
+      }
+    }, TOKEN_REFRESH_INTERVAL_MS);
+
+    return () => clearInterval(id);
+  }, []);
+
+  const handleLogin = (userEmail: string) => {
+    localStorage.setItem("april_user_email", userEmail);
+    setEmail(userEmail);
+    if (hasCreatedAprilAccount(userEmail)) {
+      refreshUserAuth(userEmail);
+    }
+  };
+
+  const handleSignUp = (userEmail: string, settings: UserSettings) => {
+    saveStoredSettings(userEmail, settings);
+    handleLogin(userEmail);
+  };
+
+  // Generate a fresh userAuthCode every time the user opts to file,
+  // rather than reusing whatever code was issued at login or the last
+  // refresh. The account (and its first data-in) already exists by the
+  // time this is reachable — isFilingReady only turns on afterward.
+  const handleFileTaxes = async () => {
+    if (!email) return;
+    const success = await refreshUserAuth(email);
+    if (!success) return;
     setShowApril(true);
   };
 
@@ -218,6 +259,7 @@ function App() {
         email={email}
         onFileTaxes={handleFileTaxes}
         onLogout={handleLogout}
+        onCreateAccount={handleCreateAccount}
         isFilingReady={userAuthStatus === "ready"}
         error={
           userAuthStatus === "error"
