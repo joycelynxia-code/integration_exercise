@@ -8,6 +8,7 @@ export interface UserSettings {
   lastName: string;
   birthday: string;
   phone: string;
+  ssn: string;
   addressLine1: string;
   addressLine2: string;
   city: string;
@@ -21,6 +22,7 @@ export const EMPTY_SETTINGS: UserSettings = {
   lastName: "",
   birthday: "",
   phone: "",
+  ssn: "",
   addressLine1: "",
   addressLine2: "",
   city: "",

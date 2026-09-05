@@ -41,7 +41,7 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
               middleName: settings.middleName ?? "",
               lastName: settings.lastName,
               birthDate: settings.birthday,
-              socialSecurityNumber: account.ssn,
+              socialSecurityNumber: settings.ssn || account.ssn,
               homeAddress: {
                 country: "US",
                 state: settings.state,

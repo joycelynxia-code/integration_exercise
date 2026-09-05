@@ -47,7 +47,7 @@ type OpenItem =
 // household" part of april's onboarding flow — income, deductions,
 // credits, and submission are out of scope for now, so their sections
 // are filtered out entirely rather than asked about.
-const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you"]);
+const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you", "Spouse"]);
 
 function inScopeSections(data: AnalyzeReturnReadinessResponse) {
   return data.returnReadiness.progressReport.sections.filter((section) =>
@@ -55,75 +55,113 @@ function inScopeSections(data: AnalyzeReturnReadinessResponse) {
   );
 }
 
-function flattenOpenItems(data: AnalyzeReturnReadinessResponse): OpenItem[] {
+function flattenSectionItems(
+  section: AnalyzeReturnReadinessResponse["returnReadiness"]["progressReport"]["sections"][number]
+): OpenItem[] {
   const items: OpenItem[] = [];
-  for (const section of inScopeSections(data)) {
-    for (const issue of section.openIssues) {
-      // The sandbox's response shape isn't guaranteed at runtime — an
-      // item without a dataKey can't be mapped to a field path, so it
-      // can't be submitted. Skip it instead of showing an unanswerable
-      // question that crashes on submit.
-      if (!issue.dataKey) {
-        console.warn("Skipping open issue with no dataKey", issue);
-        continue;
-      }
-      items.push({
-        kind: "issue",
-        sectionName: section.name,
-        dataKey: issue.dataKey,
-        prefill: issue.observedValue ?? "",
-        helperText: issue.errorMessage,
-      });
+  for (const issue of section.openIssues) {
+    // An item without a dataKey can't be mapped to a field path, so it
+    // can't be submitted through the normal data-in flow. These are
+    // optional here — the user finishes them in april's own iframe at
+    // the end of the flow — so just skip them rather than surfacing a
+    // dead-end question in this questionnaire.
+    if (!issue.dataKey) {
+      console.warn("Open issue with no dataKey — skipping, handled in iframe", issue);
+      continue;
     }
+    items.push({
+      kind: "issue",
+      sectionName: section.name,
+      dataKey: issue.dataKey,
+      prefill: issue.observedValue ?? "",
+      helperText: issue.errorMessage,
+    });
+  }
 
-    // april represents a multi-select question (e.g. "How did you earn
-    // money in 2025?") as one requirement per checkbox: they share the
-    // same dataCollectionText, each names its own checkbox via
-    // optionLabel, and each has no dataCollectionOptions of its own
-    // (the "option" is the requirement itself). Group those into a
-    // single checkbox-group question instead of showing the same
-    // question text over and over, once per checkbox.
-    const checkboxGroups = new Map<string, { dataKey: string; label: string }[]>();
-    for (const req of section.openRequirements) {
-      if (!req.dataKey) {
-        console.warn("Skipping open requirement with no dataKey", req);
-        continue;
-      }
-      if (req.optionLabel && req.dataCollectionOptions.length === 0) {
-        const group = checkboxGroups.get(req.dataCollectionText) ?? [];
-        group.push({ dataKey: req.dataKey, label: req.optionLabel });
-        checkboxGroups.set(req.dataCollectionText, group);
-        continue;
-      }
-      items.push({
-        kind: "requirement",
-        sectionName: section.name,
-        dataKey: req.dataKey,
-        questionText: req.dataCollectionText,
-        options: req.dataCollectionOptions,
-        helperText: req.metadata?.tooltip ?? req.metadata?.requiredText ?? null,
-      });
+  // april represents a multi-select question (e.g. "How did you earn
+  // money in 2025?") as one requirement per checkbox: they share the
+  // same dataCollectionText, each names its own checkbox via
+  // optionLabel, and each has no dataCollectionOptions of its own
+  // (the "option" is the requirement itself). Group those into a
+  // single checkbox-group question instead of showing the same
+  // question text over and over, once per checkbox.
+  const checkboxGroups = new Map<string, { dataKey: string; label: string }[]>();
+  for (const req of section.openRequirements) {
+    if (!req.dataKey) {
+      console.warn("Open requirement with no dataKey — skipping, handled in iframe", req);
+      continue;
     }
-    for (const [questionText, options] of checkboxGroups) {
-      items.push({
-        kind: "checkboxGroup",
-        sectionName: section.name,
-        dataKey: options
-          .map((o) => o.dataKey)
-          .sort()
-          .join("|"),
-        questionText,
-        options,
-      });
+    if (req.optionLabel && req.dataCollectionOptions.length === 0) {
+      const group = checkboxGroups.get(req.dataCollectionText) ?? [];
+      group.push({ dataKey: req.dataKey, label: req.optionLabel });
+      checkboxGroups.set(req.dataCollectionText, group);
+      continue;
     }
+    items.push({
+      kind: "requirement",
+      sectionName: section.name,
+      dataKey: req.dataKey,
+      questionText: req.dataCollectionText,
+      options: req.dataCollectionOptions,
+      helperText: req.metadata?.tooltip ?? req.metadata?.requiredText ?? null,
+    });
+  }
+  for (const [questionText, options] of checkboxGroups) {
+    items.push({
+      kind: "checkboxGroup",
+      sectionName: section.name,
+      dataKey: options
+        .map((o) => o.dataKey)
+        .sort()
+        .join("|"),
+      questionText,
+      options,
+    });
   }
   return items;
+}
+
+// The dataKey(s) an item actually resolves against server-side. For most
+// kinds this is just the item's own dataKey, but a checkboxGroup's
+// dataKey is a synthetic composite (its member dataKeys, sorted and
+// joined) — used so a partially-answered group's still-open remainder
+// can still be matched and hidden by answeredKeys even after the
+// group's composite identity shifts on the next fetch.
+function leafDataKeys(item: OpenItem): string[] {
+  return item.kind === "checkboxGroup"
+    ? item.options.map((o) => o.dataKey)
+    : [item.dataKey];
+}
+
+// The current question is always the first open item of the first
+// not-yet-complete section, in the order april itself returns sections
+// — not a cross-section merge, and not any custom priority of our own.
+// A section counts as complete once its progress reaches 1.
+function currentSectionItems(data: AnalyzeReturnReadinessResponse): OpenItem[] {
+  for (const section of inScopeSections(data)) {
+    if (section.progress === 1) continue;
+    // A section can be incomplete (progress < 1) yet have nothing left we
+    // can actually ask — e.g. its only remaining items have no dataKey and
+    // get filtered out above. Move on to the next section instead of
+    // stopping here, otherwise the questionnaire ends early even though a
+    // later in-scope section still has open questions.
+    const items = flattenSectionItems(section);
+    if (items.length === 0) continue;
+    return items;
+  }
+  return [];
 }
 
 function humanizeDataKey(dataKey: string): string {
   const last = dataKey.split(".").pop() ?? dataKey;
   const spaced = last.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function isDateQuestion(...texts: (string | undefined)[]): boolean {
+  return texts.some(
+    (text) => text != null && /birth|\bdate\b|\bdob\b/i.test(text)
+  );
 }
 
 function optionValue(option: unknown): string {
@@ -144,10 +182,11 @@ function optionLabel(option: unknown): string {
   return String(option);
 }
 
-// A requirement's options count as a yes/no question when they're
+// A requirement's options count as a yes/no toggle when they're
 // exactly two values matching "yes"/"no" or "true"/"false"
-// (case-insensitive) — april's own options use either spelling
-// depending on the field (e.g. isHaveDependents uses "true"/"false").
+// (case-insensitive) — april spells these differently depending on the
+// field, but either spelling is a boolean-typed field underneath: it
+// always expects a real true/false, never the display string.
 function isYesNoOptions(options: unknown[]): boolean {
   if (options.length !== 2) return false;
   const values = options.map((o) => optionValue(o).trim().toLowerCase());
@@ -158,6 +197,28 @@ function isYesNoOptions(options: unknown[]): boolean {
 
 function answerToBoolean(answer: string): boolean {
   return ["yes", "true"].includes(answer.trim().toLowerCase());
+}
+
+// The value to submit for a non-boolean selected option — april's own
+// raw value, unconverted (a number stays a number, etc.) rather than
+// the display string, so we don't lose type information that isn't a
+// simple yes/no.
+function optionRawValue(option: unknown): string | number | boolean {
+  if (
+    typeof option === "string" ||
+    typeof option === "number" ||
+    typeof option === "boolean"
+  ) {
+    return option;
+  }
+  if (option && typeof option === "object") {
+    const o = option as Record<string, unknown>;
+    const v = o.value ?? o.optionValue ?? o.label;
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      return v;
+    }
+  }
+  return optionValue(option);
 }
 
 const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
@@ -172,32 +233,24 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
   const [answeredQuestions, setAnsweredQuestions] = useState<AnsweredQuestion[]>(
     () => getStoredAnswers(email)
   );
-  // Dropped once analyzeReturnReadiness stops listing the dataKey — the
-  // sandbox's readiness recompute lags behind a data-in write, so a
-  // refetch right after submitting can still echo back the question the
-  // user just answered. Hiding it locally lets the UI move on right away.
-  const [justAnsweredKeys, setJustAnsweredKeys] = useState<Set<string>>(
-    new Set()
-  );
+  // Every leaf dataKey (see leafDataKeys) the user has submitted an
+  // answer for in this session, kept for good — never pruned once the
+  // backend catches up. Two reasons: (1) the sandbox's readiness
+  // recompute lags behind a data-in write, so a refetch right after
+  // submitting can still echo back the question just answered; (2) some
+  // april fields are mutually dependent and reopen each other forever
+  // (answer A, B reopens; answer B, A reopens) — a real backend cycle
+  // this app can't resolve by re-asking. Hiding a key permanently once
+  // it's been answered here breaks both cases the same way: once
+  // answered, defer anything still unsettled to april's iframe instead
+  // of looping the local questionnaire forever.
+  const [answeredKeys, setAnsweredKeys] = useState<Set<string>>(new Set());
   // Guards against overlapping loadReadiness() calls — e.g. StrictMode's
   // double-invoked mount effect fires two GETs in flight at once, and
   // without this, whichever happens to resolve last (not necessarily the
   // one that was started last) wins and can silently swap the displayed
   // question out from under the user.
   const loadIdRef = useRef(0);
-
-  const applyReadinessData = (data: AnalyzeReturnReadinessResponse) => {
-    setReadiness(data);
-
-    // Once a dataKey drops out of the fetched open items, the backend
-    // has caught up — stop hiding it locally so it can resurface later
-    // (e.g. as a fresh issue) if it ever needs to.
-    const stillOpen = new Set(flattenOpenItems(data).map((item) => item.dataKey));
-    setJustAnsweredKeys((prev) => {
-      const next = new Set([...prev].filter((key) => stillOpen.has(key)));
-      return next.size === prev.size ? prev : next;
-    });
-  };
 
   const loadReadiness = async () => {
     const requestId = ++loadIdRef.current;
@@ -206,7 +259,7 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
     try {
       const data = await analyzeReturnReadiness();
       if (loadIdRef.current !== requestId) return;
-      applyReadinessData(data);
+      setReadiness(data);
     } catch (err) {
       if (loadIdRef.current !== requestId) return;
       console.error("Fetching return readiness failed", err);
@@ -221,7 +274,9 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
   }, []);
 
   const items = readiness
-    ? flattenOpenItems(readiness).filter((item) => !justAnsweredKeys.has(item.dataKey))
+    ? currentSectionItems(readiness).filter(
+        (item) => !leafDataKeys(item).some((key) => answeredKeys.has(key))
+      )
     : [];
   const current = items[0] ?? null;
 
@@ -259,11 +314,17 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
           answeredAt: new Date().toISOString(),
         };
       } else {
+        const selectedOption =
+          current.kind === "requirement"
+            ? current.options.find((o) => optionValue(o) === answer)
+            : undefined;
         const isYesNo =
           current.kind === "requirement" && isYesNoOptions(current.options);
-        const valueToSubmit: string | boolean = isYesNo
+        const valueToSubmit: string | number | boolean = isYesNo
           ? answerToBoolean(answer)
-          : answer;
+          : selectedOption
+            ? optionRawValue(selectedOption)
+            : answer;
 
         // submitReadinessAnswer always follows its data-in POST with a
         // fresh analyzeReturnReadiness GET internally — apply that
@@ -273,10 +334,6 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
           valueToSubmit
         ));
 
-        const selectedOption =
-          current.kind === "requirement"
-            ? current.options.find((o) => optionValue(o) === answer)
-            : undefined;
         entry = {
           dataKey: current.dataKey,
           sectionName: current.sectionName,
@@ -289,9 +346,13 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
         };
       }
 
-      setJustAnsweredKeys((prev) => new Set(prev).add(current.dataKey));
+      setAnsweredKeys((prev) => {
+        const next = new Set(prev);
+        for (const key of leafDataKeys(current)) next.add(key);
+        return next;
+      });
       loadIdRef.current++; // supersede any loadReadiness() still in flight
-      applyReadinessData(freshReadiness);
+      setReadiness(freshReadiness);
       setAnsweredQuestions(recordAnsweredQuestion(email, entry));
     } catch (err) {
       console.error("Submitting answer failed", err);
@@ -390,7 +451,15 @@ const TaxQuestionnaireTab = ({ email }: TaxQuestionnaireTabProps) => {
             </select>
           ) : (
             <input
-              type="text"
+              type={
+                isDateQuestion(
+                  current.kind === "requirement" ? current.questionText : undefined,
+                  current.dataKey,
+                  current.kind === "issue" ? current.helperText : undefined
+                )
+                  ? "date"
+                  : "text"
+              }
               className="home__settings-input"
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}

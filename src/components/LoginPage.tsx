@@ -1,20 +1,24 @@
 import { useState, FormEvent } from "react";
 import { ShieldIcon } from "./Icons";
+import { isValidEmail } from "../lib/validators";
 
 interface LoginPageProps {
   onLogin: (email: string) => void;
+  onSwitchToSignUp: () => void;
   isSubmitting?: boolean;
   error?: string | null;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const LoginPage = ({ onLogin, isSubmitting = false, error = null }: LoginPageProps) => {
+const LoginPage = ({
+  onLogin,
+  onSwitchToSignUp,
+  isSubmitting = false,
+  error = null,
+}: LoginPageProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const isValidEmail = EMAIL_PATTERN.test(email.trim());
-  const canSubmit = isValidEmail && password.length > 0 && !isSubmitting;
+  const canSubmit = isValidEmail(email) && password.length > 0 && !isSubmitting;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -63,6 +67,13 @@ const LoginPage = ({ onLogin, isSubmitting = false, error = null }: LoginPagePro
           </button>
           {error && <p className="landing__error">{error}</p>}
         </form>
+
+        <p className="landing__switch">
+          Don't have an account?{" "}
+          <button type="button" className="landing__link" onClick={onSwitchToSignUp}>
+            Sign up
+          </button>
+        </p>
       </div>
     </div>
   );

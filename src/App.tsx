@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import AprilIframe from "./components/AprilIframe";
 import LoginPage from "./components/LoginPage";
+import SignUpPage from "./components/SignUpPage";
 import HomePage from "./components/HomePage";
 import {
   authorizePartner,
@@ -9,7 +10,7 @@ import {
   setUserPricing,
 } from "./lib/aprilApi";
 import { getMockAccount } from "./lib/mockAccount";
-import { getStoredSettings } from "./lib/settingsStore";
+import { getStoredSettings, saveStoredSettings, type UserSettings } from "./lib/settingsStore";
 
 // Base URL for the april filing flow; the userAuthCode from
 // authorizeUser() is appended when the user starts filing.
@@ -26,9 +27,11 @@ const TOKEN_REFRESH_INTERVAL_MS = 14 * 60 * 1000;
 
 type AuthStatus = "pending" | "ready" | "error";
 type UserAuthStatus = "pending" | "ready" | "error";
+type AuthView = "login" | "signup";
 
 function App() {
   const [authStatus, setAuthStatus] = useState<AuthStatus>("pending");
+  const [authView, setAuthView] = useState<AuthView>("login");
   const [email, setEmail] = useState<string | null>(null);
   const [userAuthStatus, setUserAuthStatus] = useState<UserAuthStatus>(
     "pending"
@@ -105,6 +108,11 @@ function App() {
     refreshUserAuth(userEmail);
   };
 
+  const handleSignUp = (userEmail: string, settings: UserSettings) => {
+    saveStoredSettings(userEmail, settings);
+    handleLogin(userEmail);
+  };
+
   // Generate a fresh userAuthCode every time the user opts to file, rather
   // than reusing whatever code was issued at login or the last refresh.
   const handleFileTaxes = async () => {
@@ -124,7 +132,7 @@ function App() {
               middleName: settings.middleName ?? "",
               lastName: settings.lastName,
               birthDate: settings.birthday,
-              socialSecurityNumber: account.ssn,
+              socialSecurityNumber: settings.ssn || account.ssn,
               homeAddress: {
                 country: "US",
                 state: settings.state,
@@ -221,7 +229,21 @@ function App() {
     );
   }
 
-  return <LoginPage onLogin={handleLogin} />;
+  if (authView === "signup") {
+    return (
+      <SignUpPage
+        onSignUp={handleSignUp}
+        onSwitchToLogin={() => setAuthView("login")}
+      />
+    );
+  }
+
+  return (
+    <LoginPage
+      onLogin={handleLogin}
+      onSwitchToSignUp={() => setAuthView("signup")}
+    />
+  );
 }
 
 export default App;

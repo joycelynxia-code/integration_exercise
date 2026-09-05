@@ -235,7 +235,7 @@ export async function invokeGlobalUserData(
       ...userData,
       syncStrategy: "INSERT_OR_UPDATE",
       isVerified: true,
-      // waitForTaxCalculations: true
+      waitForTaxCalculations: true,
     }),
   });
 
@@ -378,7 +378,7 @@ export async function submitReadinessAnswers(
       userData,
       syncStrategy: "INSERT_OR_UPDATE",
       isVerified: true,
-      // waitForTaxCalculations: true
+      waitForTaxCalculations: true,
     }),
   });
 
