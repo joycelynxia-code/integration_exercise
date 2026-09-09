@@ -4,7 +4,11 @@ import {
   submitReadinessAnswer,
   type AnalyzeReturnReadinessResponse,
 } from "../lib/aprilApi";
-import { hasCreatedAprilAccount } from "../lib/accountStore";
+import {
+  getIneligibilityMessage,
+  hasCreatedAprilAccount,
+  recordIneligibility,
+} from "../lib/accountStore";
 import {
   getStoredAnswers,
   recordAnsweredQuestion,
@@ -44,12 +48,50 @@ type OpenItem =
 // household" part of april's onboarding flow — income, deductions,
 // credits, and submission are out of scope for now, so their sections
 // are filtered out entirely rather than asked about.
-const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you", "Spouse"]);
+const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you", "Household", "Spouse"]);
 
 function inScopeSections(data: AnalyzeReturnReadinessResponse) {
   return data.returnReadiness.progressReport.sections.filter((section) =>
     IN_SCOPE_SECTION_NAMES.has(section.name)
   );
+}
+
+// april flags a hard, non-fixable eligibility failure (e.g. the user is
+// under 18) as an open issue whose errorMessage says so, rather than as
+// a distinct status field — so detect it the same way we read any other
+// issue. Scans every section (not just the in-scope ones) since this
+// can show up wherever the disqualifying field lives, and matching on
+// "18 or older" rather than the exact sentence is resilient to minor
+// wording differences from april's side.
+function findIneligibilityMessage(
+  data: AnalyzeReturnReadinessResponse
+): string | null {
+  for (const section of data.returnReadiness.progressReport.sections) {
+    for (const issue of section.openIssues) {
+      if (issue.errorMessage.toLowerCase().includes("18 or older")) {
+        return issue.errorMessage;
+      }
+    }
+  }
+  return null;
+}
+
+// After submitting an answer, april may reject it and report it right
+// back as an open issue on the same dataKey (e.g. an SSN that fails
+// validation) instead of accepting it and moving on. Scans every
+// section, not just the current one, since an issue can land somewhere
+// other than where the question originated — so the current question
+// stays put with april's exact error message instead of silently
+// advancing past a rejected answer.
+function findOpenIssueMessage(
+  data: AnalyzeReturnReadinessResponse,
+  dataKey: string
+): string | null {
+  for (const section of data.returnReadiness.progressReport.sections) {
+    const issue = section.openIssues.find((i) => i.dataKey === dataKey);
+    if (issue) return issue.errorMessage;
+  }
+  return null;
 }
 
 function flattenSectionItems(
@@ -96,19 +138,55 @@ function flattenSectionItems(
 // not-yet-complete section, in the order april itself returns sections
 // — not a cross-section merge, and not any custom priority of our own.
 // A section counts as complete once its progress reaches 1.
-function currentSectionItems(data: AnalyzeReturnReadinessResponse): OpenItem[] {
+function currentSectionItems(
+  data: AnalyzeReturnReadinessResponse,
+  answeredKeys: Set<string>
+): OpenItem[] {
   for (const section of inScopeSections(data)) {
     if (section.progress === 1) continue;
     // A section can be incomplete (progress < 1) yet have nothing left we
-    // can actually ask — e.g. its only remaining items have no dataKey and
-    // get filtered out above. Move on to the next section instead of
-    // stopping here, otherwise the questionnaire ends early even though a
-    // later in-scope section still has open questions.
-    const items = flattenSectionItems(section);
+    // can actually ask — e.g. its only remaining items have no dataKey
+    // (filtered out above), or are ones we've already answered locally
+    // but the backend still lists as open (answeredKeys — see its
+    // declaration for why that lag/cycle happens). Either way, from the
+    // user's perspective there's nothing left to do in this section, so
+    // move on to the next one instead of getting stuck here forever,
+    // even though a later in-scope section still has open questions.
+    const items = flattenSectionItems(section).filter(
+      (item) => !answeredKeys.has(item.dataKey)
+    );
     if (items.length === 0) continue;
-    return items;
+    return prioritizeDependentsGateBeforeFilingStatus(items);
   }
   return [];
+}
+
+// april sometimes returns the filing status question before the
+// "do you have dependents" question within the same section, but
+// filing status options (e.g. "Head of Household") depend on that
+// answer — so if both are open at once, ask isHaveDependents first
+// regardless of the order april gave them in. Only this specific
+// dataKey jumps the queue; any other dependents-related questions
+// (a dependent's name, SSN, relationship, etc.) stay in april's order.
+const DEPENDENTS_GATE_DATA_KEY = "primary.basicInfo.isHaveDependents";
+
+function isFilingStatusQuestion(item: OpenItem): boolean {
+  return (
+    /filing.?status/i.test(item.dataKey) ||
+    (item.kind === "requirement" && /filing.?status/i.test(item.questionText))
+  );
+}
+
+function prioritizeDependentsGateBeforeFilingStatus(items: OpenItem[]): OpenItem[] {
+  const hasBoth =
+    items.some((item) => item.dataKey === DEPENDENTS_GATE_DATA_KEY) &&
+    items.some(isFilingStatusQuestion);
+  if (!hasBoth) return items;
+  return [...items].sort((a, b) => {
+    const rank = (item: OpenItem) =>
+      item.dataKey === DEPENDENTS_GATE_DATA_KEY ? 0 : isFilingStatusQuestion(item) ? 2 : 1;
+    return rank(a) - rank(b);
+  });
 }
 
 function humanizeDataKey(dataKey: string): string {
@@ -217,12 +295,14 @@ const TaxQuestionnaireTab = ({
   const [answeredQuestions, setAnsweredQuestions] = useState<AnsweredQuestion[]>(
     () => getStoredAnswers(email)
   );
-  // Whether the user has agreed to the data-sharing notice below and
-  // their april account has been created — gates fetching/submitting
-  // anything until then. Remembered per user (via onConsent's
-  // recordAprilAccountCreated) so it's only asked once, not on every
-  // visit.
   const [consented, setConsented] = useState(() => hasCreatedAprilAccount(email));
+  // Once april flags this user as ineligible (e.g. under 18), remember
+  // it locally so a returning ineligible user is turned away
+  // immediately from a cached flag, instead of hitting april's API
+  // again just to learn the same permanent answer.
+  const [ineligibleMessage, setIneligibleMessage] = useState(() =>
+    getIneligibilityMessage(email)
+  );
   // Set while onConsent() (authorize + first data-in) is in flight, so
   // the consent screen can show progress and disable its button.
   const [consenting, setConsenting] = useState(false);
@@ -245,6 +325,19 @@ const TaxQuestionnaireTab = ({
   // question out from under the user.
   const loadIdRef = useRef(0);
 
+  // Applies a freshly-fetched readiness response, checking it for a
+  // hard eligibility failure first so the flag gets persisted (and the
+  // ineligible screen shown) the moment it's ever seen — from either
+  // the initial load or a subsequent answer submission.
+  const applyReadiness = (data: AnalyzeReturnReadinessResponse) => {
+    const message = findIneligibilityMessage(data);
+    if (message) {
+      recordIneligibility(email, message);
+      setIneligibleMessage(message);
+    }
+    setReadiness(data);
+  };
+
   const loadReadiness = async () => {
     const requestId = ++loadIdRef.current;
     setLoading(true);
@@ -252,7 +345,7 @@ const TaxQuestionnaireTab = ({
     try {
       const data = await analyzeReturnReadiness();
       if (loadIdRef.current !== requestId) return;
-      setReadiness(data);
+      applyReadiness(data);
     } catch (err) {
       if (loadIdRef.current !== requestId) return;
       console.error("Fetching return readiness failed", err);
@@ -263,8 +356,8 @@ const TaxQuestionnaireTab = ({
   };
 
   useEffect(() => {
-    if (consented) loadReadiness();
-  }, [consented]);
+    if (consented && !ineligibleMessage) loadReadiness();
+  }, [consented, ineligibleMessage]);
 
   const handleConsent = async () => {
     setConsenting(true);
@@ -280,9 +373,7 @@ const TaxQuestionnaireTab = ({
     }
   };
 
-  const items = readiness
-    ? currentSectionItems(readiness).filter((item) => !answeredKeys.has(item.dataKey))
-    : [];
+  const items = readiness ? currentSectionItems(readiness, answeredKeys) : [];
   const current = items[0] ?? null;
 
   useEffect(() => {
@@ -316,6 +407,18 @@ const TaxQuestionnaireTab = ({
         valueToSubmit
       ));
 
+      loadIdRef.current++; // supersede any loadReadiness() still in flight
+      applyReadiness(freshReadiness);
+
+      const issueMessage = findOpenIssueMessage(freshReadiness, current.dataKey);
+      if (issueMessage) {
+        // april rejected this answer and re-flagged the same field as an
+        // open issue — keep the user on this question with april's exact
+        // error message instead of marking it answered and moving on.
+        setError(issueMessage);
+        return;
+      }
+
       const entry: AnsweredQuestion = {
         dataKey: current.dataKey,
         sectionName: current.sectionName,
@@ -328,8 +431,6 @@ const TaxQuestionnaireTab = ({
       };
 
       setAnsweredKeys((prev) => new Set(prev).add(current.dataKey));
-      loadIdRef.current++; // supersede any loadReadiness() still in flight
-      setReadiness(freshReadiness);
       setAnsweredQuestions(recordAnsweredQuestion(email, entry));
     } catch (err) {
       console.error("Submitting answer failed", err);
@@ -338,6 +439,21 @@ const TaxQuestionnaireTab = ({
       setSubmitting(false);
     }
   };
+
+  // A hard eligibility failure (e.g. under 18) disqualifies the user
+  // entirely — check this before anything else (even the consent
+  // screen), so a returning ineligible user never triggers another
+  // april API call just to learn the same permanent answer again.
+  if (ineligibleMessage) {
+    return (
+      <div className="questionnaire">
+        <div className="card questionnaire__done">
+          <h3>You're not eligible to file</h3>
+          <p className="questionnaire__helper--error">{ineligibleMessage}</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!consented) {
     return (

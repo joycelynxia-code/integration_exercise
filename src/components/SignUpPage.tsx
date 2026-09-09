@@ -15,7 +15,9 @@ interface SignUpPageProps {
 }
 
 const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
-  const [fullName, setFullName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [middleName, setMiddleName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [addressLine1, setAddressLine1] = useState("");
   const [addressLine2, setAddressLine2] = useState("");
   const [city, setCity] = useState("");
@@ -27,7 +29,8 @@ const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const trimmedName = fullName.trim();
+  const trimmedFirstName = firstName.trim();
+  const trimmedLastName = lastName.trim();
   const trimmedEmail = email.trim();
 
   const emailValid = isValidEmail(trimmedEmail);
@@ -35,7 +38,8 @@ const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
   const ssnValid = isValidSsn(ssn);
 
   const canSubmit =
-    trimmedName.length > 0 &&
+    trimmedFirstName.length > 0 &&
+    trimmedLastName.length > 0 &&
     addressLine1.trim().length > 0 &&
     city.trim().length > 0 &&
     state.trim().length > 0 &&
@@ -50,12 +54,11 @@ const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
     e.preventDefault();
     if (!canSubmit) return;
 
-    const [firstName, ...rest] = trimmedName.split(/\s+/);
-
     onSignUp(trimmedEmail, {
       ...EMPTY_SETTINGS,
-      firstName,
-      lastName: rest.join(" "),
+      firstName: trimmedFirstName,
+      middleName: middleName.trim(),
+      lastName: trimmedLastName,
       birthday,
       phone: normalizePhoneDigits(phone),
       ssn: normalizeSsn(ssn),
@@ -76,18 +79,46 @@ const SignUpPage = ({ onSignUp, onSwitchToLogin }: SignUpPageProps) => {
         <p className="landing__subtitle">Create your account</p>
 
         <form className="home__settings" onSubmit={handleSubmit}>
-          <div className="home__settings-field home__settings-field--full">
-            <label className="home__settings-label" htmlFor="fullName">
-              Full name
-            </label>
-            <input
-              id="fullName"
-              className="home__settings-input"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Jane Doe"
-              autoComplete="name"
-            />
+          <div className="home__settings-row">
+            <div className="home__settings-field">
+              <label className="home__settings-label" htmlFor="firstName">
+                First name
+              </label>
+              <input
+                id="firstName"
+                className="home__settings-input"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                placeholder="Jane"
+                autoComplete="given-name"
+              />
+            </div>
+            <div className="home__settings-field">
+              <label className="home__settings-label" htmlFor="middleName">
+                Middle name
+              </label>
+              <input
+                id="middleName"
+                className="home__settings-input"
+                value={middleName}
+                onChange={(e) => setMiddleName(e.target.value)}
+                placeholder="M"
+                autoComplete="additional-name"
+              />
+            </div>
+            <div className="home__settings-field">
+              <label className="home__settings-label" htmlFor="lastName">
+                Last name
+              </label>
+              <input
+                id="lastName"
+                className="home__settings-input"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                placeholder="Doe"
+                autoComplete="family-name"
+              />
+            </div>
           </div>
 
           <div className="home__settings-field home__settings-field--full">

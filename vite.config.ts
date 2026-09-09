@@ -98,8 +98,8 @@ function aprilAuthProxy(env: Record<string, string>): Plugin {
                 taxYear: 2025,
                 createUserIfMissing: true,
                 isTermsAccepted: true,
-                openAt: "/flow",
-                isKycConfirmed: true,
+                openAt: "/filing/fix",
+                // isKycConfirmed: true,
               }),
             }
           );

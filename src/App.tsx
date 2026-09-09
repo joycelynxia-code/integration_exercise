@@ -9,15 +9,15 @@ import {
   invokeGlobalUserData,
   setUserPricing,
 } from "./lib/aprilApi";
-import { getMockAccount } from "./lib/mockAccount";
 import { getStoredSettings, saveStoredSettings, type UserSettings } from "./lib/settingsStore";
 import { hasCreatedAprilAccount, recordAprilAccountCreated } from "./lib/accountStore";
+import { normalizeSsn } from "./lib/validators";
 
 // Base URL for the april filing flow; the userAuthCode from
 // authorizeUser() is appended when the user starts filing.
 const APRIL_BASE_PATH = "https://tax-sandbox.getapril.com";
 
-const TIER_PRICING: Record<ReturnType<typeof getMockAccount>["tier"], number> = {
+const TIER_PRICING: Record<UserSettings["tier"], number> = {
   "Tier 1": 10,
   "Tier 2": 20,
 };
@@ -54,7 +54,7 @@ function App() {
       const { userAuthCode: code } = await authorizeUser(userEmail);
       setUserAuthCode(code);
 
-      const { tier } = getMockAccount(userEmail);
+      const { tier } = getStoredSettings(userEmail);
       try {
         await setUserPricing(TIER_PRICING[tier]);
       } catch (err) {
@@ -87,10 +87,9 @@ function App() {
       setUserAuthCode(code);
 
       const settings = getStoredSettings(email);
-      const account = getMockAccount(email);
 
       try {
-        await setUserPricing(TIER_PRICING[account.tier]);
+        await setUserPricing(TIER_PRICING[settings.tier]);
       } catch (err) {
         console.error("Setting user pricing failed", err);
       }
@@ -103,7 +102,7 @@ function App() {
               middleName: settings.middleName ?? "",
               lastName: settings.lastName,
               birthDate: settings.birthday,
-              socialSecurityNumber: settings.ssn || account.ssn,
+              socialSecurityNumber: normalizeSsn(settings.ssn),
               homeAddress: {
                 country: "US",
                 state: settings.state,
@@ -118,8 +117,8 @@ function App() {
           filing: {
             refundDepositMethod: "PARTNER_DIRECT_ACCOUNT",
             refundBankAccount: {
-              accountNumber: account.accountNumber,
-              routingNumber: account.routingNumber,
+              accountNumber: settings.accountNumber,
+              routingNumber: settings.routingNumber,
               accountType: "CHECKING",
               isBusinessAccount: false,
               isDebitEligible: true,

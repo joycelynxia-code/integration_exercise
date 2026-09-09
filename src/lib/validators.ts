@@ -29,7 +29,9 @@ export function isValidSsn(value: string): boolean {
   return SSN_PATTERN.test(value.trim());
 }
 
+// Digits only, no dashes — this is what gets stored and sent to april
+// as socialSecurityNumber (App.tsx, SettingsTab.tsx), which expects a
+// plain 9-digit string.
 export function normalizeSsn(value: string): string {
-  const digits = value.replace(/\D/g, "");
-  return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5, 9)}`;
+  return value.replace(/\D/g, "");
 }

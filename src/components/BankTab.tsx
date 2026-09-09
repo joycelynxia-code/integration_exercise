@@ -1,4 +1,4 @@
-import { getMockAccount } from "../lib/mockAccount";
+import { getStoredSettings } from "../lib/settingsStore";
 
 interface BankTabProps {
   email: string;
@@ -10,7 +10,7 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 });
 
 const BankTab = ({ email }: BankTabProps) => {
-  const account = getMockAccount(email);
+  const account = getStoredSettings(email);
 
   return (
     <>

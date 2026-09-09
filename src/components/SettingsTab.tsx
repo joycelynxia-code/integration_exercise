@@ -6,7 +6,7 @@ import {
 } from "../lib/settingsStore";
 import { invokeGlobalUserData } from "../lib/aprilApi";
 import { hasCreatedAprilAccount } from "../lib/accountStore";
-import { getMockAccount } from "../lib/mockAccount";
+import { normalizeSsn } from "../lib/validators";
 
 interface SettingsTabProps {
   email: string;
@@ -42,7 +42,6 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
     setSaving(true);
     setError(null);
     try {
-      const account = getMockAccount(email);
       await invokeGlobalUserData({
         userData: {
           primary: {
@@ -51,7 +50,7 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
               middleName: settings.middleName ?? "",
               lastName: settings.lastName,
               birthDate: settings.birthday,
-              socialSecurityNumber: settings.ssn || account.ssn,
+              socialSecurityNumber: normalizeSsn(settings.ssn),
               homeAddress: {
                 country: "US",
                 state: settings.state,
@@ -66,8 +65,8 @@ const SettingsTab = ({ email }: SettingsTabProps) => {
           filing: {
             refundDepositMethod: "PARTNER_DIRECT_ACCOUNT",
             refundBankAccount: {
-              accountNumber: account.accountNumber,
-              routingNumber: account.routingNumber,
+              accountNumber: settings.accountNumber,
+              routingNumber: settings.routingNumber,
               accountType: "CHECKING",
               isBusinessAccount: false,
               isDebitEligible: true,

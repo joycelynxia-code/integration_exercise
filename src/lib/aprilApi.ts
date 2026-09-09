@@ -313,12 +313,23 @@ export async function analyzeReturnReadiness(): Promise<AnalyzeReturnReadinessRe
     },
   });
 
+
   const data: AnalyzeReturnReadinessResponse = await res.json();
   if (!res.ok || data.status?.code !== "OK") {
     throw new Error(
       `Analyzing return readiness failed: ${data.status?.message ?? res.status}`
     );
   }
+  console.log(data)
+  console.log(
+    "[aprilApi] section names + progress:",
+    data.returnReadiness.progressReport.sections.map((s) => ({
+      name: s.name,
+      progress: s.progress,
+      openRequirements: s.openRequirements.length,
+      openIssues: s.openIssues.length,
+    }))
+  );
 
   return data;
 }
@@ -368,6 +379,7 @@ export async function submitReadinessAnswers(
   }
 
   console.log(`[aprilApi] POST ${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`);
+  console.log("[aprilApi] data-in payload (answers → nested userData):", answers, userData);
   const res = await fetch(`${APRIL_API_BASE}v2/incoming/invoke/GLOBAL`, {
     method: "POST",
     headers: {
@@ -390,6 +402,12 @@ export async function submitReadinessAnswers(
   }
 
   const readiness = await analyzeReturnReadiness();
+  console.log(
+    "[aprilApi] readiness after this write (Spouse section):",
+    readiness.returnReadiness.progressReport.sections.find(
+      (s) => s.name === "Spouse"
+    )
+  );
   return { status: data.status, readiness };
 }
 
