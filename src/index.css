@@ -687,6 +687,23 @@ button:focus-visible {
   padding: 0.65em 1.75em;
 }
 
+.questionnaire__edit-row {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.questionnaire__edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.questionnaire__edit-actions .questionnaire__submit {
+  margin-top: 0;
+}
+
 .questionnaire__done {
   margin-top: 1.5rem;
   padding: 1.5rem 1.75rem;

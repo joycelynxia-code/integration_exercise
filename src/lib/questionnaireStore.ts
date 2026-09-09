@@ -7,6 +7,16 @@ export interface AnsweredQuestion {
   sectionName: string;
   questionText: string;
   answer: string;
+  // The exact value sent to april for this answer (a converted boolean, a
+  // non-string option value, etc.) — kept alongside the display `answer`
+  // label so an edit can resubmit the right type without re-deriving it,
+  // and so a <select> can be pre-selected by value rather than by label.
+  rawAnswer: string | number | boolean;
+  // The requirement's dataCollectionOptions, if any — empty for
+  // free-text/date/issue-derived answers. Kept so editing this answer
+  // later can rebuild the same <select> even though april no longer
+  // reports an already-answered question as "open".
+  options: unknown[];
   answeredAt: string;
 }
 
@@ -17,7 +27,14 @@ function storageKey(email: string): string {
 export function getStoredAnswers(email: string): AnsweredQuestion[] {
   try {
     const raw = localStorage.getItem(storageKey(email));
-    return raw ? (JSON.parse(raw) as AnsweredQuestion[]) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Partial<AnsweredQuestion>[];
+    // Backfill entries saved before rawAnswer/options existed.
+    return parsed.map((entry) => ({
+      ...entry,
+      rawAnswer: entry.rawAnswer ?? entry.answer ?? "",
+      options: entry.options ?? [],
+    })) as AnsweredQuestion[];
   } catch {
     return [];
   }

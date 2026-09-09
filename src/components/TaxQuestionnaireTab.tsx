@@ -134,6 +134,22 @@ function flattenSectionItems(
   return items;
 }
 
+// Every dataKey currently reported as an open requirement or issue,
+// across all in-scope sections — used after an edit to tell which
+// previously-answered fields the backend has newly invalidated or
+// re-opened as a side effect (e.g. changing state reopens county;
+// changing "do you have dependents" changes which filing statuses are
+// valid), as opposed to fields that are simply still settling.
+function openItemDataKeys(data: AnalyzeReturnReadinessResponse): Set<string> {
+  const keys = new Set<string>();
+  for (const section of inScopeSections(data)) {
+    for (const item of flattenSectionItems(section)) {
+      keys.add(item.dataKey);
+    }
+  }
+  return keys;
+}
+
 // The current question is always the first open item of the first
 // not-yet-complete section, in the order april itself returns sections
 // — not a cross-section merge, and not any custom priority of our own.
@@ -338,6 +354,38 @@ const TaxQuestionnaireTab = ({
     setReadiness(data);
   };
 
+  // Shared by the normal "answer the current question" flow and by
+  // editing a previously-answered one: derives the value to send
+  // (yes/no → boolean, a selected option → its raw value, else the raw
+  // text), submits it, applies the fresh readiness, and reports back
+  // whether april immediately re-flagged this exact dataKey as an open
+  // issue — callers decide what that means for their own state.
+  const submitAnswerFor = async (dataKey: string, options: unknown[], answer: string) => {
+    const selectedOption = options.find((o) => optionValue(o) === answer);
+    const isYesNo = isYesNoOptions(options);
+    const valueToSubmit: string | number | boolean = isYesNo
+      ? answerToBoolean(answer)
+      : selectedOption
+        ? optionRawValue(selectedOption)
+        : answer;
+
+    // submitReadinessAnswer always follows its data-in POST with a
+    // fresh analyzeReturnReadiness GET internally — apply that result
+    // directly instead of issuing a second, redundant GET.
+    const { readiness: freshReadiness } = await submitReadinessAnswer(dataKey, valueToSubmit);
+
+    loadIdRef.current++; // supersede any loadReadiness() still in flight
+    applyReadiness(freshReadiness);
+
+    const issueMessage = findOpenIssueMessage(freshReadiness, dataKey);
+    return {
+      valueToSubmit,
+      selectedOption,
+      issueMessage,
+      freshReadiness,
+    };
+  };
+
   const loadReadiness = async () => {
     const requestId = ++loadIdRef.current;
     setLoading(true);
@@ -380,37 +428,34 @@ const TaxQuestionnaireTab = ({
     setAnswer(current?.kind === "issue" ? current.prefill : "");
   }, [current?.dataKey]);
 
+  useEffect(() => {
+    // Whichever question is about to be shown next may have had its
+    // options invalidated by an earlier answer without april's API
+    // reflecting that in the snapshot that got us here — e.g. picking a
+    // different state doesn't remove the county question, but should
+    // change which counties are valid, and that change doesn't always
+    // show up in the readiness snapshot returned by the state answer
+    // itself. Re-fetching right before display gives april's backend one
+    // more chance to have recomputed it.
+    if (current && consented && !ineligibleMessage) {
+      loadReadiness();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.dataKey]);
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!current) return;
     setSubmitting(true);
     setError(null);
     try {
-      const selectedOption =
-        current.kind === "requirement"
-          ? current.options.find((o) => optionValue(o) === answer)
-          : undefined;
-      const isYesNo =
-        current.kind === "requirement" && isYesNoOptions(current.options);
-      const valueToSubmit: string | number | boolean = isYesNo
-        ? answerToBoolean(answer)
-        : selectedOption
-          ? optionRawValue(selectedOption)
-          : answer;
-
-      // submitReadinessAnswer always follows its data-in POST with a
-      // fresh analyzeReturnReadiness GET internally — apply that
-      // result directly instead of issuing a second, redundant GET.
-      let freshReadiness: AnalyzeReturnReadinessResponse;
-      ({ readiness: freshReadiness } = await submitReadinessAnswer(
+      const options = current.kind === "requirement" ? current.options : [];
+      const { valueToSubmit, selectedOption, issueMessage } = await submitAnswerFor(
         current.dataKey,
-        valueToSubmit
-      ));
+        options,
+        answer
+      );
 
-      loadIdRef.current++; // supersede any loadReadiness() still in flight
-      applyReadiness(freshReadiness);
-
-      const issueMessage = findOpenIssueMessage(freshReadiness, current.dataKey);
       if (issueMessage) {
         // april rejected this answer and re-flagged the same field as an
         // open issue — keep the user on this question with april's exact
@@ -427,6 +472,8 @@ const TaxQuestionnaireTab = ({
             ? current.questionText
             : humanizeDataKey(current.dataKey),
         answer: selectedOption ? optionLabel(selectedOption) : answer,
+        rawAnswer: valueToSubmit,
+        options,
         answeredAt: new Date().toISOString(),
       };
 
@@ -437,6 +484,74 @@ const TaxQuestionnaireTab = ({
       setError("Couldn't save your answer. Please try again.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  // Inline editing of a previously-answered row. Only one row can be
+  // edited at a time — editingKey is that row's dataKey.
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [editAnswer, setEditAnswer] = useState("");
+  const [editSubmitting, setEditSubmitting] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+
+  const startEditing = (entry: AnsweredQuestion) => {
+    setEditingKey(entry.dataKey);
+    setEditAnswer(String(entry.rawAnswer));
+    setEditError(null);
+  };
+
+  const cancelEditing = () => {
+    setEditingKey(null);
+    setEditAnswer("");
+    setEditError(null);
+  };
+
+  const handleEditSubmit = async (entry: AnsweredQuestion, e: FormEvent) => {
+    e.preventDefault();
+    setEditSubmitting(true);
+    setEditError(null);
+    try {
+      const { valueToSubmit, selectedOption, issueMessage, freshReadiness } =
+        await submitAnswerFor(entry.dataKey, entry.options, editAnswer);
+
+      if (issueMessage) {
+        // Same rule as the normal flow: don't silently accept a rejected
+        // edit — keep the row in edit mode with april's exact error.
+        setEditError(issueMessage);
+        return;
+      }
+
+      const updated: AnsweredQuestion = {
+        ...entry,
+        answer: selectedOption ? optionLabel(selectedOption) : editAnswer,
+        rawAnswer: valueToSubmit,
+        answeredAt: new Date().toISOString(),
+      };
+      setAnsweredQuestions(recordAnsweredQuestion(email, updated));
+
+      // Unlike the normal forward flow (where a re-opened dataKey stays
+      // permanently hidden to break backend cycles — see answeredKeys'
+      // declaration), an explicit edit is a deliberate user action: if it
+      // reopened or invalidated some OTHER previously-answered field
+      // (e.g. this state change reopening county, or this dependents
+      // change reopening filing status), un-hide that field so it
+      // resurfaces as the next question to reconcile, instead of
+      // silently leaving a now-stale answer in place. The edited field
+      // itself stays hidden either way.
+      setAnsweredKeys((prev) => {
+        const stillOpen = openItemDataKeys(freshReadiness);
+        const next = new Set(prev);
+        for (const key of stillOpen) {
+          if (key !== entry.dataKey) next.delete(key);
+        }
+        return next;
+      });
+      cancelEditing();
+    } catch (err) {
+      console.error("Submitting edited answer failed", err);
+      setEditError("Couldn't save your change. Please try again.");
+    } finally {
+      setEditSubmitting(false);
     }
   };
 
@@ -583,14 +698,77 @@ const TaxQuestionnaireTab = ({
 
       {!loading && !current && answeredQuestions.length > 0 && (
         <ul className="card home__document-list questionnaire__answers">
-          {answeredQuestions.map((entry) => (
-            <li key={entry.dataKey} className="home__document-row">
-              <span className="home__document-name">
-                <span>{entry.questionText}</span>
-                <span className="home__document-type">{entry.answer}</span>
-              </span>
-            </li>
-          ))}
+          {answeredQuestions.map((entry) =>
+            entry.dataKey === editingKey ? (
+              <li key={entry.dataKey} className="home__document-row">
+                <form
+                  className="questionnaire__edit-row"
+                  onSubmit={(e) => handleEditSubmit(entry, e)}
+                >
+                  <span className="home__document-name">{entry.questionText}</span>
+                  {editError && (
+                    <p className="questionnaire__helper--error">{editError}</p>
+                  )}
+                  {entry.options.length > 0 ? (
+                    <select
+                      className="home__settings-input"
+                      value={editAnswer}
+                      onChange={(e) => setEditAnswer(e.target.value)}
+                      autoFocus
+                    >
+                      <option value="" disabled>
+                        Choose an answer…
+                      </option>
+                      {entry.options.map((option, i) => (
+                        <option key={i} value={optionValue(option)}>
+                          {optionLabel(option)}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type={isDateQuestion([entry.questionText, entry.dataKey]) ? "date" : "text"}
+                      className="home__settings-input"
+                      value={editAnswer}
+                      onChange={(e) => setEditAnswer(e.target.value)}
+                      autoFocus
+                    />
+                  )}
+                  <div className="questionnaire__edit-actions">
+                    <button
+                      type="submit"
+                      className="landing__cta questionnaire__submit"
+                      disabled={editSubmitting || !editAnswer}
+                    >
+                      {editSubmitting ? "Saving…" : "Save"}
+                    </button>
+                    <button
+                      type="button"
+                      className="questionnaire__submit"
+                      onClick={cancelEditing}
+                      disabled={editSubmitting}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </li>
+            ) : (
+              <li key={entry.dataKey} className="home__document-row">
+                <span className="home__document-name">
+                  <span>{entry.questionText}</span>
+                  <span className="home__document-type">{entry.answer}</span>
+                </span>
+                <button
+                  type="button"
+                  className="questionnaire__submit"
+                  onClick={() => startEditing(entry)}
+                >
+                  Edit
+                </button>
+              </li>
+            )
+          )}
         </ul>
       )}
 
