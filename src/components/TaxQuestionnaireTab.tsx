@@ -34,6 +34,7 @@ type OpenItem =
       dataKey: string;
       prefill: string;
       helperText: string;
+      options: unknown[];
     }
   | {
       kind: "requirement";
@@ -48,7 +49,7 @@ type OpenItem =
 // household" part of april's onboarding flow — income, deductions,
 // credits, and submission are out of scope for now, so their sections
 // are filtered out entirely rather than asked about.
-const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you", "Household", "Spouse"]);
+const IN_SCOPE_SECTION_NAMES = new Set(["Onboarding", "About you", "Spouse"]);
 
 function inScopeSections(data: AnalyzeReturnReadinessResponse) {
   return data.returnReadiness.progressReport.sections.filter((section) =>
@@ -68,7 +69,7 @@ function findIneligibilityMessage(
 ): string | null {
   for (const section of data.returnReadiness.progressReport.sections) {
     for (const issue of section.openIssues) {
-      if (issue.errorMessage.toLowerCase().includes("18 or older")) {
+      if (issue.errorMessage?.toLowerCase().includes("18 or older")) {
         return issue.errorMessage;
       }
     }
@@ -114,6 +115,7 @@ function flattenSectionItems(
       dataKey: issue.dataKey,
       prefill: issue.observedValue ?? "",
       helperText: issue.errorMessage,
+      options: issue.dataCollectionOptions ?? [],
     });
   }
 
@@ -428,31 +430,15 @@ const TaxQuestionnaireTab = ({
     setAnswer(current?.kind === "issue" ? current.prefill : "");
   }, [current?.dataKey]);
 
-  useEffect(() => {
-    // Whichever question is about to be shown next may have had its
-    // options invalidated by an earlier answer without april's API
-    // reflecting that in the snapshot that got us here — e.g. picking a
-    // different state doesn't remove the county question, but should
-    // change which counties are valid, and that change doesn't always
-    // show up in the readiness snapshot returned by the state answer
-    // itself. Re-fetching right before display gives april's backend one
-    // more chance to have recomputed it.
-    if (current && consented && !ineligibleMessage) {
-      loadReadiness();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current?.dataKey]);
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!current) return;
     setSubmitting(true);
     setError(null);
     try {
-      const options = current.kind === "requirement" ? current.options : [];
       const { valueToSubmit, selectedOption, issueMessage } = await submitAnswerFor(
         current.dataKey,
-        options,
+        current.options,
         answer
       );
 
@@ -473,7 +459,7 @@ const TaxQuestionnaireTab = ({
             : humanizeDataKey(current.dataKey),
         answer: selectedOption ? optionLabel(selectedOption) : answer,
         rawAnswer: valueToSubmit,
-        options,
+        options: current.options,
         answeredAt: new Date().toISOString(),
       };
 
@@ -646,7 +632,7 @@ const TaxQuestionnaireTab = ({
             </>
           )}
 
-          {current.kind === "requirement" && current.options.length > 0 ? (
+          {current.options.length > 0 ? (
             <select
               className="home__settings-input"
               value={answer}
@@ -695,6 +681,20 @@ const TaxQuestionnaireTab = ({
           </button>
         </div>
       )}
+
+
+
+          {/* <button
+            type="button"
+            className="landing__cta questionnaire__submit"
+            onClick={onFileTaxes}
+            disabled={!isFilingReady}
+          >
+            go to april
+          </button> */}
+
+
+
 
       {!loading && !current && answeredQuestions.length > 0 && (
         <ul className="card home__document-list questionnaire__answers">

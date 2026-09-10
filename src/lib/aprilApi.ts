@@ -70,7 +70,7 @@ export async function authorizePartner(): Promise<AuthorizeResponse> {
 export async function authorizeUser(
   email: string
 ): Promise<UserAuthCodeResponse> {
-  console.log("[aprilApi] POST /api/user-auth-code");
+  console.log(`[aprilApi] POST /api/user-auth-code for userId=${email}`);
   const res = await fetch("/api/user-auth-code", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -88,6 +88,9 @@ export async function authorizeUser(
 
   userAccessToken = data.userAccessToken;
   userAuthCode = data.userAuthCode;
+  console.log(
+    `[aprilApi] authorized userId=${email} -> userAuthCode=${data.userAuthCode}`
+  );
   return data;
 }
 
@@ -263,6 +266,11 @@ export interface ReadinessOpenIssue {
   dataKey: string;
   observedValue: string | null;
   errorMessage: string;
+  // Present on issues tied to a fixed-choice field (e.g. re-picking a
+  // state after an invalid value) — same shape as a requirement's
+  // dataCollectionOptions. Optional since not every issue is tied to a
+  // fixed set of choices (e.g. a free-text SSN correction).
+  dataCollectionOptions?: unknown[];
 }
 
 export interface ReadinessSection {
@@ -391,6 +399,7 @@ export async function submitReadinessAnswers(
       syncStrategy: "INSERT_OR_UPDATE",
       isVerified: true,
       waitForTaxCalculations: true,
+      // purpose: "FILING",
     }),
   });
 
