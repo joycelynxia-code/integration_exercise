@@ -1,0 +1,3 @@
+# Raw April payloads contain real PII — never commit them.
+payloads/
+out/
