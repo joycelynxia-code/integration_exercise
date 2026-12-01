@@ -1,0 +1,233 @@
+{
+  "profile": {
+    "household": {
+      "state_nexus": [
+        "TX"
+      ],
+      "filing_status": {
+        "federal": "MFJ"
+      }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000022",
+      "basic_info": {
+        "name": {
+          "first_name": "Robin",
+          "last_name": "Sample",
+          "middle_name": null,
+          "suffix": null
+        },
+        "age": {
+          "birth_date": "1979-02-20"
+        },
+        "occupation": "Self-employed",
+        "tax_situation_indicators": {
+          "is_married_on_final_day_of_tax_year": true,
+          "is_blind": false
+        },
+        "disability": {
+          "is_disabled": false
+        },
+        "education": {
+          "student_status": "NONE"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        }
+      },
+      "address": {
+        "residency_address": {
+          "address_line_1": "300 Test Blvd",
+          "apt_number": null,
+          "city": "Austin",
+          "state": "TX",
+          "zip_code": "78701"
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0022"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false
+      }
+    },
+    "spouse": {
+      "_id": "00000000-0000-4000-8000-000000000023",
+      "basic_info": {
+        "name": {
+          "first_name": "Morgan",
+          "last_name": "Sample",
+          "middle_name": null,
+          "suffix": null
+        },
+        "age": {
+          "birth_date": "1981-09-05"
+        },
+        "occupation": "Self-employed",
+        "tax_situation_indicators": {
+          "is_married_on_final_day_of_tax_year": true,
+          "is_blind": false
+        },
+        "disability": {
+          "is_disabled": false
+        },
+        "education": {
+          "student_status": "NONE"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0023"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false
+      }
+    },
+    "form_staging_data": {
+      "schedule_c_businesses": [
+        {
+          "business_owner_or_signer": {
+            "_id": "00000000-0000-4000-8000-000000000022"
+          },
+          "business_setup": "GIG_WORKER",
+          "name": "Robin Rides",
+          "business_code_number": "485310",
+          "business_description": {
+            "business_activity": "Rideshare driving"
+          },
+          "is_work_and_home_same_address": true,
+          "accounting_method": "CASH",
+          "is_material_participation": true,
+          "is_schedule_c_filed_last_year": true,
+          "f1099_issuance_info": {
+            "is_f1099_required": false
+          },
+          "is_business_vehicles": true,
+          "is_business_depreciable_assets": true,
+          "income_statement": {
+            "income": {
+              "total_gross_receipts_amount": 30000,
+              "other_income_info": {
+                "amount": 0
+              }
+            },
+            "expenses": {
+              "supplies_expense_amount": 200,
+              "commissions_and_fees_amount": 1500
+            }
+          },
+          "qualified_business_income_deduction_info": {
+            "qbi_category": "qualified_trade_business",
+            "qbi_income_amount": 0
+          },
+          "depreciation": {
+            "vehicles_standard_mileage": [
+              {
+                "vehicle_info": {
+                  "year": "2022-01-01",
+                  "make": "Honda",
+                  "model": "Civic"
+                },
+                "date_placed_in_service": "2022-02-01",
+                "business_use": {
+                  "mileage_allocation_business": 10000,
+                  "mileage_allocation_commuting": 0,
+                  "mileage_allocation_other": 4000,
+                  "parking_tolls_and_fees_amount": 600,
+                  "is_evidence_to_support_mileage_deduction_exists": "YES_NO_EVIDENCE"
+                }
+              }
+            ],
+            "assets": [
+              {
+                "description": "Old phone",
+                "date_placed_in_service": "2022-01-10",
+                "cost_of_asset_amt": 900,
+                "depreciable_life": "5",
+                "depreciation_method": "200DB",
+                "convention": "HY",
+                "business_use_percent": 100,
+                "accumulated_depreciation_amt": 600,
+                "date_of_disposition": "2025-06-30",
+                "sales_price_amt": 150,
+                "additions_to_basis_and_sales_expense_amt": 0
+              }
+            ]
+          }
+        },
+        {
+          "business_owner_or_signer": {
+            "_id": "00000000-0000-4000-8000-000000000023"
+          },
+          "business_setup": "BUSINESS",
+          "name": "Morgan Consulting",
+          "business_code_number": "541600",
+          "business_description": {
+            "business_activity": "Management consulting"
+          },
+          "is_work_and_home_same_address": "True",
+          "accounting_method": "accrual",
+          "is_material_participation": false,
+          "is_schedule_c_filed_last_year": false,
+          "is_business_vehicles": true,
+          "income_statement": {
+            "income": {
+              "total_gross_receipts_amount": 50000
+            },
+            "expenses": {
+              "office_expenses_amount": 900,
+              "legal_and_professional_service_amount": 2500,
+              "interest": {
+                "mortgage_interest_paid_banks_amount": 1200
+              }
+            }
+          },
+          "qualified_business_income_deduction_info": {
+            "qbi_category": "specified_service_trade_business"
+          },
+          "health_insurance": {
+            "health_insurance_premiums_paid_amt": 6000
+          },
+          "f1099nec_forms": [
+            {
+              "input_form_addressing_info": {
+                "issuer": {
+                  "name": "Delta Partners",
+                  "tin_tax_identification_number": "00-0000044"
+                }
+              },
+              "nonemployee_compensation_amt": 50000,
+              "fit_withheld": 2500
+            }
+          ],
+          "depreciation": {
+            "is_more_than_five_vehicles": false,
+            "vehicles_actual_expenses": [
+              {
+                "vehicle_info": {
+                  "year": "2020",
+                  "make": "Ford",
+                  "model": "Escape"
+                },
+                "date_placed_in_service": "2020-07-01",
+                "business_use_percent": 60,
+                "other_actual_expenses_amt": 5000,
+                "personal_property_taxes_paid_amt": 300,
+                "auto_loan_interest_paid_amt": 700,
+                "cost_of_asset_amt": 0,
+                "business_use": {
+                  "parking_tolls_and_fees_amount": 100,
+                  "is_evidence_to_support_mileage_deduction_exists": "YES_WRITTEN",
+                  "is_business_vehicle_available_for_personal_use": true,
+                  "is_five_percent_owner_or_related_person": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1050 @@
+[
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "section1256_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "section1256_identification"
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.cost_or_other_basis",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "cost_basis",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_acquired",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "date_acquired",
+  "transform": "",
+  "note": "\"VARIOUS\" when purchase_date_or_various = VARIOUS"
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_sold_or_disposed",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "date_sold",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.description_of_property",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "description",
+  "transform": "",
+  "note": "default \"Investment sale\" when empty"
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.proceeds",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "proceeds",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.wash_sale_loss_disallowed",
+  "status": "mapped",
+  "opentax_node": "f1099b",
+  "opentax_field": "box1g_wash_sale_loss_disallowed",
+  "transform": "f8949: folded into code W + adjustment_amount",
+  "note": "omitted when April adjustments already carry code W"
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].capital_gain_distributions_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box2a",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].cash_liquidation_distributions_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box9",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].exempt_interest_dividends_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box12",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box4",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "payerName",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "payerTin",
+  "transform": "digits",
+  "note": "digits only"
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].investment_expenses_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box6",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].noncash_liquidation_distributions_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box10",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].nondividend_distributions_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box3",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].ordinary_dividends_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box1a",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].private_activity_bond_int_amt",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box13",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].qualified_dividends_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box1b",
+  "transform": "",
+  "note": "warning if > box1a"
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].section_199a_dividends_amount",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box5",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_tax_exempt_amt",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box13",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_treasury_amt",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box12",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].foreign_country_or_us_possession",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box7",
+  "transform": "",
+  "note": "string as entered"
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].market_discount_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099int",
+  "opentax_field": "box10",
+  "transform": "",
+  "note": "OpenTax adds box 10 to interest: \u00a71278(b) current-inclusion election assumed"
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].tax_exempt_cusip",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box14",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].description",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box7_description",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].early_withdrawal_penalty",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box3_early_withdrawal_penalty",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "payer_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "payer_tin",
+  "transform": "digits",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].oid_amount",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box1_oid",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].other_periodic_interest",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box2_other_interest",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_line1",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.city",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_city",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.state",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_state",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_zip",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].qcd_amt",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "qcd_partial_amount | qcd_full",
+  "transform": "qcd >= gross -> qcd_full",
+  "note": "IRA items only; non-IRA QCD or QCD with a rollover -> not comparable (line 4b/5b)"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.net_gains_to_include_in_income_amt",
+  "status": "mapped",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_income_election",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.schedule_b.is_fin_cen_filing_required",
+  "status": "mapped",
+  "opentax_node": "schedule_b_part_iii",
+  "opentax_field": "fincen_form114_required",
+  "transform": "",
+  "note": "countries sent only with an affirmative FBAR answer"
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.year_end_roth_ira_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].roth_ira_value",
+  "transform": "",
+  "note": "sent only when a Roth excess (line 24) is derived"
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.year_end_roth_ira_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].roth_ira_value",
+  "transform": "",
+  "note": "sent only when a Roth excess (line 24) is derived"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "belongs_to"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "components_gain_loss_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; dependent IP PIN is e-file identity only",
+  "data_keys": "dependent_ip_pin"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; dependent IP PIN is e-file identity only",
+  "data_keys": "dependent_with_ip_pin"
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjusted_cost_basis",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "adjustment_codes/adjustment_amount",
+  "transform": "adjusted != reported -> add code B, amount = reported - adjusted",
+  "note": "skipped (warning) when April adjustments already have code B"
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].amt",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "adjustment_amount",
+  "transform": "sum of adjustments[].amt",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].code",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "adjustment_codes",
+  "transform": "concatenate distinct codes; lenient (CODE_x / x); unknown code -> error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.applicable_checkbox_on_form_8949",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "part",
+  "transform": "A/B/D/E -> f1099b.part; C/F/G-L -> f8949.part; lenient parse (letter, BOX_x, SHORT/LONG + REPORTED/NOT_REPORTED/NO_1099); unknown -> error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "recipient_ssn",
+  "transform": "recipient _id -> synthetic SSN (9 digits)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.purchase_date_or_various",
+  "status": "mapped",
+  "opentax_node": "f1099b|f8949",
+  "opentax_field": "date_acquired",
+  "transform": "VARIOUS -> \"VARIOUS\"; other values than PURCHASE_DATE/VARIOUS -> error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_country_or_us_possession",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "box8",
+  "transform": "",
+  "note": "string as entered"
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "f1099div",
+  "opentax_field": "recipient_tin",
+  "transform": "recipient _id -> synthetic SSN",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099int",
+  "opentax_field": "box11 + elect_bond_premium_amortization=true",
+  "transform": "",
+  "note": "\u00a7171 amortization election assumed"
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].acquisition_premium_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box6_acquisition_premium + box6_applies_to",
+  "transform": "taxable_oid unless box 1 empty and box 11 > 0",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "f1099oid",
+  "opentax_field": "recipient_tin",
+  "transform": "recipient _id -> synthetic SSN",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].is_backdoor_roth_rollover",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "(split item, no rollover_code)",
+  "transform": "converted part becomes its own IRA distribution item taxed at April's prorated box 2a",
+  "note": "OpenTax's rollover_code C adds box 2a to line 4b like a plain distribution and its Form 8606 output fails without a same-owner nondeductible contribution; basis netting with a conversion -> not comparable"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.carryover.prior_year.allowable_capital_loss",
+  "status": "mapped",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover / line_14_carryover",
+  "transform": "2025 Capital Loss Carryover Worksheet from April's prior-year inputs (signed; losses negative)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.carryover.prior_year.long_term_capital_gain_loss",
+  "status": "mapped",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_14_carryover",
+  "transform": "2025 Capital Loss Carryover Worksheet from April's prior-year inputs (signed; losses negative)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.carryover.prior_year.short_term_capital_gain_loss",
+  "status": "mapped",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover",
+  "transform": "2025 Capital Loss Carryover Worksheet from April's prior-year inputs (signed; losses negative)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.carryover.prior_year.taxable_income",
+  "status": "mapped",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover / line_14_carryover",
+  "transform": "2025 Capital Loss Carryover Worksheet from April's prior-year inputs (signed; losses negative)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.gross_income_prop_held_for_investment_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_gross_income",
+  "transform": "April total sent as manual amount; 1099s not flagged investment_property_for_form4952",
+  "note": "K-1 amounts assumed excluded; AMT refigure all zero"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.net_capital_gain_from_disposition_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_net_capital_gain",
+  "transform": "April total sent as manual amount; 1099s not flagged investment_property_for_form4952",
+  "note": "K-1 amounts assumed excluded; AMT refigure all zero"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.net_gain_from_disposition_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_net_disposition_gain",
+  "transform": "April total sent as manual amount; 1099s not flagged investment_property_for_form4952",
+  "note": "K-1 amounts assumed excluded; AMT refigure all zero"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.other_investment_expenses_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_expenses (+ investment_expenses_exclude_sourced_k1=true)",
+  "transform": "April total sent as manual amount; 1099s not flagged investment_property_for_form4952",
+  "note": "K-1 amounts assumed excluded; AMT refigure all zero"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.qual_dividends_in_gross_income_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_qualified_dividends",
+  "transform": "April total sent as manual amount; 1099s not flagged investment_property_for_form4952",
+  "note": "K-1 amounts assumed excluded; AMT refigure all zero"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.schedule_b.countries[*].name",
+  "status": "mapped",
+  "opentax_node": "schedule_b_part_iii",
+  "opentax_field": "foreign_countries[].name/irs_code",
+  "transform": "country name -> TY2025 IRS code (built-in table, or a valid IRS code as entered); unknown -> error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "on the owner's single code-J 1099-R",
+  "note": "no effect without a code-J distribution; >1 code-J item -> not comparable"
+ },
+ {
+  "april_path": "profile.primary.retirement.form_8606.ctyplus1_contribution_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": "read; assumed already included in traditional_ira_amount (warning)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line 22 = PY excess - (unused room + withdrawn)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line 24 = max(0, PY excess - unused room - withdrawn) + current Roth excess",
+  "note": "MAGI limit on Roth contributions not applied"
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line 12 withdrawals",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line 16 = max(0, PY excess - unused room - taxable IRA distributions - withdrawn) + contribution over limit",
+  "note": "compensation assumed >= limit"
+ },
+ {
+  "april_path": "profile.spouse.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "on the owner's single code-J 1099-R",
+  "note": "no effect without a code-J distribution; >1 code-J item -> not comparable"
+ },
+ {
+  "april_path": "profile.spouse.retirement.form_8606.ctyplus1_contribution_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": "read; assumed already included in traditional_ira_amount (warning)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line 22 = PY excess - (unused room + withdrawn)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line 24 = max(0, PY excess - unused room - withdrawn) + current Roth excess",
+  "note": "MAGI limit on Roth contributions not applied"
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line 12 withdrawals",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line 16 = max(0, PY excess - unused room - taxable IRA distributions - withdrawn) + contribution over limit",
+  "note": "compensation assumed >= limit"
+ },
+ {
+  "april_path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_tax_paid_amount",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099div",
+  "opentax_field": "box7 + holdingPeriodDays=61 + foreign_tax_without_form1116",
+  "transform": "",
+  "note": "no-Form-1116 election; total foreign tax over $300/$600 -> not comparable (not sent)"
+ },
+ {
+  "april_path": "profile.form_staging_data.interest_income.f1099oid_forms[*].tax_exempt_oid_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box11_tax_exempt_oid + box11_pab_oid=0",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].backdoor_roth_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "box1_gross_distribution of split item",
+  "transform": "converted amount (0/over gross -> whole gross) split from the rest",
+  "note": "see is_backdoor_roth_rollover"
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].is_rolled_over",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r",
+  "opentax_field": "rollover_code G/X + ira_rollover",
+  "transform": "IRA: assumed evidence (traditional->traditional IRA, 60-day, not inherited, not RMD, registration); IRA code G -> qualified plan destination",
+  "note": "non-IRA early (1/J/S) rollover: rerouted as box 2a less the rolled amount (OpenTax 5329 bug)"
+ },
+ {
+  "april_path": "profile.form_staging_data.retirement.f1099r_forms[*].non_backdoor_rollover_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r",
+  "opentax_field": "partial_rollover_amount",
+  "transform": "0 -> full rollover (G); < remainder -> X",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.disallowed_prior_year_interest_expense_amt",
+  "status": "rerouted",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_interest_expense",
+  "transform": "added to line 1",
+  "note": "line 2 needs filed 2024 Form 4952 + acceptance files; line 3 identical"
+ },
+ {
+  "april_path": "profile.primary.capital_gain_loss.investment_exp.investment_interest_expense_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_interest_expense",
+  "transform": "+ investment_interest_expense_excludes_sourced_k1, amt_refigure zeros",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.retirement.form_8606.basis_conversions_rollovers_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth contribution basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 24; no effect without code J"
+ },
+ {
+  "april_path": "profile.primary.retirement.form_8606.traditional_iras_basis_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r",
+  "opentax_field": "prior_ira_basis + form8606_distribution_evidence",
+  "transform": "on the owner's single traditional IRA distribution",
+  "note": "not comparable when: >1 IRA item, owner contributes this year, other spouse may have nondeductible contribution or basis, another taxable IRA item on the return, or a QCD on it"
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth contribution basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 24; no effect without code J"
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.year_end_trad_ira_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r | form5329",
+  "opentax_field": "year_end_ira_value / traditional_ira_value",
+  "transform": "integer",
+  "note": "used with Part I basis or a derived traditional excess"
+ },
+ {
+  "april_path": "profile.primary.retirement.sep_simple_qualified_plan_deductible_amount",
+  "status": "mapped_assumed",
+  "opentax_node": "sep_retirement",
+  "opentax_field": "sep_contribution (plan_type SEP)",
+  "transform": "",
+  "note": "April collects one deductible amount, no plan type"
+ },
+ {
+  "april_path": "profile.spouse.retirement.form_8606.basis_conversions_rollovers_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth contribution basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 24; no effect without code J"
+ },
+ {
+  "april_path": "profile.spouse.retirement.form_8606.traditional_iras_basis_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r",
+  "opentax_field": "prior_ira_basis + form8606_distribution_evidence",
+  "transform": "on the owner's single traditional IRA distribution",
+  "note": "not comparable when: >1 IRA item, owner contributes this year, other spouse may have nondeductible contribution or basis, another taxable IRA item on the return, or a QCD on it"
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth contribution basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 24; no effect without code J"
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.year_end_trad_ira_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099r | form5329",
+  "opentax_field": "year_end_ira_value / traditional_ira_value",
+  "transform": "integer",
+  "note": "used with Part I basis or a derived traditional excess"
+ },
+ {
+  "april_path": "profile.spouse.retirement.sep_simple_qualified_plan_deductible_amount",
+  "status": "mapped_assumed",
+  "opentax_node": "sep_retirement",
+  "opentax_field": "sep_contribution (plan_type SEP)",
+  "transform": "",
+  "note": "April collects one deductible amount, no plan type"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "components_description"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "foreign_treated_as_ordinary_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "foreign_treated_as_ordinary_amt_sp"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "form_1099b_other_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "form_1099b_other_amt_sp"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "form_1099b_other_description"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "form_1099b_other_description_sp"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "hedging_transaction_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "hedging_transaction_amt_sp"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "is_mixed_straddle_election is_mixed_straddle_account is_straddle_by_straddle is_net_section_1256"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "mixed_straddle_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "mixed_straddle_amt_sp"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "mixed_straddle_explanation"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "net_section_1256_carryback_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_acquired_date"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_belongs_to"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_cost_basis_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_description"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_gross_sales_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_sold_date"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "straddles_unrecognized_gain_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "unrecognized_group_acquired_date"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "unrecognized_group_belongs_to"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "unrecognized_group_cost_basis_amt"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "unrecognized_group_description"
+ },
+ {
+  "april_path": "",
+  "status": "ignored",
+  "opentax_node": "form6781",
+  "opentax_field": "",
+  "transform": "",
+  "note": "DIY interview question with no writes_to_profile (april-diy-filer-profile-fields-2025.json); never reaches the profile payload; Form 6781 has no profile path",
+  "data_keys": "unrecognized_group_fmv_last_day_year_amt"
+ },
+ {
+  "april_path": "profile.primary.retirement.form_8606.fthb_expenses_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 20"
+ },
+ {
+  "april_path": "profile.primary.retirement.plan_contributions.roth_ira_amount",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "no Roth contribution input in OpenTax (Form 8880 / 5329 current Roth excess is derived); lines schedule3_line4, line20"
+ },
+ {
+  "april_path": "profile.spouse.retirement.form_8606.fthb_expenses_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "added to Roth basis on the owner's code-J 1099-R",
+  "note": "same taxable amount as Form 8606 line 20"
+ },
+ {
+  "april_path": "profile.spouse.retirement.plan_contributions.roth_ira_amount",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "no Roth contribution input in OpenTax (Form 8880 / 5329 current Roth excess is derived); lines schedule3_line4, line20"
+ }
+]

@@ -1,0 +1,212 @@
+{
+  "profile": {
+    "household": {
+      "filing_status": {
+        "federal": "SINGLE"
+      },
+      "state_nexus": [
+        "TX"
+      ],
+      "tax_situation_indicators": {
+        "is_sale_of_virtual_currency": true,
+        "is_filed_extension_previously": true
+      },
+      "submissions": {
+        "localities": {
+          "federal": {
+            "payment_refund_method_details": {
+              "deposit_location": "NON_PARTNER_DIRECT_ACCOUNT",
+              "bank_accounts": [
+                {
+                  "account_number": "000123456789",
+                  "account_type": "checking",
+                  "routing_number": "011000015"
+                }
+              ],
+              "date": "2026-04-15"
+            }
+          }
+        }
+      }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000031",
+      "basic_info": {
+        "name": {
+          "first_name": "Alex",
+          "last_name": "Testcase",
+          "middle_name": null,
+          "suffix": null
+        },
+        "age": {
+          "birth_date": "1975-03-10"
+        },
+        "occupation": "Clerk",
+        "tax_situation_indicators": {
+          "is_blind": false,
+          "is_married_on_final_day_of_tax_year": false
+        },
+        "disability": {
+          "is_disabled": true,
+          "number_months_disabled": "12"
+        },
+        "education": {
+          "student_status": "PART_TIME",
+          "number_months_student": "3"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        },
+        "pension": {
+          "distributions_taken": {
+            "over_prior_3_years": 1500
+          }
+        },
+        "contact_info": {
+          "email_address": "alex@example.test",
+          "phone_number": "555-555-0100"
+        },
+        "pin": {
+          "identity_protection_pin": {
+            "is_ip_pin": true,
+            "ip_pin": "123456"
+          },
+          "prior_year_agi": {
+            "federal": {
+              "is_prior_year_agi": true,
+              "prior_year_agi": 15000
+            }
+          },
+          "self_select_pin": {
+            "federal": {
+              "is_self_select_pin": true,
+              "self_select_pin": "11111",
+              "next_year_self_select_pin": "22222",
+              "next_year_self_select_pin_signature_date": "2026-03-20"
+            }
+          }
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0031"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false,
+        "disallowances": {
+          "is_eic_disallowed": false,
+          "is_ctc_odc_disallowed": false,
+          "is_aotc_disallowed": true
+        },
+        "localities": {
+          "federal": {
+            "refund_applied_from_last_years_tax_refund": 200
+          }
+        },
+        "amendment": {
+          "federal": {
+            "reason_for_amending": "Corrected W-2 received"
+          }
+        }
+      },
+      "estimated_tax_payments": {
+        "federal": {
+          "payment": {
+            "amount": 1000
+          }
+        }
+      },
+      "extension_payments": {
+        "federal": 300
+      },
+      "extension": {
+        "federal": {
+          "is_citizen_out_of_country": false,
+          "total_payments_amt": 1200,
+          "total_tax_liability_amt": 150,
+          "paying_amt": 300
+        }
+      },
+      "address": {
+        "residency_address": {
+          "address_line_1": "10 Fixture Way",
+          "apt_number": null,
+          "city": "Austin",
+          "state": "TX",
+          "zip_code": "78701"
+        }
+      }
+    },
+    "form_staging_data": {
+      "jobs": [
+        {
+          "w2_info": {
+            "input_form_addressing_info": {
+              "issuer": {
+                "name": "Example Employer Inc",
+                "tin_tax_identification_number": "123456789",
+                "address": {
+                  "address_line_1": "1 Main St",
+                  "apt_number": null,
+                  "city": "Austin",
+                  "state": "TX",
+                  "zip_code": "78701"
+                }
+              },
+              "recipients": [
+                {
+                  "_id": "00000000-0000-4000-8000-000000000031"
+                }
+              ]
+            },
+            "wages": 5000,
+            "fit_withheld": 0,
+            "social_security_wages": 5000,
+            "social_security_tax_withheld": 310.0,
+            "medicare_wages": 5000,
+            "medicare_tax_withheld": 72.5,
+            "is_retirement_plan": false,
+            "is_statutory_employee": false,
+            "is_third_party_sick_pay": false
+          }
+        }
+      ],
+      "retirement": {
+        "f1099r_forms": [
+          {
+            "gross_distribution": 12000,
+            "taxable_amount": 12000,
+            "distribution_codes": [
+              "THREE"
+            ],
+            "capital_gain": 0,
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "987654321",
+                "name": "Example Disability Plan",
+                "address": {
+                  "zip_code": "78701",
+                  "state": "TX",
+                  "city": "Austin",
+                  "address_line_1": "2 Plan Rd",
+                  "apt_number": null
+                }
+              },
+              "recipients": [
+                {
+                  "_id": "00000000-0000-4000-8000-000000000031"
+                }
+              ]
+            },
+            "is_total_distribution": false,
+            "is_ira_sep_simple": false,
+            "is_taxable_amount_not_determined": false,
+            "fit_withheld": 0,
+            "is_backdoor_roth_rollover": false,
+            "is_rolled_over": false,
+            "state_input_form_info": []
+          }
+        ]
+      }
+    }
+  }
+}

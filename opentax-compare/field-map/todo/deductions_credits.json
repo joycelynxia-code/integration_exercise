@@ -1,0 +1,1537 @@
+[
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": "f1098t_info_issuer_address",
+  "label": "School address",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "filing_details.institutions[].us_address.line1",
+  "transform": "or concat into institution_a_address",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": "f1098t_info_issuer_city",
+  "label": "School city",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "filing_details.institutions[].us_address.city",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": "f1098t_info_issuer_state",
+  "label": "School state",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "filing_details.institutions[].us_address.state",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": "f1098t_info_issuer_zip_code",
+  "label": "School ZIP code",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "filing_details.institutions[].us_address.zip",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": "f1098t_info_issuer_name",
+  "label": "Name of school",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "institution_a_name",
+  "transform": "2nd 1098-T -> institution_b_name",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": "f1098t_info_issuer_tin",
+  "label": "FILER\u2019S employer identification no.",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "institution_a_ein",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].is_prior_year_1098t_with_box7_checked",
+  "data_keys": "is_py1098t_received",
+  "label": "Was a 1098-T received from this institution for ${TAX_YEAR - 1}$ with Box 7 checked?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "institution_a_1098t_box7_prior",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].is_received_f1098t",
+  "data_keys": "is_1098t_received",
+  "label": "Was a 1098-T received from this institution for ${TAX_YEAR}$?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "institution_a_1098t_received",
+  "transform": "",
+  "note": "If false, OpenTax needs missing_1098t_exception facts.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].is_at_least_half_time_student",
+  "data_keys": "is_enrolled_student_1",
+  "label": "Was this student enrolled at least half-time for one or more academic periods in ${TAX_YEAR}$ at an eligible institution leading towards a degree, certificate, or other post-secondary credential?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "enrolled_half_time",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].is_graduate_student",
+  "data_keys": "is_completed_four_years_education_1",
+  "label": "Did this student complete 4 or more years of post-secondary education before ${TAX_YEAR}$?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "completed_4_years_postsec",
+  "transform": "",
+  "note": "April key name misleading; label matches 4-years-completed.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].is_hope_or_aotc_claimed_already",
+  "data_keys": "is_aotc_limit_reached1",
+  "label": "Has the American Opportunity Tax Credit been claimed in 4 separate years for this student?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "aoc_claimed_4_prior_years",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].is_student_convict",
+  "data_keys": "is_convicted_drug_felony_1",
+  "label": "Was this student convicted of a felony for posession or distribution of a controlled substance before December 31, ${TAX_YEAR}$?",
+  "status": "mappable",
+  "opentax_node": "f8863",
+  "opentax_field": "felony_drug_conviction",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].amount_paid",
+  "data_keys": "cdcc_caregiver_info_amt_paid1",
+  "label": "Amount Paid",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].amount_paid",
+  "transform": "",
+  "note": "name_control and tax_liability_limit also required in filing_details.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].business.ein_employer_identification_number",
+  "data_keys": "cdcc_caregiver_info_ein1",
+  "label": "EIN",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].ein",
+  "transform": "digits only",
+  "note": "kind=business.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].business.name",
+  "data_keys": "cdcc_caregiver_info_business_name1",
+  "label": "Name",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].name",
+  "transform": "",
+  "note": "kind=business.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.address_line_1",
+  "data_keys": "cdcc_caregiver_info_address_line1",
+  "label": "Care provider street address",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].us_address.line1",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.city",
+  "data_keys": "cdcc_caregiver_info_city",
+  "label": "Care provider city",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].us_address.city",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.state",
+  "data_keys": "cdcc_caregiver_info_state",
+  "label": "Care provider state",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].us_address.state",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.zip_code",
+  "data_keys": "cdcc_caregiver_info_zip",
+  "label": "Care provider ZIP code",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].us_address.zip",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].is_household_employee",
+  "data_keys": "cdcc_caregiver_info_is_person_household_employee1",
+  "label": "Is this caregiver your household employee?",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].household_employee",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].person.first_name",
+  "data_keys": "cdcc_caregiver_info_person_first_name1",
+  "label": "First Name",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].first_name",
+  "transform": "",
+  "note": "kind=person.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].person.last_name",
+  "data_keys": "cdcc_caregiver_info_person_last_name1",
+  "label": "Last Name",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].last_name",
+  "transform": "",
+  "note": "kind=person.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].person.ssn_social_security_number",
+  "data_keys": "cdcc_caregiver_info_ssn1",
+  "label": "SSN",
+  "status": "mappable",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].ssn",
+  "transform": "digits only; synthetic",
+  "note": "kind=person.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].address.address_line_1",
+  "data_keys": "charity_street_address",
+  "label": "Charity street address",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_us_address.line1",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].address.apt_number",
+  "data_keys": "charity_suite_number",
+  "label": "Suite number",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_us_address.line2",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].address.city",
+  "data_keys": "charity_city",
+  "label": "City",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_us_address.city",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].address.state",
+  "data_keys": "charity_state",
+  "label": "State",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_us_address.state",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].address.zip_code",
+  "data_keys": "charity_zip_code",
+  "label": "ZIP code",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_us_address.zip",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].charity_name",
+  "data_keys": "charity_name_over_500",
+  "label": "What is the name of the charity you donated to?",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donee_organization_name",
+  "transform": "",
+  "note": "Form 8283 Section A col (a).",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].contribution_date",
+  "data_keys": "contribution_date",
+  "label": "Contribution date",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].date_contributed",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "DATE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].donor_acquired_date",
+  "data_keys": "date_acquired_property",
+  "label": "Date you acquired the property",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].date_acquired",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "DATE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].donor_cost_basis_amt",
+  "data_keys": "cost_adjusted_basis_donated_property",
+  "label": "Cost or adjusted basis of donated property",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].cost_or_adjusted_basis",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].fmv_amt",
+  "data_keys": "fair_market_value_donated_property",
+  "label": "Fair market value of donated property",
+  "status": "mappable",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].fmv",
+  "transform": "also schedule_a.noncash_contribution_items[].amount per item",
+  "note": "Per-item FMV; mapper currently uses aggregate only.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.deductions.home_mortgage_interest_amt",
+  "data_keys": "mortgage_interest",
+  "label": "Deductible mortgage interest",
+  "status": "mappable",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_8a_mortgage_interest_1098",
+  "transform": "",
+  "note": "Aggregate; no 1098 detail (box2 principal) for limit tests.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.deductions.medical_and_dental_expenses_amt",
+  "data_keys": "medical_dental_expenses",
+  "label": "Medical and dental expenses",
+  "status": "mappable",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_1_medical",
+  "transform": "",
+  "note": "Gross; OpenTax applies 7.5% AGI floor.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.deductions.other_state_local_tax_amt",
+  "data_keys": "other_state_local_taxes_paid_tax_year",
+  "label": "Other state and local taxes paid during ${TAX_YEAR}$ (if any)",
+  "status": "mappable",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_5a_other_state_income_tax",
+  "transform": "",
+  "note": "Assumes non-W-2 state/local income tax (estimates, prior balance); verify vs line 6.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.deductions.personal_property_taxes_amt",
+  "data_keys": "state_local_taxes_personal_property",
+  "label": "State and local taxes on personal property",
+  "status": "mappable",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_5c_personal_property_tax",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.deductions.real_estate_taxes_amt",
+  "data_keys": "state_local",
+  "label": "State and local taxes on real estate",
+  "status": "mappable",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_5b_real_estate_tax",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.educator_expense_deductions.educator_expenses_amount",
+  "data_keys": "educator_expenses_amount_primary",
+  "label": "I paid ...",
+  "status": "mappable",
+  "opentax_node": "educator_expenses",
+  "opentax_field": "educator1_expenses",
+  "transform": "",
+  "note": "900-hour K-12 test not asked.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.qualified_medical_expenses_paid_from_h_s_a",
+  "data_keys": "hsa_dist_used_on_qualified_medical_expenses_primary",
+  "label": "How much of your distribution was used for qualified medical expenses?",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "qualified_medical_expenses",
+  "transform": "",
+  "note": "Line 15.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.taxpayer_contributions_amount",
+  "data_keys": "hsa_taxpayer_contribution_amount_primary",
+  "label": "Did you make any contributions to your HSA for ${TAX_YEAR}$ that were not made through payroll deductions? This is uncommon - if you did, please enter the amount contributed here.",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "taxpayer_hsa_contributions",
+  "transform": "",
+  "note": "Line 2 (non-payroll contributions).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.value_of_hsaas_of_year_end",
+  "data_keys": "hsa_value_year_end_primary",
+  "label": "Enter the value of your HSAs as of December 31, ${TAX_YEAR}$",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "hsa_december_31_value",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.car_loan_interest_deduction[*].purchase_date",
+  "data_keys": "vehicle_purchase_date",
+  "label": "Enter the date you purchased this vehicle",
+  "status": "mappable",
+  "opentax_node": "schedule1a",
+  "opentax_field": "vehicle_loans[].vehicle_purchased_date",
+  "transform": "",
+  "note": "Must be 2025-2028.",
+  "question_types": [
+   "DATE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.car_loan_interest_deduction[*].vin_number",
+  "data_keys": "vin_number_interest",
+  "label": "Vehicle identification number (VIN)",
+  "status": "mappable",
+  "opentax_node": "schedule1a",
+  "opentax_field": "vehicle_loans[].vin",
+  "transform": "",
+  "note": "17-char VIN; owner via borrower_ssn not collected (assume primary).",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.carryforward_amt",
+  "data_keys": "5695_carryforward_from_prior_year",
+  "label": "Carryforward from line 16 of your ${TAX_YEAR-1}$ Form 5695",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "prior_year_carryforward",
+  "transform": "",
+  "note": "Prior-year Form 5695 line 16 carryforward.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.doors.next_expensive[*].cost_amt",
+  "data_keys": "next_most_expensive_door_cost",
+  "label": "Door cost",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.exterior_doors[].cost",
+  "transform": "",
+  "note": "One door row each.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.doors.next_expensive[*].qmid",
+  "data_keys": "next_most_expensive_door_qmid",
+  "label": "Qualified Manufacturer ID number (QMID)(first four characters)",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.exterior_doors[].qmid",
+  "transform": "",
+  "note": "QMID format ^[A-Z][0-9][A-Z][0-9]$.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.doors.qmid_number",
+  "data_keys": "expensive_door_qualified_manufacturer_id_number_qmid",
+  "label": "Most expensive door's Qualified Manufacturer ID number (QMID)(first four characters)",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.exterior_doors[].qmid",
+  "transform": "",
+  "note": "QMID must match ^[A-Z][0-9][A-Z][0-9]$.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].most_expensive_amt",
+  "data_keys": "energy_efficiency_most_expensive",
+  "label": "Most expensive item purchased",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_b.<slot>.cost",
+  "transform": "",
+  "note": "Slot chosen by improvement_type.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].qmid_number",
+  "data_keys": "expensive_item_purchased",
+  "label": "Qualified Manufacturer ID number (QMID) (first four characters)",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_b.<slot>.qmid",
+  "transform": "",
+  "note": "Slot chosen by improvement_type.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.insulation_amt",
+  "data_keys": "insulation_costs",
+  "label": "Insulation costs",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.insulation_cost",
+  "transform": "",
+  "note": "Flat insulation_cost also accepted.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.is_qualifies_residential_energy_property",
+  "data_keys": "improvements_for_home_in_US is_qualifies_for_energy_efficiency",
+  "label": "Did you make other improvements to your US residence that were originally placed in service by you?",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_b.originally_placed_in_service",
+  "transform": "",
+  "note": "Section B eligibility; home_in_us/home_addresses also needed.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.windows.most_expensive[*].cost_amt",
+  "data_keys": "window_skylight_cost",
+  "label": "Window or skylight cost",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.windows[].cost",
+  "transform": "",
+  "note": "One window row each.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.windows.most_expensive[*].qmid",
+  "data_keys": "window_qmid",
+  "label": "Qualifying Manufacturer ID number (QMID) (first four characters)",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.windows[].qmid",
+  "transform": "",
+  "note": "QMID format ^[A-Z][0-9][A-Z][0-9]$.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.fuel_cell.kilowatt_capacity",
+  "data_keys": "kilowatt_capacity_qualified_fuel_cell_property",
+  "label": "Kilowatt capacity of qualified fuel cell property",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "fuel_cell_kw_capacity",
+  "transform": "",
+  "note": "Part I line 7b.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.fuel_cell.qualifying_fuel_cell_amt",
+  "data_keys": "qualified_fuel_cell_property_costs",
+  "label": "Fuel cell property costs",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "fuel_cell_cost",
+  "transform": "",
+  "note": "Part I line 7a.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.geothermal_heatpump_amt",
+  "data_keys": "qualified_geothermal_heat_pump_property_costs",
+  "label": "Geothermal heat pump property",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "geothermal_cost",
+  "transform": "",
+  "note": "Part I line 4.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.qualifying_battery_storage_amt",
+  "data_keys": "qualified_battery_technology_costs",
+  "label": "Battery technology costs",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "battery_storage_cost",
+  "transform": "",
+  "note": "Part I line 5a.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.small_wind_amt",
+  "data_keys": "qualified_small_wind_energy_property_costs",
+  "label": "Small wind energy property",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "small_wind_cost",
+  "transform": "",
+  "note": "Part I line 3.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.solar_electric_amt",
+  "data_keys": "qualified_solar_electric_property_costs",
+  "label": "Solar electric property",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "solar_electric_cost",
+  "transform": "",
+  "note": "Part I line 1.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.solar_waterheater_amt",
+  "data_keys": "qualified_solar_water_heating_property_costs",
+  "label": "Solar water heating property",
+  "status": "mappable",
+  "opentax_node": "f5695",
+  "opentax_field": "solar_water_heater_cost",
+  "transform": "",
+  "note": "Part I line 2.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.student_loans.f1098e_form.student_loan_interest_paid",
+  "data_keys": "student_loan_primary",
+  "label": "Amount you paid",
+  "status": "mappable",
+  "opentax_node": "f1098e",
+  "opentax_field": "box1_student_loan_interest",
+  "transform": "borrower_tin = synthetic T SSN",
+  "note": "Lender name not collected (optional).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.educator_expense_deductions.educator_expenses_amount",
+  "data_keys": "educator_expenses_amountspouse",
+  "label": "My spouse paid ...",
+  "status": "mappable",
+  "opentax_node": "educator_expenses",
+  "opentax_field": "educator2_expenses",
+  "transform": "",
+  "note": "900-hour K-12 test not asked.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.qualified_medical_expenses_paid_from_h_s_a",
+  "data_keys": "hsa_qualified_medical_expenses_paid_from_hsa_spouse",
+  "label": "How much was used for qualified medical expenses?",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.qualified_medical_expenses",
+  "transform": "",
+  "note": "Line 15.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.taxpayer_contributions_amount",
+  "data_keys": "hsa_contribution_amount_spouse",
+  "label": "Did your spouse make any contributions to their HSA for ${TAX_YEAR}$ that were not made through payroll deductions? This is uncommon - if they did, please enter the amount contributed here.",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.taxpayer_hsa_contributions",
+  "transform": "",
+  "note": "Line 2 (non-payroll contributions).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.value_of_hsaas_of_year_end",
+  "data_keys": "hsa_value_year_end_spouse",
+  "label": "Enter the value of their HSAs as of December 31, ${TAX_YEAR}$",
+  "status": "mappable",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.hsa_december_31_value",
+  "transform": "",
+  "note": "",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.student_loans.f1098e_form.student_loan_interest_paid",
+  "data_keys": "student_loan_spouse",
+  "label": "Amount your spouse paid",
+  "status": "mappable",
+  "opentax_node": "f1098e",
+  "opentax_field": "box1_student_loan_interest",
+  "transform": "borrower_tin = synthetic S SSN",
+  "note": "Lender name not collected (optional).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.cdcc_child_dependent_care_credit[*].dependent_care_qualified_expenses",
+  "data_keys": "cdcc_dependent_info_dependent_amount1",
+  "label": "Expenses paid for this dependent",
+  "status": "mappable_derived",
+  "opentax_node": "f2441",
+  "opentax_field": "qualifying_expenses_paid",
+  "transform": "sum over dependents; per-person to form2441 qualifying_people[].credit_expenses_paid",
+  "note": "f2441 also needs earned_income_taxpayer/spouse and employer_dep_care_benefits (from W-2 box 10).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.cdcc_child_dependent_care_credit[*].dependent_object_id",
+  "data_keys": "cdcc_dependent_info_dependent_choice1",
+  "label": "Dependent",
+  "status": "mappable_derived",
+  "opentax_node": "f2441",
+  "opentax_field": "qualifying_person_count",
+  "transform": "count; resolve id -> form2441 qualifying_people[] name/ssn",
+  "note": "Id resolves to dependent; synthetic SSN.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": "student_name",
+  "label": "Select the name of the student",
+  "status": "mappable_derived",
+  "opentax_node": "f8863",
+  "opentax_field": "student_ssn",
+  "transform": "resolve _id -> person name + synthetic SSN; also student_name",
+  "note": "Ownership from recipients[]._id.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].payment_qualified_education_expense_amount",
+  "data_keys": "f1098t_info_payments_for_qualified_educational_expenses",
+  "label": "Qualified tuition and related expenses",
+  "status": "mappable_derived",
+  "opentax_node": "f8863",
+  "opentax_field": "aoc_adjusted_expenses",
+  "transform": "box1 -> aoc_ or llc_adjusted_expenses by credit_type; or education_expense_workpaper.form1098t_box1_payments",
+  "note": "Box 5 scholarships not collected; adjusted expenses assume none. Credit type (AOTC vs LLC) chosen by eligibility answers.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.form_staging_data.educational_expenses[*].student._id",
+  "data_keys": "student_name",
+  "label": "Select the name of the student",
+  "status": "mappable_derived",
+  "opentax_node": "f8863",
+  "opentax_field": "student_name",
+  "transform": "resolve _id -> person; one f8863 per student",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].caregiver_person_or_business",
+  "data_keys": "cdcc_caregiver_info_person_or_business1",
+  "label": "Does this caregiver have a SSN or an EIN?",
+  "status": "mappable_derived",
+  "opentax_node": "form2441",
+  "opentax_field": "filing_details.care_providers[].kind",
+  "transform": "ssn->person, ein->business",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": [
+   "ssn",
+   "ein"
+  ]
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].donor_acquisition_description",
+  "data_keys": "acquire_property",
+  "label": "How did you acquire this property?",
+  "status": "mappable_derived",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].donor_acquisition_description",
+  "transform": "April choice -> text (e.g. \"purchase\")",
+  "note": "OpenTax free text but logic keys on literal \"purchase\"; April enum values not listed.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].fmv_method",
+  "data_keys": "determine_fair_market_value",
+  "label": "How did you determine the fair market value?",
+  "status": "mappable_derived",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].fmv_method",
+  "transform": "map to appraisal|thrift_shop_value|catalog_value|comparable_sales|formula|other",
+  "note": "April option list not exported; verify enum mapping.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].property_description",
+  "data_keys": "type_property_donated",
+  "label": "Type of property donated",
+  "status": "mappable_derived",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].property_description",
+  "transform": "choice -> text; may set is_clothing_household",
+  "note": "OpenTax free text; April single-choice.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.coverage_by_month[*]",
+  "data_keys": "hsa_monthly_coverage_april_primary hsa_monthly_coverage_august_primary hsa_monthly_coverage_december_primary hsa_monthly_coverage_february_primary hsa_monthly_coverage_jan_primary hsa_monthly_coverage_july_primary hsa_monthly_coverage_june_primary hsa_monthly_coverage_march_primary hsa_monthly_coverage_may_primary hsa_monthly_coverage_november_primary hsa_monthly_coverage_october_primary hsa_monthly_coverage_september_primary",
+  "label": "April",
+  "status": "mappable_derived",
+  "opentax_node": "form8889",
+  "opentax_field": "eligible_hdhp_coverage_by_month[]",
+  "transform": "self_only_coverage->self_only, family_coverage->family, no_coverage->null, enrolled_medicare->null + medicare_enrollment.first_ineligible_month",
+  "note": "Primary has no exported options; assume same as spouse.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.full_year_coverage",
+  "data_keys": "hdhp_full_year_coverage_primary",
+  "label": "Were you covered by a high-deductible health plan (HDHP) for all of ${TAX_YEAR}$?",
+  "status": "mappable_derived",
+  "opentax_node": "form8889",
+  "opentax_field": "eligible_hdhp_coverage_by_month",
+  "transform": "self_only/family -> 12x same; not_full_year -> use coverage_by_month",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": [
+   "self_only",
+   "family",
+   "not_full_year"
+  ]
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.car_loan_interest_deduction[*].business_interest_amt",
+  "data_keys": "business_interest_amt",
+  "label": "Amount of loan interest you ${profile.flow.embeddings.mfj_or_spouse}$ deducted on Schedule C or Schedule E",
+  "status": "mappable_derived",
+  "opentax_node": "schedule1a",
+  "opentax_field": "vehicle_loans[].interest_deducted_elsewhere",
+  "transform": "subtract from qualified_interest_paid; field must be 0",
+  "note": "OpenTax requires interest_deducted_elsewhere=0; net it out of qualified_interest_paid.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.doors.most_expensive_amt",
+  "data_keys": "enter_cost_expensive_door_bought",
+  "label": "Enter the cost of the most expensive door you bought",
+  "status": "mappable_derived",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.exterior_doors[].cost",
+  "transform": "first door row",
+  "note": "OpenTax lists each door {cost,qmid}; April splits most-expensive/next/other.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].improvement_type",
+  "data_keys": "improvement_type",
+  "label": "Improvement type",
+  "status": "mappable_derived",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_b",
+  "transform": "CENTRAL_AIR->central_air_conditioner; HEAT_PUMP->heat_pump; BIOMASS->biomass_stove_or_boiler; HOT_WATER_BOILER->furnace_or_boiler; WATER_HEATER/ELECTRIC_GAS_WATER_HEATER->water_heaters or heat_pump_water_heater",
+  "note": "Enum selects Section B slot; water-heater pair ambiguous (gas vs heat-pump). No panelboard option in April.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": [
+   "CENTRAL_AIR",
+   "BIOMASS_STOVE_BOILER",
+   "ELECTRIC_GAS_HEAT_PUMP",
+   "ELECTRIC_GAS_WATER_HEATER",
+   "HOT_WATER_BOILER",
+   "WATER_HEATER"
+  ]
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.is_home_audit",
+  "data_keys": "energy_efficiency_is_home_audit",
+  "label": "Did you have a home energy audit conducted in ${TAX_YEAR}$?",
+  "status": "mappable_derived",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_energy_audit",
+  "transform": "yes -> emit audit object",
+  "note": "Gate; OpenTax audit also needs written_report/certified_auditor attestations not collected.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.is_qualifies_energy_efficiency",
+  "data_keys": "is_qualifies_for_energy_efficiency",
+  "label": "is_qualifies_for_energy_efficiency",
+  "status": "mappable_derived",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_a.main_home_in_us",
+  "transform": "assume = main home in US / original user",
+  "note": "Eligibility gate; OpenTax splits into main_home_in_us, original_user, five_year_use. Semantics unclear.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.coverage_by_month[*]",
+  "data_keys": "hsa_monthly_coverage_april_spouse hsa_monthly_coverage_august_spouse hsa_monthly_coverage_december_spouse hsa_monthly_coverage_february_spouse hsa_monthly_coverage_january_spouse hsa_monthly_coverage_july_spouse hsa_monthly_coverage_june_spouse hsa_monthly_coverage_march_spouse hsa_monthly_coverage_may_spouse hsa_monthly_coverage_november_spouse hsa_monthly_coverage_october_spouse hsa_monthly_coverage_september_spouse",
+  "label": "April",
+  "status": "mappable_derived",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.eligible_hdhp_coverage_by_month[]",
+  "transform": "self_only_coverage->self_only, family_coverage->family, no_coverage->null, enrolled_medicare->null + medicare_enrollment.first_ineligible_month",
+  "note": "Primary has no exported options; assume same as spouse.",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": [
+   "self_only_coverage",
+   "family_coverage",
+   "enrolled_medicare",
+   "no_coverage"
+  ]
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.full_year_coverage",
+  "data_keys": "hdhp_full_year_coverage_spouse",
+  "label": "Were they covered by a high-deductible health plan (HDHP) for all of ${TAX_YEAR}$?",
+  "status": "mappable_derived",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.eligible_hdhp_coverage_by_month",
+  "transform": "self_only/family -> 12x same; not_full_year -> use coverage_by_month",
+  "note": "",
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "options": [
+   "self_only",
+   "family",
+   "not_full_year"
+  ]
+ },
+ {
+  "april_path": "profile.primary.charity.noncash_contributions[*].vehicle_identification_number",
+  "data_keys": "enter_vehicle_identification_number_vin_vehicle_donation",
+  "label": "Enter the vehicle identification number (VIN) if this is a vehicle donation",
+  "status": "partial",
+  "opentax_node": "f8283",
+  "opentax_field": "section_a_items[].vehicle_vin",
+  "transform": "set is_vehicle=true",
+  "note": "Vehicle >$500 needs Form 1098-C acknowledgment facts April lacks.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+  "data_keys": "excess_contributions_withdrawn_by_due_date_primary",
+  "label": "Amount of excess contributions that were withdrawn by the due date (if any)",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "hsa_excluded_distributions.timely_excess_withdrawal.amount_including_earnings",
+  "transform": "",
+  "note": "Needs included_earnings and 1099-SA reference.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.f1099sa[*].gross_distribution",
+  "data_keys": "f1099sa_box_1",
+  "label": "How much was withdrawn from your HSA?",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "form1099_sa_distributions[].box1_gross_distribution",
+  "transform": "also sum into hsa_distributions",
+  "note": "Box 3 distribution code and box 2 earnings not collected.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.rolled_over_contribution_amount",
+  "data_keys": "amount_withdrawn_and_rolled_to_another_hsa_primary",
+  "label": "Amount withdrawn and rolled over to another HSA (if any)",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "hsa_excluded_distributions.rollover.amount",
+  "transform": "",
+  "note": "Rollover also needs distribution/contribution dates and attestations April lacks.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.car_loan_interest_deduction[*].total_car_loan_interest_amt",
+  "data_keys": "car_loan_interest_amt",
+  "label": "Total amount of loan interest you ${profile.flow.embeddings.mfj_or_spouse}$ paid or accrued for this vehicle",
+  "status": "partial",
+  "opentax_node": "schedule1a",
+  "opentax_field": "vehicle_loans[].qualified_interest_paid",
+  "transform": "total - business_interest_amt",
+  "note": "Needs lender_name, loan_originated_date, vehicle_type, US-assembly and lien attestations, references.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.doors.other_costs_amt",
+  "data_keys": "door_costs",
+  "label": "Enter the cost of all other qualifying exterior doors",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "exterior_doors_cost",
+  "transform": "add to flat total",
+  "note": "Aggregate without QMID/count; OpenTax needs per-door QMID (or exterior_doors_count).",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.home_audit_amt",
+  "data_keys": "home_energy_audit_cost",
+  "label": "Home energy audit cost",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_energy_audit.cost",
+  "transform": "",
+  "note": "Needs written_report and certified_auditor facts April lacks.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].other_costs_amt",
+  "data_keys": "costs_associated_purchase",
+  "label": "Other costs associated with this purchase",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "part_ii_section_b.other_<slot>s[].cost",
+  "transform": "",
+  "note": "Other-item rows require QMID each; April gives aggregate only.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.windows.other_costs_amt",
+  "data_keys": "other_window_costs",
+  "label": "Other window costs",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "windows_cost",
+  "transform": "add to flat total",
+  "note": "Aggregate without QMID; structured windows[] rows need QMID.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.fuel_cell.is_qualifying_fuel_cell",
+  "data_keys": "qualified_fuel_cell_property_installed_in_us_main_home",
+  "label": "Was the qualified fuel cell property installed at your main home in the United States?",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "fuel_cell_home_in_us",
+  "transform": "",
+  "note": "OpenTax also needs fuel_cell_home_address; April does not collect a separate one.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.other_deductions_and_credits.energy_credit.is_qualifying_battery_storage",
+  "data_keys": "qualifying_battery_at_least_3kwh",
+  "label": "Does the qualified battery storage technology have a capacity of at least 3 kilowatt hours?",
+  "status": "partial",
+  "opentax_node": "f5695",
+  "opentax_field": "battery_storage_kwh_capacity",
+  "transform": "yes -> capacity>=3 (actual kWh unknown)",
+  "note": "OpenTax wants numeric kWh capacity; April only asks >=3 kWh yes/no.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_advance_premium_tax_credit[*]",
+  "data_keys": "f1095a_advance_ptc_april f1095a_advance_ptc_august f1095a_advance_ptc_december f1095a_advance_ptc_february f1095a_advance_ptc_january f1095a_advance_ptc_july f1095a_advance_ptc_june f1095a_advance_ptc_march f1095a_advance_ptc_may f1095a_advance_ptc_november f1095a_advance_ptc_october f1095a_advance_ptc_september",
+  "label": "April",
+  "status": "partial",
+  "opentax_node": "f1095a",
+  "opentax_field": "monthly_aptcs[]",
+  "transform": "month index 0-11",
+  "note": "Direct field; aptc_monthly_evidence used for allowance; repayment computes regardless.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_premiums[*]",
+  "data_keys": "f1095a_monthly_premiums_april f1095a_monthly_premiums_august f1095a_monthly_premiums_december f1095a_monthly_premiums_february f1095a_monthly_premiums_january f1095a_monthly_premiums_july f1095a_monthly_premiums_june f1095a_monthly_premiums_march f1095a_monthly_premiums_may f1095a_monthly_premiums_november f1095a_monthly_premiums_october f1095a_monthly_premiums_september",
+  "label": "April",
+  "status": "partial",
+  "opentax_node": "f1095a",
+  "opentax_field": "monthly_premiums[]",
+  "transform": "month index 0-11",
+  "note": "Direct field; PTC allowance needs monthly eligibility/payment evidence April lacks.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.ptc_premium_tax_credit.f1095a_forms[*].second_lowest_cost_silver_plan_premium[*]",
+  "data_keys": "f1095a_slcsp_info_april f1095a_slcsp_info_august f1095a_slcsp_info_december f1095a_slcsp_info_february f1095a_slcsp_info_january f1095a_slcsp_info_july f1095a_slcsp_info_june f1095a_slcsp_info_march f1095a_slcsp_info_may f1095a_slcsp_info_november f1095a_slcsp_info_october f1095a_slcsp_info_september",
+  "label": "April",
+  "status": "partial",
+  "opentax_node": "f1095a",
+  "opentax_field": "monthly_slcsps[]",
+  "transform": "month index 0-11",
+  "note": "Direct field; no_aptc/aptc monthly evidence required for PTC.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.ptc_premium_tax_credit.is_qualifying_ptc_mfs_exceptions",
+  "data_keys": "is_qualifying_ptc_mfs_exceptions is_victim_of_spousal_abandonment",
+  "label": "Select \"Yes\" if you are a victim of domestic abuse",
+  "status": "partial",
+  "opentax_node": "start",
+  "opentax_field": "general.ptc_mfs_status.basis",
+  "transform": "yes -> domestic_abuse or spousal_abandonment",
+  "note": "April single yes/no for two labels; OpenTax needs which basis plus living-apart, policy_scope facts.",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+  "data_keys": "hsa_excess_contributions_withdrawn_amount_spouse",
+  "label": "Amount of excess contributions that were withdrawn by the due date (if any)",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.hsa_excluded_distributions.timely_excess_withdrawal.amount_including_earnings",
+  "transform": "",
+  "note": "Needs included_earnings and 1099-SA reference.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.f1099sa[*].gross_distribution",
+  "data_keys": "f1099sa_info_gross_distribution_spouse",
+  "label": "How much was withdrawn from their HSA?",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.form1099_sa_distributions[].box1_gross_distribution",
+  "transform": "also sum into hsa_distributions",
+  "note": "Box 3 distribution code and box 2 earnings not collected.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.rolled_over_contribution_amount",
+  "data_keys": "hsa_rolled_over_to_another_hsa_spouse",
+  "label": "Amount withdrawn and rolled over to another HSA (if any)",
+  "status": "partial",
+  "opentax_node": "form8889",
+  "opentax_field": "spouse_hsa.hsa_excluded_distributions.rollover.amount",
+  "transform": "",
+  "note": "Rollover also needs distribution/contribution dates and attestations April lacks.",
+  "question_types": [
+   "NUMBER"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.flow.credits.childcare.is_working_or_looking_for_work_all_year",
+  "data_keys": "is_working_looking_work_all_year",
+  "label": "is_working_looking_work_all_year",
+  "status": "no_opentax_equivalent",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "Form 2441 eligibility; OpenTax infers from earned income only",
+  "question_types": [
+   "YES_NO"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.name",
+  "data_keys": "f1099sa_payer_name",
+  "label": "Payer name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": "form8889",
+  "opentax_field": "",
+  "transform": "",
+  "note": "1099-SA rows have no payer fields; usable only in source_reference.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.primary.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": "f1099sa_payer_tin",
+  "label": "Payer's TIN",
+  "status": "no_opentax_equivalent",
+  "opentax_node": "form8889",
+  "opentax_field": "",
+  "transform": "",
+  "note": "1099-SA rows have no payer TIN field.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.name",
+  "data_keys": "f1099sa_payer_name_spouse",
+  "label": "Payer name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": "form8889",
+  "opentax_field": "",
+  "transform": "",
+  "note": "1099-SA rows have no payer fields; usable only in source_reference.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ },
+ {
+  "april_path": "profile.spouse.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": "f1099sa_payer_tin_spouse",
+  "label": "Payer's TIN",
+  "status": "no_opentax_equivalent",
+  "opentax_node": "form8889",
+  "opentax_field": "",
+  "transform": "",
+  "note": "1099-SA rows have no payer TIN field.",
+  "question_types": [
+   "TEXT"
+  ],
+  "options": []
+ }
+]

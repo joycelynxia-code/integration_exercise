@@ -1,0 +1,275 @@
+{
+  "profile": {
+    "household": {
+      "state_nexus": [
+        "TX"
+      ],
+      "filing_status": {
+        "federal": "SINGLE"
+      }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000011",
+      "basic_info": {
+        "name": {
+          "first_name": "Alex",
+          "last_name": "Sample"
+        },
+        "age": {
+          "birth_date": "1980-05-05"
+        },
+        "tax_situation_indicators": {
+          "is_blind": false
+        },
+        "disability": {
+          "is_disabled": false
+        },
+        "education": {
+          "student_status": "NONE"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        }
+      },
+      "address": {
+        "residency_address": {
+          "address_line_1": "10 Test Rd",
+          "city": "Austin",
+          "state": "TX",
+          "zip_code": "78701"
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0011"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false
+      }
+    },
+    "form_staging_data": {
+      "jobs": [
+        {
+          "w2_info": {
+            "input_form_addressing_info": {
+              "issuer": {
+                "name": "Example Employer Inc",
+                "tin_tax_identification_number": "123456789"
+              },
+              "recipients": [
+                {
+                  "_id": "00000000-0000-4000-8000-000000000011"
+                }
+              ]
+            },
+            "wages": 50000,
+            "fit_withheld": 5000,
+            "social_security_wages": 50000,
+            "social_security_tax_withheld": 3100.0,
+            "medicare_wages": 50000,
+            "medicare_tax_withheld": 725.0,
+            "is_retirement_plan": false,
+            "is_statutory_employee": false,
+            "is_third_party_sick_pay": false
+          }
+        }
+      ],
+      "schedule_e_items": [
+        {
+          "rental_name": "Lake cabin",
+          "rental_type": "VACATION_SHORT_TERM_RENTAL",
+          "property_owner": {
+            "_id": "00000000-0000-4000-8000-000000000011"
+          },
+          "address": {
+            "address_line_1": "3 Shore Dr",
+            "city": "Marble Falls",
+            "state": "TX",
+            "zip_code": "78654"
+          },
+          "participation_type": "PASSIVE",
+          "num_days_rented": 200,
+          "num_days_personal": 20,
+          "is_acquired_this_year": true,
+          "is_disposed_of_this_year": false,
+          "is_f1099_payments_made": true,
+          "is_f1099_filed": true,
+          "income": {
+            "income_amt": 30000
+          },
+          "expenses": {
+            "insurance_amt": 1100,
+            "taxes_amt": 2200,
+            "utilities_amt": 1800,
+            "repairs_amt": 700,
+            "interest": {
+              "mortgage_interest_paid_amt": 6600
+            },
+            "other_expenses": [
+              {
+                "desc": "Linens",
+                "amt": 300
+              },
+              {
+                "desc": "Pest control",
+                "amt": 200
+              },
+              {
+                "desc": "Internet",
+                "amt": 600
+              },
+              {
+                "desc": "Booking fees",
+                "amt": 900
+              },
+              {
+                "desc": "Landscaping",
+                "amt": 500
+              },
+              {
+                "desc": "Snow removal",
+                "amt": 100
+              },
+              {
+                "desc": "Hot tub service",
+                "amt": 400
+              }
+            ]
+          },
+          "depreciation_carryover_disallowed_deduction_prior_year": 500,
+          "qualified_business_income_deduction_info": {
+            "qbi_category": "SSTB",
+            "qbi_income_amount": 4000
+          },
+          "depreciation": {
+            "assets": [
+              {
+                "description": "Cabin building",
+                "date_placed_in_service": "2025-02-01",
+                "cost_of_asset_amt": 240000,
+                "business_use_percent": 100,
+                "depreciable_life": "TWENTY_SEVEN_AND_A_HALF",
+                "depreciation_method": "STRAIGHT_LINE",
+                "convention": "MID_MONTH",
+                "accumulated_depreciation_amt": 0
+              },
+              {
+                "description": "Old boat dock",
+                "date_placed_in_service": "2018-04-01",
+                "cost_of_asset_amt": 8000,
+                "business_use_percent": 100,
+                "depreciable_life": "15",
+                "depreciation_method": "150DB",
+                "convention": "HY",
+                "accumulated_depreciation_amt": 3500,
+                "date_of_disposition": "2025-08-01",
+                "sales_price_amt": 2000,
+                "additions_to_basis_and_sales_expense_amt": 100
+              }
+            ],
+            "vehicles_actual_expenses": [
+              {
+                "vehicle_info": {
+                  "year": "2021",
+                  "make": "Toyota",
+                  "model": "Tacoma"
+                },
+                "date_placed_in_service": "2021-03-01",
+                "business_use_percent": 25,
+                "other_actual_expenses_amt": 2000,
+                "auto_loan_interest_paid_amt": 400,
+                "personal_property_taxes_paid_amt": 200,
+                "cost_of_asset_amt": 32000,
+                "depreciable_life": "5",
+                "depreciation_method": "200DB",
+                "convention": "HY",
+                "accumulated_depreciation_amt": 12000,
+                "elected_section_179_amt": 0,
+                "business_use": {
+                  "parking_tolls_and_fees_amount": 40,
+                  "is_five_percent_owner_or_related_person": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "k1_related": {
+        "k1_forms": [
+          {
+            "k1_type": "S_CORP",
+            "owner": "00000000-0000-4000-8000-000000000011",
+            "issuer_name": "Example Startup Inc",
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "45-6789123"
+              }
+            },
+            "is_material_participation": true,
+            "participation_type": "ACTIVE",
+            "ordinary_income_amt": -5000,
+            "beginning_date": "2025-01-01",
+            "end_date": "2025-12-31",
+            "scorp": {
+              "is_basis_required": true,
+              "shareholder_basis": [
+                {
+                  "code": "A",
+                  "amt": 20000
+                }
+              ]
+            },
+            "qualified_business_income_deduction_info": {
+              "qbi_category": "NONE"
+            }
+          },
+          {
+            "k1_type": "PARTNERSHIP",
+            "owner": "00000000-0000-4000-8000-000000000011",
+            "issuer_name": "Example Fund LP",
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "56-7891234"
+              }
+            },
+            "is_material_participation": false,
+            "participation_type": "PASSIVE",
+            "is_final": true,
+            "is_prior_year_passive_loss_carryover": true,
+            "partnership": {
+              "partner_type": "LIMITED"
+            },
+            "interest_income_amt": 120,
+            "credits": [
+              {
+                "code": "CODE_P",
+                "amt": 75
+              }
+            ],
+            "other_deductions": [
+              {
+                "code": "CODE_A",
+                "amt": 300
+              },
+              {
+                "code": "CODE_H",
+                "amt": 80
+              }
+            ],
+            "other_income_loss": [
+              {
+                "code": "CODE_A",
+                "amt": 90
+              }
+            ],
+            "other_information": [
+              {
+                "code": "CODE_A",
+                "amt": 120
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

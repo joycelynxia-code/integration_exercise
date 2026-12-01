@@ -1,0 +1,328 @@
+{
+ "profile": {
+  "household": {
+   "state_nexus": [
+    "TX"
+   ],
+   "filing_status": {
+    "federal": "MFJ"
+   }
+  },
+  "primary": {
+   "_id": "00000000-0000-4000-8000-000000000031",
+   "basic_info": {
+    "name": {
+     "first_name": "Alex",
+     "last_name": "Testcase",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1985-03-10"
+    },
+    "occupation": "Server",
+    "tax_situation_indicators": {
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "address": {
+    "residency_address": {
+     "address_line_1": "10 Sample Rd",
+     "apt_number": null,
+     "city": "Austin",
+     "state": "TX",
+     "zip_code": "78701"
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0031"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "jobs": {
+    "non_fica_tips_amt": 150
+   },
+   "other_income": {
+    "is_1099misc_nec": true,
+    "jury_duty_pay": {
+     "is_existing": true,
+     "income": 400
+    },
+    "prize_income": {
+     "is_existing": true,
+     "income": 500
+    },
+    "cancellation_of_debt": {
+     "income": 1500,
+     "discharge_type": null
+    }
+   },
+   "government_payments": {
+    "is_f1099g": true,
+    "prior_year_taxable_refund_amt": 350,
+    "f1099g_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Texas Workforce Commission",
+        "tin_tax_identification_number": "746000123",
+        "address": {
+         "address_line_1": "101 E 15th St",
+         "city": "Austin",
+         "state": "TX",
+         "zip_code": "78778"
+        }
+       }
+      },
+      "unemployment_compensation": 4000,
+      "fit_withheld": 400,
+      "taxable_grants": 0
+     }
+    ]
+   },
+   "alimony_income": {
+    "is_alimony_income": true,
+    "alimony_income_items": [
+     {
+      "alimony_received": 6000,
+      "divorce_date": "2017-06-01"
+     }
+    ]
+   },
+   "deductions": {
+    "gambling_losses_amt": 1500
+   }
+  },
+  "spouse": {
+   "_id": "00000000-0000-4000-8000-000000000032",
+   "basic_info": {
+    "name": {
+     "first_name": "Sam",
+     "last_name": "Testcase",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1987-07-22"
+    },
+    "occupation": "Machinist",
+    "tax_situation_indicators": {
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0032"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "other_income": {
+    "hobby_income": {
+     "is_existing": true,
+     "income": 800
+    },
+    "gambling_income": {
+     "income": 200
+    },
+    "espp_income_amt": 1000,
+    "digital_assets_ordinary_income_amt": 150,
+    "cancellation_of_debt": {
+     "income": 2000,
+     "discharge_type": [
+      "INSOLVENT"
+     ]
+    }
+   },
+   "alimony_payments": {
+    "payor": {
+     "_id": "00000000-0000-4000-8000-000000000032"
+    },
+    "alimony_payment_items": [
+     {
+      "alimony_paid": 2400,
+      "divorce_date": "2016-05-01",
+      "recipient": {
+       "first_name": "Pat",
+       "last_name": "Former",
+       "ssn_social_security_number": "000-00-0099"
+      }
+     }
+    ]
+   }
+  },
+  "form_staging_data": {
+   "jobs": [
+    {
+     "w2_info": {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Bistro LLC",
+        "tin_tax_identification_number": "12-3456789",
+        "address": {
+         "address_line_1": "1 Main St",
+         "apt_number": null,
+         "city": "Austin",
+         "state": "TX",
+         "zip_code": "78702"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000031"
+        }
+       ]
+      },
+      "wages": 52000,
+      "fit_withheld": 3500,
+      "social_security_wages": 52000,
+      "social_security_tax_withheld": 3224,
+      "medicare_wages": 52000,
+      "medicare_tax_withheld": 754,
+      "is_retirement_plan": true,
+      "is_statutory_employee": false,
+      "is_third_party_sick_pay": false,
+      "social_security_tips": 6000,
+      "allocated_tips": 0,
+      "box12_info": [
+       {
+        "code": "D",
+        "amount": 3000
+       },
+       {
+        "code": "DD",
+        "amount": 8000
+       }
+      ],
+      "qualified_tips_amt": 6000,
+      "unreported_tips_amt": 400
+     }
+    },
+    {
+     "w2_info": {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Fabrication Inc",
+        "tin_tax_identification_number": "987654321",
+        "address": {
+         "address_line_1": "1 Main St",
+         "apt_number": null,
+         "city": "Austin",
+         "state": "TX",
+         "zip_code": "78702"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000032"
+        }
+       ]
+      },
+      "wages": 60000,
+      "fit_withheld": 5200,
+      "social_security_wages": 60000,
+      "social_security_tax_withheld": 3720,
+      "medicare_wages": 60000,
+      "medicare_tax_withheld": 870,
+      "is_retirement_plan": true,
+      "is_statutory_employee": false,
+      "is_third_party_sick_pay": false,
+      "box12_info": [
+       {
+        "code": "e",
+        "amount": 2000
+       }
+      ],
+      "qualified_overtime_amt": 3000
+     }
+    }
+   ],
+   "f1099misc_forms": [
+    {
+     "input_form_type": "1099-MISC",
+     "input_form_addressing_info": {
+      "issuer": {
+       "name": "Example Research Panel",
+       "tin_tax_identification_number": "11-2223334"
+      },
+      "recipients": [
+       {
+        "_id": "00000000-0000-4000-8000-000000000031"
+       }
+      ]
+     },
+     "manual_entry": {
+      "amount": 1200
+     },
+     "fit_withheld": 100,
+     "substitute_payments_in_lieu_of_div_int_amt": 300,
+     "section_409a_deferral_amt": 0
+    }
+   ],
+   "f1099nec_forms": [
+    {
+     "input_form_type": "1099-NEC",
+     "input_form_addressing_info": {
+      "issuer": {
+       "name": "Example Consulting Co",
+       "tin_tax_identification_number": "223334445"
+      },
+      "recipients": [
+       {
+        "_id": "00000000-0000-4000-8000-000000000032"
+       }
+      ]
+     },
+     "nonemployee_compensation_amt": 2500,
+     "fit_withheld": 0,
+     "excess_golden_parachute_pmt_amt": 0
+    }
+   ],
+   "gambling_income": {
+    "w2g_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Casino Resort",
+        "tin_tax_identification_number": "33-4445556",
+        "address": {
+         "address_line_1": "777 Lucky Way",
+         "city": "Las Vegas",
+         "state": "NV",
+         "zip_code": "89109"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000031"
+        }
+       ]
+      },
+      "reportable_winnings": 3000,
+      "fit_withheld": 720
+     }
+    ]
+   }
+  }
+ }
+}

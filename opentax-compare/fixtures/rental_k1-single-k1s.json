@@ -1,0 +1,188 @@
+{
+  "profile": {
+    "household": {
+      "state_nexus": [
+        "TX"
+      ],
+      "filing_status": {
+        "federal": "SINGLE"
+      }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000011",
+      "basic_info": {
+        "name": {
+          "first_name": "Alex",
+          "last_name": "Sample"
+        },
+        "age": {
+          "birth_date": "1980-05-05"
+        },
+        "tax_situation_indicators": {
+          "is_blind": false
+        },
+        "disability": {
+          "is_disabled": false
+        },
+        "education": {
+          "student_status": "NONE"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        }
+      },
+      "address": {
+        "residency_address": {
+          "address_line_1": "10 Test Rd",
+          "city": "Austin",
+          "state": "TX",
+          "zip_code": "78701"
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0011"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false
+      }
+    },
+    "form_staging_data": {
+      "jobs": [
+        {
+          "w2_info": {
+            "input_form_addressing_info": {
+              "issuer": {
+                "name": "Example Employer Inc",
+                "tin_tax_identification_number": "123456789"
+              },
+              "recipients": [
+                {
+                  "_id": "00000000-0000-4000-8000-000000000011"
+                }
+              ]
+            },
+            "wages": 60000,
+            "fit_withheld": 6500,
+            "social_security_wages": 60000,
+            "social_security_tax_withheld": 3720.0,
+            "medicare_wages": 60000,
+            "medicare_tax_withheld": 870.0,
+            "is_retirement_plan": false,
+            "is_statutory_employee": false,
+            "is_third_party_sick_pay": false
+          }
+        }
+      ],
+      "k1_related": {
+        "k1_forms": [
+          {
+            "k1_type": "PARTNERSHIP",
+            "owner": "00000000-0000-4000-8000-000000000011",
+            "issuer_name": "Example Ventures LP",
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "12-3456780",
+                "address": {
+                  "address_line_1": "5 Market St",
+                  "city": "Dallas",
+                  "state": "TX",
+                  "zip_code": "75201"
+                }
+              }
+            },
+            "is_final": false,
+            "is_amended": false,
+            "is_material_participation": true,
+            "participation_type": "ACTIVE",
+            "is_prior_year_passive_loss_carryover": false,
+            "ordinary_income_amt": 15000,
+            "net_rental_income_amt": 0,
+            "other_rental_income_amt": 0,
+            "interest_income_amt": 200,
+            "ordinary_dividends_amt": 500,
+            "qualified_dividends_amt": 400,
+            "net_short_term_capital_gain_loss_amt": 300,
+            "net_long_term_capital_gain_loss_amt": 1200,
+            "section179_deduction_amt": 0,
+            "partnership": {
+              "partner_type": "GENERAL",
+              "guaranteed_for_services_amt": 6000,
+              "guaranteed_for_capital_amt": 0,
+              "self_employment_earnings_loss_amt": 21000,
+              "tax_exempt_inc_nondeduct_expenses_amt": 100
+            },
+            "amt_adjustments": [
+              {
+                "code": "CODE_A",
+                "amt": 150
+              }
+            ],
+            "other_income_loss": [
+              {
+                "code": "CODE_J",
+                "amt": 250
+              }
+            ],
+            "other_information": [
+              {
+                "code": "CODE_Z",
+                "amt": 15000
+              }
+            ],
+            "health_insurance": {
+              "health_insurance_premiums_paid_amt": 4800
+            },
+            "qualified_business_income_deduction_info": {
+              "qbi_category": "QBI",
+              "qbi_income_amount": 15000
+            }
+          },
+          {
+            "k1_type": "S_CORPORATION",
+            "owner": "00000000-0000-4000-8000-000000000011",
+            "issuer_name": "Example Holdings Inc",
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "23-4567891"
+              }
+            },
+            "is_material_participation": false,
+            "participation_type": "PASSIVE",
+            "is_prior_year_passive_loss_carryover": false,
+            "ordinary_income_amt": 8000,
+            "net_rental_income_amt": -3000,
+            "scorp": {
+              "is_basis_required": false,
+              "allocation_percentage": 25,
+              "shareholder_basis": [
+                {
+                  "code": "CODE_A",
+                  "amt": 40000
+                }
+              ]
+            },
+            "qualified_business_income_deduction_info": {
+              "qbi_category": "QBI",
+              "qbi_income_amount": 8000
+            }
+          },
+          {
+            "k1_type": "TRUST",
+            "owner": "00000000-0000-4000-8000-000000000011",
+            "issuer_name": "Example Family Trust",
+            "input_form_addressing_info": {
+              "issuer": {
+                "tin_tax_identification_number": "34-5678912"
+              }
+            },
+            "interest_income_amt": 400,
+            "ordinary_income_amt": 1000,
+            "ordinary_dividends_amt": 300,
+            "qualified_dividends_amt": 200,
+            "net_long_term_capital_gain_loss_amt": 700
+          }
+        ]
+      }
+    }
+  }
+}

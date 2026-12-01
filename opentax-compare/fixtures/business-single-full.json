@@ -1,0 +1,284 @@
+{
+  "profile": {
+    "household": {
+      "state_nexus": [
+        "TX"
+      ],
+      "filing_status": {
+        "federal": "SINGLE"
+      }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000021",
+      "basic_info": {
+        "name": {
+          "first_name": "Casey",
+          "last_name": "Sample",
+          "middle_name": null,
+          "suffix": null
+        },
+        "age": {
+          "birth_date": "1985-06-10"
+        },
+        "occupation": "Self-employed",
+        "tax_situation_indicators": {
+          "is_married_on_final_day_of_tax_year": false,
+          "is_blind": false
+        },
+        "disability": {
+          "is_disabled": false
+        },
+        "education": {
+          "student_status": "NONE"
+        },
+        "person_claimed_as_dependent_check": {
+          "is_possible_to_be_claimed_as_dependent_of_another": false
+        }
+      },
+      "address": {
+        "residency_address": {
+          "address_line_1": "300 Test Blvd",
+          "apt_number": null,
+          "city": "Austin",
+          "state": "TX",
+          "zip_code": "78701"
+        }
+      },
+      "identification": {
+        "ssn_social_security_number": "000-00-0021"
+      },
+      "elections_and_disallowances": {
+        "is_presidential_election_fund_donation": false
+      }
+    },
+    "form_staging_data": {
+      "schedule_c_businesses": [
+        {
+          "business_owner_or_signer": {
+            "_id": "00000000-0000-4000-8000-000000000021"
+          },
+          "business_setup": "BUSINESS",
+          "name": "Casey Design Studio",
+          "identification": {
+            "ein_employer_identification_number": "00-0000031"
+          },
+          "address": {
+            "address_line_1": "10 Studio Way",
+            "apt_number": "Suite 2",
+            "city": "Austin",
+            "state": "TX",
+            "zip_code": "78702"
+          },
+          "is_work_and_home_same_address": false,
+          "business_code_number": "541430",
+          "business_description": {
+            "business_activity": "Graphic design"
+          },
+          "accounting_method": "cash",
+          "is_material_participation": true,
+          "is_schedule_c_filed_last_year": false,
+          "f1099_issuance_info": {
+            "is_f1099_required": true,
+            "is_f1099_filed": true
+          },
+          "is_business_cogs": true,
+          "is_business_returns_allowances": true,
+          "is_other_business_expenses": true,
+          "is_business_vehicles": true,
+          "is_business_depreciable_assets": true,
+          "income_statement": {
+            "income": {
+              "total_gross_receipts_amount": 120000,
+              "returns_and_allowances_amount": 2000,
+              "other_income_info": {
+                "amount": 500
+              },
+              "is_1099miscnec_withholding": true,
+              "total_statutory_wages_amt": 0
+            },
+            "expenses": {
+              "expense_types": {
+                "is_marketing_and_sales_exp": true,
+                "is_employees_contractors_exp": true,
+                "is_operational_exp": true,
+                "is_professional_or_office_exp": true,
+                "is_property_equipment_exp": true
+              },
+              "advertising_amount": 1500,
+              "commissions_and_fees_amount": 800,
+              "contract_labor_amount": 6000,
+              "employee_benefit_program_amount": 1200,
+              "insurance_amount": 900,
+              "interest": {
+                "mortgage_interest_paid_banks_amount": 0,
+                "other_interest_expense_amount": 400
+              },
+              "legal_and_professional_service_amount": 1100,
+              "office_expenses_amount": 700,
+              "rental": {
+                "machinery_and_equipment_rent_amount": 300,
+                "other_business_property_rent_amount": 6000
+              },
+              "repairs_and_maintenance_amount": 250,
+              "supplies_expense_amount": 650,
+              "taxes_licenses_amount": 200,
+              "travel_amount": 1400,
+              "meals": {
+                "other_meals_expense_amount": 600
+              },
+              "utilities_amount": 1300,
+              "wages_amount": 15000,
+              "other_expenses": [
+                {
+                  "description": "Software subscriptions",
+                  "amount": 1800
+                },
+                {
+                  "description": "Bank fees",
+                  "amount": 120
+                }
+              ]
+            }
+          },
+          "balance_sheet": {
+            "asset_info": {
+              "inventory": {
+                "inventory_valuation_method": "cost",
+                "balance": {
+                  "balance_at_start": 3000,
+                  "balance_at_end": 2500
+                },
+                "inventory_purchased_during_year": 4000,
+                "cost_of_labor_amount": 0,
+                "cost_of_materials_supplies_amount": 1000,
+                "other_cost_amount": 200
+              }
+            }
+          },
+          "home_business": {
+            "is_home_business": true,
+            "square_footage_of_home": 2000,
+            "square_footage_used_for_business": 250
+          },
+          "health_insurance": {
+            "health_insurance_premiums_paid_amt": 4800,
+            "sep_simple_contributions_amt": 5000
+          },
+          "qualified_business_income_deduction_info": {
+            "qbi_category": "specified_service_trade_business"
+          },
+          "qualified_tips_amt": 0,
+          "qualified_overtime_amt": 0,
+          "depreciation_carryover_disallowed_deduction_prior_year": 0,
+          "f1099nec_forms": [
+            {
+              "input_form_type": "FORM_1099NEC",
+              "input_form_addressing_info": {
+                "issuer": {
+                  "name": "Acme Client Co",
+                  "tin_tax_identification_number": "00-0000041",
+                  "address": {
+                    "address_line_1": "1 Client St",
+                    "city": "Dallas",
+                    "state": "TX",
+                    "zip_code": "75201",
+                    "apt_number": null
+                  }
+                }
+              },
+              "nonemployee_compensation_amt": 40000,
+              "fit_withheld": 1000,
+              "excess_golden_parachute_pmt_amt": 0
+            },
+            {
+              "input_form_type": "FORM_1099NEC",
+              "input_form_addressing_info": {
+                "issuer": {
+                  "name": "Beta Client LLC",
+                  "tin_tax_identification_number": "00-0000042"
+                }
+              },
+              "nonemployee_compensation_amt": 15000,
+              "fit_withheld": 0,
+              "excess_golden_parachute_pmt_amt": 0
+            }
+          ],
+          "f1099misc_forms": [
+            {
+              "input_form_type": "FORM_1099MISC",
+              "input_form_addressing_info": {
+                "issuer": {
+                  "name": "Gamma Media Inc",
+                  "tin_tax_identification_number": "000000043"
+                }
+              },
+              "manual_entry": {
+                "amount": 3000
+              },
+              "royalties_amt": 0,
+              "rent_amt": 0,
+              "fishing_boat_amt": 0,
+              "medical_and_health_payments_amt": 0,
+              "paid_to_attorney_amt": 0,
+              "nonqualified_deferred_comp_amt": 0,
+              "fit_withheld": 300
+            }
+          ],
+          "depreciation": {
+            "is_maintains_written_policy_all_vehicles": false,
+            "is_maintains_written_policy_prohibits_personal_use": false,
+            "is_meets_demonstration_requirements": false,
+            "is_more_than_five_vehicles": false,
+            "is_treats_all_use_by_employees_as_personal_use": false,
+            "vehicles_standard_mileage": [
+              {
+                "vehicle_info": {
+                  "year": "2021",
+                  "make": "Toyota",
+                  "model": "RAV4"
+                },
+                "date_placed_in_service": "2021-03-01",
+                "business_use": {
+                  "mileage_allocation_business": 6000,
+                  "mileage_allocation_commuting": 1000,
+                  "mileage_allocation_other": 5000,
+                  "parking_tolls_and_fees_amount": 350,
+                  "is_business_vehicle_available_for_personal_use": true,
+                  "is_another_vehicle_available_for_personal_use": false,
+                  "is_evidence_to_support_mileage_deduction_exists": "yes_written",
+                  "is_written_evidence_mileage_deduction": "yes_written"
+                }
+              }
+            ],
+            "assets": [
+              {
+                "description": "Workstation computer",
+                "date_placed_in_service": "2023-05-15",
+                "cost_of_asset_amt": 5000,
+                "depreciable_life": "5",
+                "depreciation_method": "200DB",
+                "convention": "HY",
+                "business_use_percent": 100,
+                "elected_section_179_amt": 0,
+                "accumulated_depreciation_amt": 2600,
+                "is_listed_property": false
+              },
+              {
+                "description": "Large-format printer",
+                "date_placed_in_service": "2025-08-01",
+                "cost_of_asset_amt": 8000,
+                "depreciable_life": "7",
+                "depreciation_method": "200DB",
+                "convention": "HY",
+                "business_use_percent": 100,
+                "elected_section_179_amt": 3000,
+                "accumulated_depreciation_amt": 0,
+                "is_listed_property": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

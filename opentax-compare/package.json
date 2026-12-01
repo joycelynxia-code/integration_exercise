@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "run": "bun src/run.ts",
-    "fixtures": "bun src/run.ts fixtures --out out/fixtures"
+    "fixtures": "bun src/run.ts fixtures --out out/fixtures",
+    "typecheck": "vendor/opentax/node_modules/.bin/tsc -p tsconfig.json"
   }
 }

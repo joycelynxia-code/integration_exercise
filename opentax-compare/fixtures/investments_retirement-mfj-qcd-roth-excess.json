@@ -1,0 +1,324 @@
+{
+ "profile": {
+  "household": {
+   "state_nexus": [
+    "TX"
+   ],
+   "filing_status": {
+    "federal": "MFJ"
+   }
+  },
+  "primary": {
+   "_id": "00000000-0000-4000-8000-000000000025",
+   "basic_info": {
+    "name": {
+     "first_name": "Quinn",
+     "last_name": "Sample",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1953-02-02"
+    },
+    "occupation": "Analyst",
+    "tax_situation_indicators": {
+     "is_dependents": false,
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "address": {
+    "residency_address": {
+     "address_line_1": "300 Test Ave",
+     "apt_number": null,
+     "city": "Austin",
+     "state": "TX",
+     "zip_code": "78701"
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0025"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "capital_gain_loss": {
+    "schedule_b": {
+     "is_foreign_accounts": false
+    }
+   },
+   "retirement": {
+    "plan_contributions": {
+     "traditional_ira_amount": 8000,
+     "roth_ira_amount": 0,
+     "year_end_trad_ira_amt": 150000
+    },
+    "sep_simple_qualified_plan_deductible_amount": 5000
+   }
+  },
+  "spouse": {
+   "_id": "00000000-0000-4000-8000-000000000026",
+   "basic_info": {
+    "name": {
+     "first_name": "Drew",
+     "last_name": "Sample",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1970-10-10"
+    },
+    "occupation": "Analyst",
+    "tax_situation_indicators": {
+     "is_dependents": false,
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0026"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "retirement": {
+    "plan_contributions": {
+     "traditional_ira_amount": 3000,
+     "roth_ira_amount": 6000,
+     "year_end_trad_ira_amt": 50000,
+     "year_end_roth_ira_amt": 30000,
+     "is_trad_py_excess_contributions": true,
+     "trad_py_excess_contributions_amt": 1000,
+     "trad_excess_withdrawn_amt": 0,
+     "py_conversions_nontaxable_amt": 1000
+    },
+    "form_8606": {
+     "basis_roth_ira_contributions_amt": 3000,
+     "basis_conversions_rollovers_amt": 0,
+     "fthb_expenses_amt": 0
+    }
+   }
+  },
+  "form_staging_data": {
+   "jobs": [
+    {
+     "w2_info": {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Corp",
+        "tin_tax_identification_number": "123456780",
+        "address": {
+         "address_line_1": "1 Main St",
+         "apt_number": null,
+         "city": "Austin",
+         "state": "TX",
+         "zip_code": "78701"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000026"
+        }
+       ]
+      },
+      "wages": 60000,
+      "fit_withheld": 5000,
+      "social_security_wages": 60000,
+      "social_security_tax_withheld": 3720.0,
+      "medicare_wages": 60000,
+      "medicare_tax_withheld": 870.0,
+      "is_retirement_plan": false,
+      "is_statutory_employee": false,
+      "is_third_party_sick_pay": false
+     }
+    }
+   ],
+   "retirement": {
+    "f1099r_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example IRA Custodian",
+        "tin_tax_identification_number": "444444444",
+        "address": {
+         "address_line_1": "100 Payer Way",
+         "city": "Boston",
+         "state": "MA",
+         "zip_code": "02110",
+         "apt_number": null
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000025"
+        }
+       ]
+      },
+      "distribution_codes": [
+       "SEVEN"
+      ],
+      "gross_distribution": 20000,
+      "taxable_amount": 20000,
+      "is_ira_sep_simple": true,
+      "is_taxable_amount_not_determined": true,
+      "is_total_distribution": false,
+      "fit_withheld": 1500,
+      "capital_gain": 0,
+      "is_rolled_over": false,
+      "is_backdoor_roth_rollover": false,
+      "percentage_of_total_distribution": null,
+      "first_year_of_designated_roth_contribution": null,
+      "employee_contributions_amt": null,
+      "document_name": null,
+      "uploaded_document": {
+       "file_path": "s3://example/f.pdf",
+       "upload_status": "DONE"
+      },
+      "qcd_amt": 5000
+     },
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Other IRA Custodian",
+        "tin_tax_identification_number": "666666666",
+        "address": {
+         "address_line_1": "100 Payer Way",
+         "city": "Boston",
+         "state": "MA",
+         "zip_code": "02110",
+         "apt_number": null
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000025"
+        }
+       ]
+      },
+      "distribution_codes": [
+       "SEVEN"
+      ],
+      "gross_distribution": 10000,
+      "taxable_amount": 10000,
+      "is_ira_sep_simple": true,
+      "is_taxable_amount_not_determined": true,
+      "is_total_distribution": false,
+      "fit_withheld": 0,
+      "capital_gain": 0,
+      "is_rolled_over": true,
+      "is_backdoor_roth_rollover": true,
+      "percentage_of_total_distribution": null,
+      "first_year_of_designated_roth_contribution": null,
+      "employee_contributions_amt": null,
+      "document_name": null,
+      "uploaded_document": {
+       "file_path": "s3://example/f.pdf",
+       "upload_status": "DONE"
+      },
+      "backdoor_roth_amt": 6000,
+      "non_backdoor_rollover_amt": 3000
+     },
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Pension Plan",
+        "tin_tax_identification_number": "888888888",
+        "address": {
+         "address_line_1": "100 Payer Way",
+         "city": "Boston",
+         "state": "MA",
+         "zip_code": "02110",
+         "apt_number": null
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000026"
+        }
+       ]
+      },
+      "distribution_codes": [
+       "SEVEN"
+      ],
+      "gross_distribution": 12000,
+      "taxable_amount": 12000,
+      "is_ira_sep_simple": false,
+      "is_taxable_amount_not_determined": false,
+      "is_total_distribution": false,
+      "fit_withheld": 1200,
+      "capital_gain": 0,
+      "is_rolled_over": true,
+      "is_backdoor_roth_rollover": false,
+      "percentage_of_total_distribution": null,
+      "first_year_of_designated_roth_contribution": null,
+      "employee_contributions_amt": null,
+      "document_name": null,
+      "uploaded_document": {
+       "file_path": "s3://example/f.pdf",
+       "upload_status": "DONE"
+      },
+      "non_backdoor_rollover_amt": 8000
+     },
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Roth Custodian",
+        "tin_tax_identification_number": "777777777",
+        "address": {
+         "address_line_1": "100 Payer Way",
+         "city": "Boston",
+         "state": "MA",
+         "zip_code": "02110",
+         "apt_number": null
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000026"
+        }
+       ]
+      },
+      "distribution_codes": [
+       "J"
+      ],
+      "gross_distribution": 5000,
+      "taxable_amount": 5000,
+      "is_ira_sep_simple": false,
+      "is_taxable_amount_not_determined": true,
+      "is_total_distribution": false,
+      "fit_withheld": 0,
+      "capital_gain": 0,
+      "is_rolled_over": false,
+      "is_backdoor_roth_rollover": false,
+      "percentage_of_total_distribution": null,
+      "first_year_of_designated_roth_contribution": null,
+      "employee_contributions_amt": null,
+      "document_name": null,
+      "uploaded_document": {
+       "file_path": "s3://example/f.pdf",
+       "upload_status": "DONE"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "profile": {
+  "household": {
+   "state_nexus": [
+    "TX"
+   ],
+   "filing_status": {
+    "federal": "MFJ"
+   }
+  },
+  "primary": {
+   "_id": "00000000-0000-4000-8000-000000000021",
+   "basic_info": {
+    "name": {
+     "first_name": "Casey",
+     "last_name": "Sample",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1984-05-10"
+    },
+    "occupation": "Analyst",
+    "tax_situation_indicators": {
+     "is_dependents": false,
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "address": {
+    "residency_address": {
+     "address_line_1": "300 Test Ave",
+     "apt_number": null,
+     "city": "Austin",
+     "state": "TX",
+     "zip_code": "78701"
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0021"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "capital_gain_loss": {
+    "schedule_b": {
+     "is_foreign_accounts": true,
+     "is_fin_cen_filing_required": true,
+     "countries": [
+      {
+       "name": "Canada"
+      }
+     ]
+    },
+    "carryover": {
+     "prior_year": {
+      "taxable_income": 80000,
+      "allowable_capital_loss": -3000,
+      "short_term_capital_gain_loss": -5000,
+      "long_term_capital_gain_loss": -2000
+     }
+    },
+    "investment_exp": {
+     "is_investment_interest_expenses": true,
+     "investment_interest_expense_amt": 2000,
+     "disallowed_prior_year_interest_expense_amt": 500,
+     "gross_income_prop_held_for_investment_amt": 4000,
+     "qual_dividends_in_gross_income_amt": 0,
+     "net_gain_from_disposition_amt": 0,
+     "net_capital_gain_from_disposition_amt": 0,
+     "net_gains_to_include_in_income_amt": 0,
+     "other_investment_expenses_amt": 0
+    },
+    "capital_gain_loss_items": {
+     "pdf_1099b_attachments": [
+      {
+       "file_path": "s3://example/b.pdf",
+       "upload_status": "DONE"
+      }
+     ]
+    }
+   }
+  },
+  "spouse": {
+   "_id": "00000000-0000-4000-8000-000000000022",
+   "basic_info": {
+    "name": {
+     "first_name": "Morgan",
+     "last_name": "Sample",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1986-09-01"
+    },
+    "occupation": "Analyst",
+    "tax_situation_indicators": {
+     "is_dependents": false,
+     "is_married_on_final_day_of_tax_year": true,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0022"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "capital_gain_loss": {
+    "schedule_b": {
+     "is_foreign_accounts": false
+    }
+   }
+  },
+  "form_staging_data": {
+   "jobs": [
+    {
+     "w2_info": {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Corp",
+        "tin_tax_identification_number": "123456780",
+        "address": {
+         "address_line_1": "1 Main St",
+         "apt_number": null,
+         "city": "Austin",
+         "state": "TX",
+         "zip_code": "78701"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000021"
+        }
+       ]
+      },
+      "wages": 150000,
+      "fit_withheld": 20000,
+      "social_security_wages": 150000,
+      "social_security_tax_withheld": 9300.0,
+      "medicare_wages": 150000,
+      "medicare_tax_withheld": 2175.0,
+      "is_retirement_plan": false,
+      "is_statutory_employee": false,
+      "is_third_party_sick_pay": false
+     }
+    }
+   ],
+   "interest_income": {
+    "f1099int_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Bank",
+        "tin_tax_identification_number": "111111111"
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000021"
+        }
+       ]
+      },
+      "interest_income_amount": 1200,
+      "early_withdrawal_penalty_amount": 0,
+      "interest_us_savings_bond_treasury_obligations_amount": 400,
+      "fit_withheld": 0,
+      "investment_expenses_amount": 0,
+      "foreign_tax_paid_amount": 15,
+      "foreign_country_or_us_possession": "Canada",
+      "tax_exempt_interest_amount": 500,
+      "specified_private_activity_bond_interest_amount": 0,
+      "market_discount_amt": 50,
+      "bond_premium_amt": 30,
+      "bond_premium_treasury_amt": 20,
+      "bond_premium_tax_exempt_amt": 25,
+      "tax_exempt_cusip": "123456AB7",
+      "localities": {
+       "state_al": {
+        "exempt_interest_amt": 0
+       }
+      }
+     }
+    ],
+    "f1099oid_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Brokerage",
+        "tin_tax_identification_number": "222222222"
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000021"
+        }
+       ]
+      },
+      "oid_amount": 600,
+      "other_periodic_interest": 100,
+      "early_withdrawal_penalty": 0,
+      "fit_withheld": 0,
+      "acquisition_premium_amt": 50,
+      "description": "Example Corp 4% 2030 note",
+      "tax_exempt_oid_amt": 0
+     }
+    ]
+   },
+   "dividend_income": {
+    "f1099div_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Fund Co",
+        "tin_tax_identification_number": "333333333"
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000022"
+        }
+       ]
+      },
+      "ordinary_dividends_amount": 3000,
+      "qualified_dividends_amount": 2400,
+      "capital_gain_distributions_amount": 800,
+      "nondividend_distributions_amount": 100,
+      "fit_withheld": 0,
+      "section_199a_dividends_amount": 200,
+      "investment_expenses_amount": 0,
+      "foreign_tax_paid_amount": 45,
+      "foreign_country_or_us_possession": "Various",
+      "cash_liquidation_distributions_amount": 0,
+      "noncash_liquidation_distributions_amount": 0,
+      "exempt_interest_dividends_amount": 300,
+      "private_activity_bond_int_amt": 50
+     }
+    ]
+   },
+   "capital_gain_loss": {
+    "capital_gain_loss_items": {
+     "investment_gain_loss": [
+      {
+       "f1099b_info": {
+        "input_form_addressing_info": {
+         "recipients": [
+          {
+           "_id": "00000000-0000-4000-8000-000000000021"
+          }
+         ]
+        },
+        "applicable_checkbox_on_form_8949": "BOX_A",
+        "description_of_property": "100 sh XYZ",
+        "date_acquired": "2025-02-03",
+        "date_sold_or_disposed": "2025-06-10",
+        "proceeds": 5000,
+        "cost_or_other_basis": 6000,
+        "purchase_date_or_various": "PURCHASE_DATE",
+        "wash_sale_loss_disallowed": 400,
+        "adjusted_cost_basis": null,
+        "adjustments": [],
+        "is_rsu_espp": false
+       }
+      },
+      {
+       "f1099b_info": {
+        "input_form_addressing_info": {
+         "recipients": [
+          {
+           "_id": "00000000-0000-4000-8000-000000000021"
+          }
+         ]
+        },
+        "applicable_checkbox_on_form_8949": "D",
+        "description_of_property": "50 sh ABC",
+        "date_acquired": "2020-01-15",
+        "date_sold_or_disposed": "2025-07-01",
+        "proceeds": 20000,
+        "cost_or_other_basis": 12000,
+        "purchase_date_or_various": "PURCHASE_DATE",
+        "wash_sale_loss_disallowed": null,
+        "adjusted_cost_basis": 12500,
+        "adjustments": [],
+        "is_rsu_espp": false
+       }
+      },
+      {
+       "f1099b_info": {
+        "input_form_addressing_info": {
+         "recipients": [
+          {
+           "_id": "00000000-0000-4000-8000-000000000022"
+          }
+         ]
+        },
+        "applicable_checkbox_on_form_8949": "LONG_TERM_NONCOVERED",
+        "description_of_property": "Fund shares",
+        "date_acquired": null,
+        "date_sold_or_disposed": "2025-08-01",
+        "proceeds": 3000,
+        "cost_or_other_basis": 1000,
+        "purchase_date_or_various": "VARIOUS",
+        "wash_sale_loss_disallowed": null,
+        "adjusted_cost_basis": null,
+        "adjustments": [],
+        "is_rsu_espp": false
+       }
+      },
+      {
+       "f1099b_info": {
+        "input_form_addressing_info": {
+         "recipients": [
+          {
+           "_id": "00000000-0000-4000-8000-000000000022"
+          }
+         ]
+        },
+        "applicable_checkbox_on_form_8949": "SHORT_TERM_NOT_REPORTED_ON_1099",
+        "description_of_property": "Private stock",
+        "date_acquired": "2025-01-10",
+        "date_sold_or_disposed": "2025-09-15",
+        "proceeds": 1500,
+        "cost_or_other_basis": 2500,
+        "purchase_date_or_various": "PURCHASE_DATE",
+        "wash_sale_loss_disallowed": null,
+        "adjusted_cost_basis": null,
+        "adjustments": [
+         {
+          "code": "E",
+          "amt": 0
+         }
+        ],
+        "is_rsu_espp": false
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

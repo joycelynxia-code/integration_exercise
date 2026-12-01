@@ -1,10 +1,13 @@
-// Fails a case when a non-empty payload field is neither read by the mapper
-// nor listed in ignore-list.ts.
+// Fails a case when a non-empty payload field is neither read by a mapper
+// nor matched by an ignore rule (shared list or an area's own IGNORE).
 
-import { IGNORE_RULES } from "./ignore-list.ts";
+import { compileIgnoreRules } from "./ignore-list.ts";
+import { AREAS } from "./mapper.ts";
 import { genericPath, isEmpty, type Json, leaves, matchesPattern } from "./paths.ts";
 
 export type Unmapped = { path: string; value: Json };
+
+const RULES = compileIgnoreRules(AREAS.flatMap((a) => a.ignore));
 
 function consumedBy(path: string, consumed: Set<string>): boolean {
   if (consumed.has(path)) return true;
@@ -20,6 +23,6 @@ export function unmappedFields(payload: Json, consumed: Set<string>): Unmapped[]
     .filter(({ path }) => !consumedBy(path, consumed))
     .filter(({ path }) => {
       const g = genericPath(path);
-      return !IGNORE_RULES.some((r) => r.expanded.some((p) => matchesPattern(g, p)));
+      return !RULES.some((r) => r.expanded.some((p) => matchesPattern(g, p)));
     });
 }

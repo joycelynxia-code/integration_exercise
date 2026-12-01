@@ -1,0 +1,201 @@
+{
+ "profile": {
+  "household": {
+   "state_nexus": [
+    "CO"
+   ],
+   "filing_status": {
+    "federal": "SINGLE"
+   }
+  },
+  "primary": {
+   "_id": "00000000-0000-4000-8000-000000000041",
+   "basic_info": {
+    "name": {
+     "first_name": "Robin",
+     "last_name": "Testcase",
+     "middle_name": null,
+     "suffix": null
+    },
+    "age": {
+     "birth_date": "1979-11-05"
+    },
+    "occupation": "Bartender",
+    "tax_situation_indicators": {
+     "is_married_on_final_day_of_tax_year": false,
+     "is_blind": false
+    },
+    "disability": {
+     "is_disabled": false
+    },
+    "education": {
+     "student_status": "NONE"
+    },
+    "person_claimed_as_dependent_check": {
+     "is_possible_to_be_claimed_as_dependent_of_another": false
+    }
+   },
+   "address": {
+    "residency_address": {
+     "address_line_1": "5 Example Ct",
+     "apt_number": null,
+     "city": "Denver",
+     "state": "CO",
+     "zip_code": "80202"
+    }
+   },
+   "identification": {
+    "ssn_social_security_number": "000-00-0041"
+   },
+   "elections_and_disallowances": {
+    "is_presidential_election_fund_donation": false
+   },
+   "jobs": {
+    "non_fica_tips_amt": 300
+   },
+   "other_income": {
+    "is_medicaid_waiver_payments": true,
+    "nontaxable_medical_caregiver_amt": 5000,
+    "espp_income_amt": -400,
+    "gambling_income": {
+     "income": 250
+    },
+    "cancellation_of_debt": {
+     "income": 3000,
+     "discharge_type": [
+      "CHAPTER_11",
+      "INSOLVENT"
+     ]
+    }
+   },
+   "government_payments": {
+    "f1099g_forms": [
+     {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Colorado Arts Council",
+        "tin_tax_identification_number": "84-1234567"
+       }
+      },
+      "unemployment_compensation": 0,
+      "fit_withheld": 0,
+      "taxable_grants": 1250.4
+     }
+    ]
+   },
+   "alimony_income": {
+    "is_alimony_income": "00000000-0000-4000-8000-000000000041",
+    "alimony_income_items": [
+     {
+      "alimony_received": 3600,
+      "divorce_date": null
+     },
+     {
+      "alimony_received": 1200,
+      "divorce_date": "2020-02-14"
+     }
+    ]
+   },
+   "alimony_payments": {
+    "alimony_payment_items": [
+     {
+      "alimony_paid": 1000,
+      "divorce_date": "2021-01-01"
+     }
+    ]
+   },
+   "deductions": {
+    "gambling_losses_amt": 900
+   }
+  },
+  "form_staging_data": {
+   "jobs": [
+    {
+     "w2_info": {
+      "input_form_addressing_info": {
+       "issuer": {
+        "name": "Example Taproom LLC",
+        "tin_tax_identification_number": "445556667",
+        "address": {
+         "address_line_1": "9 Brew St",
+         "apt_number": null,
+         "city": "Denver",
+         "state": "CO",
+         "zip_code": "80203"
+        }
+       },
+       "recipients": [
+        {
+         "_id": "00000000-0000-4000-8000-000000000041"
+        }
+       ]
+      },
+      "wages": 38000,
+      "fit_withheld": 2400,
+      "social_security_wages": 30000,
+      "social_security_tax_withheld": 1860,
+      "medicare_wages": 38000,
+      "medicare_tax_withheld": 551,
+      "social_security_tips": 8000,
+      "allocated_tips": 0,
+      "is_retirement_plan": true,
+      "is_statutory_employee": false,
+      "is_third_party_sick_pay": false,
+      "box12_info": [
+       {
+        "code": "Code AA",
+        "amount": 1500
+       },
+       {
+        "code": "c",
+        "amount": 120
+       }
+      ],
+      "qualified_tips_amt": 7999.6,
+      "qualified_overtime_amt": 1200.5,
+      "unreported_tips_amt": 0
+     }
+    }
+   ],
+   "f1099misc_forms": [
+    {
+     "input_form_addressing_info": {
+      "issuer": {
+       "name": "Example Deferred Plan Administrator With A Very Long Name Inc",
+       "tin_tax_identification_number": null
+      },
+      "recipients": [
+       {
+        "_id": "00000000-0000-4000-8000-000000000041"
+       }
+      ]
+     },
+     "manual_entry": {
+      "amount": 2000
+     },
+     "nonqualified_deferred_comp_amt": 2000,
+     "fit_withheld": 0,
+     "section_409a_deferral_amt": 500
+    }
+   ],
+   "f1099nec_forms": [
+    {
+     "input_form_addressing_info": {
+      "issuer": {
+       "name": "Example Startup Corp",
+       "tin_tax_identification_number": "556667778"
+      },
+      "recipients": [
+       {
+        "_id": "00000000-0000-4000-8000-000000000041"
+       }
+      ]
+     },
+     "nonemployee_compensation_amt": 10000,
+     "excess_golden_parachute_pmt_amt": 1000,
+     "fit_withheld": 500
+    }
+   ]
+  }
+ }
+}

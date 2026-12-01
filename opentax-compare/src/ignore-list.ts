@@ -60,14 +60,7 @@ const RULES: IgnoreRule[] = [
   { pattern: `${P}.household.tax_situation_indicators.is_filed_extension_previously`, reason: "extension already filed; no effect on 1040 amounts beyond payments" },
   { pattern: `${PERSON}.affordable_care_act.localities`, reason: "state" },
 
-  // ── Dependents: state-only and non-calculation data ───────────────────────
-  { pattern: `${P}.related_parties[].identification.ssn_social_security_number`, reason: "real SSN is never sent; synthetic SSNs are used" },
-  { pattern: `${P}.related_parties[].**.localities.**`, reason: "state-specific dependent data (school expenses, state ACA, disability)" },
-  { pattern: `${P}.related_parties[].other_state_adjustments_or_info.**`, reason: "state" },
-  { pattern: `${P}.related_parties[].affordable_care_act.**`, reason: "state individual mandate coverage" },
-  { pattern: `${P}.related_parties[].dependent_info.qualifiers.trump_account.**`, reason: "Form 4547 account election; no 1040 calculation effect" },
-  { pattern: `${P}.form_staging_data.dependent_ip_pins[].**`, reason: "dependent IP PINs (e-file identity only; PINs are never sent)" },
-  { pattern: `${P}.flow.misc.is_dependent_ip_pin`, reason: "UI gate" },
+  // Area-specific rules live with their mapper (src/map/*.ts, `IGNORE`).
 
   // ── Issuer metadata that OpenTax does not need for the calculation ────────
   { pattern: `${P}.form_staging_data.**.input_form_addressing_info.issuer.address.**`, reason: "issuer address (W-2 issuer address is mapped)" },
@@ -76,7 +69,7 @@ const RULES: IgnoreRule[] = [
   { pattern: `${P}.form_staging_data.**.issuer_state_id_number`, reason: "state employer / payer id" },
 ];
 
-export const IGNORE_RULES: Array<IgnoreRule & { expanded: string[] }> = RULES.map((r) => ({
-  ...r,
-  expanded: expand(r.pattern),
-}));
+/** Shared rules plus the given area rules, with `{a,b}` alternations expanded. */
+export function compileIgnoreRules(areaRules: IgnoreRule[] = []): Array<IgnoreRule & { expanded: string[] }> {
+  return [...RULES, ...areaRules].map((r) => ({ ...r, expanded: expand(r.pattern) }));
+}

@@ -1,0 +1,866 @@
+[
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].accounting_method",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_f_accounting_method",
+  "transform": "cash|accrual|other, lenient; missing \u2192 cash (assumed)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].address.address_line_1",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address.*",
+  "transform": "sent only when is_work_and_home_same_address is not true and address is complete/valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].address.apt_number",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address.*",
+  "transform": "sent only when is_work_and_home_same_address is not true and address is complete/valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].address.city",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address.*",
+  "transform": "sent only when is_work_and_home_same_address is not true and address is complete/valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].address.state",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address.*",
+  "transform": "sent only when is_work_and_home_same_address is not true and address is complete/valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].address.zip_code",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address.*",
+  "transform": "sent only when is_work_and_home_same_address is not true and address is complete/valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_end",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_41_cogs_ending_inventory",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_start",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_35_cogs_beginning_inventory",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_labor_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_37_cost_of_labor",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_materials_supplies_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_38_materials_supplies_cogs",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.inventory_purchased_during_year",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_36_purchases",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.other_cost_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_39_other_cogs",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].description",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_another_vehicle_available_for_personal_use",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_46_another_vehicle",
+  "transform": "Part IV only when the business has one vehicle",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_45_personal_use",
+  "transform": "Part IV only when one vehicle",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].date_placed_in_service",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "placed_in_service_date",
+  "transform": "also schedule_c.line_43_date_in_service; missing \u2192 Jan 1 (assumed)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_another_vehicle_available_for_personal_use",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_46_another_vehicle",
+  "transform": "Part IV only when the business has one vehicle",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_business_vehicle_available_for_personal_use",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_45_personal_use",
+  "transform": "Part IV only when one vehicle",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_business",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "business_miles",
+  "transform": "method=standard, purpose=SCHEDULE_C; also line_44b; several Schedule Cs \u2192 miles \u00d7 $0.70 straight to that business line 9",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].date_placed_in_service",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "placed_in_service_date",
+  "transform": "also schedule_c.line_43_date_in_service; missing \u2192 Jan 1 (assumed)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099_issuance_info.is_f1099_filed",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_j_filed_1099s",
+  "transform": "sent only when line I is true",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099_issuance_info.is_f1099_required",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_i_made_1099_payments",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_name",
+  "transform": "max 40 chars",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].home_business.square_footage_of_home",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "home_total_sq_ft",
+  "transform": "< office sq ft \u2192 office sq ft (warning)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].home_business.square_footage_used_for_business",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "home_office_sq_ft",
+  "transform": "integer; OpenTax caps 300 sq ft \u00d7 $5",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].identification.ein_employer_identification_number",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_d_ein",
+  "transform": "digits; not 9 \u2192 warn, omit",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.advertising_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_8_advertising",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.commissions_and_fees_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_10_commissions_fees",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.contract_labor_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_11_contract_labor",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.employee_benefit_program_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_14_employee_benefits",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.mortgage_interest_paid_banks_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_16a_interest_mortgage",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.other_interest_expense_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_16b_interest_other",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.legal_and_professional_service_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_17_professional_services",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.office_expenses_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_18_office_expense",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "part_v_other_expenses[].amount",
+  "transform": "line 27b NOT sent (would double count)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].description",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "part_v_other_expenses[].description",
+  "transform": "missing \u2192 \"Other expense\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.wages_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_26_wages",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.returns_and_allowances_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_2_returns_allowances",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].is_material_participation",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_g_material_participation",
+  "transform": "missing \u2192 true (assumed)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].is_schedule_c_filed_last_year",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_h_new_business",
+  "transform": "label \"Did you start this work in the tax year?\" \u2192 value as is",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].name",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_c_business_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.inventory_valuation_method",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_33_inventory_method",
+  "transform": "cost\u2192cost, lower_cost_market\u2192lcm, other\u2192other; unknown \u2192 error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].business_owner_or_signer._id",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "proprietor_recipient",
+  "transform": "resolved by orchestrator (ctx.businesses)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].convention",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].cost_of_asset_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].date_placed_in_service",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].depreciable_life",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].depreciation_method",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c / form4562",
+  "opentax_field": "prior_year_assets[] (PIS < 2025) / current_year_inventory.assets[] (PIS 2025)",
+  "transform": "lenient enum parse (200DB/150DB/SL; HY/MQ/MM; 3..39); current-year line 22 per business computed with OpenTax calculateCurrentYearInventory \u2192 schedule_c.line_13_depreciation",
+  "note": "2025 assets: acquired = placed in service, new, bonus not elected out, review attestations assumed; current-year convention chosen by OpenTax"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].auto_loan_interest_paid_amt",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.other",
+  "transform": "prorated by business share",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_47a_evidence",
+  "transform": "yes_written|yes_no_evidence \u2192 true; no \u2192 false",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_written_evidence_mileage_deduction",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_47b_written_evidence",
+  "transform": "yes_written \u2192 true; sent only when 47a true",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.parking_tolls_and_fees_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_9_car_truck_expenses",
+  "transform": "added to line 9",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].other_actual_expenses_amt",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.other",
+  "transform": "prorated by business share",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].personal_property_taxes_paid_amt",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.registration",
+  "transform": "prorated by business share",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.make",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.model",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.year",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_47a_evidence",
+  "transform": "yes_written|yes_no_evidence \u2192 true; no \u2192 false",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_written_evidence_mileage_deduction",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_47b_written_evidence",
+  "transform": "yes_written \u2192 true; sent only when 47a true",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting",
+  "status": "mapped",
+  "opentax_node": "auto_expense / schedule_c",
+  "opentax_field": "total_miles / line_44c|44d",
+  "transform": "total = business+commuting+other",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_other",
+  "status": "mapped",
+  "opentax_node": "auto_expense / schedule_c",
+  "opentax_field": "total_miles / line_44c|44d",
+  "transform": "total = business+commuting+other",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.parking_tolls_and_fees_amount",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_9_car_truck_expenses",
+  "transform": "added to line 9",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.make",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.model",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year",
+  "status": "mapped",
+  "opentax_node": "auto_expense",
+  "opentax_field": "vehicle_description",
+  "transform": "\"year make model\"",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fishing_boat_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box5/box3/box6/box1/box2 (routing schedule_c)",
+  "transform": "sent only with withholding, as \"included in line 1\" receipt sources for this business (cash basis and line 1 \u2265 1099 total); never added to line 1",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].manual_entry.amount",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box5/box3/box6/box1/box2 (routing schedule_c)",
+  "transform": "sent only with withholding, as \"included in line 1\" receipt sources for this business (cash basis and line 1 \u2265 1099 total); never added to line 1",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].medical_and_health_payments_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box5/box3/box6/box1/box2 (routing schedule_c)",
+  "transform": "sent only with withholding, as \"included in line 1\" receipt sources for this business (cash basis and line 1 \u2265 1099 total); never added to line 1",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].rent_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box5/box3/box6/box1/box2 (routing schedule_c)",
+  "transform": "sent only with withholding, as \"included in line 1\" receipt sources for this business (cash basis and line 1 \u2265 1099 total); never added to line 1",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].royalties_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box5/box3/box6/box1/box2 (routing schedule_c)",
+  "transform": "sent only with withholding, as \"included in line 1\" receipt sources for this business (cash basis and line 1 \u2265 1099 total); never added to line 1",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].health_insurance.health_insurance_premiums_paid_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "self_employed_health_insurance",
+  "opentax_field": "items[].premiums_paid",
+  "transform": "one SEHI form; only with exactly one profitable Schedule C",
+  "note": "no employer-plan months, no PTC overlap; several Schedule Cs \u2192 schedule1_line17 not comparable"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].home_business.is_home_business",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c",
+  "opentax_field": "home_office_method",
+  "transform": "true \u2192 simplified",
+  "note": "no sq ft \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].is_work_and_home_same_address",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "line_e_business_address",
+  "transform": "true/\"True\" \u2192 omit line E",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_category",
+  "status": "mapped",
+  "opentax_node": "schedule_c",
+  "opentax_field": "qbi_specified_service",
+  "transform": "specified_service \u2192 true; qualified_trade/NONE \u2192 omitted; not_qbi \u2192 line13a not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].accumulated_depreciation_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c",
+  "opentax_field": "prior_year_assets[].prior_depreciation",
+  "transform": "accumulated \u2212 \u00a7179, capped at basis",
+  "note": "special allowance assumed 0"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].business_use_percent",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_c",
+  "opentax_field": "prior_year_assets[].business_use_pct",
+  "transform": "missing \u2192 100",
+  "note": "\u226450% prior-year or <100% current-year \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].elected_section_179_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4562 / schedule_c",
+  "opentax_field": "current_year_inventory.assets[].section179_deduction / prior_year_assets[].section179_deduction",
+  "transform": "",
+  "note": "current-year \u00a7179 election attestations assumed; business-income limit assumed not to bind"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].is_listed_property",
+  "status": "not_comparable",
+  "opentax_node": "form4562",
+  "opentax_field": "current_year_inventory.assets[].is_listed_property",
+  "transform": "true \u2192 asset not sent",
+  "note": "listed property unsupported for current-year assets"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].accumulated_depreciation_amt",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use_percent",
+  "status": "mapped_assumed",
+  "opentax_node": "auto_expense",
+  "opentax_field": "business_miles / total_miles",
+  "transform": "business_miles = pct\u00d7100 of assumed 10,000 total miles",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].convention",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].cost_of_asset_amt",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].depreciable_life",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].depreciation_method",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].elected_section_179_amt",
+  "status": "not_comparable",
+  "opentax_node": "auto_expense",
+  "opentax_field": "actual_expenses.depreciation",
+  "transform": "read; cost or \u00a7179 > 0 \u2192 Schedule C lines not comparable",
+  "note": "OpenTax has no vehicle depreciation/\u00a7280F engine"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "form sent only when withholding > 0 \u2192 line 25b",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].nonqualified_deferred_comp_amt",
+  "status": "not_comparable",
+  "opentax_node": "f1099m",
+  "opentax_field": "box15_nqdc",
+  "transform": "not sent; line 8/23 not comparable",
+  "note": "needs \u00a7409A review"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].paid_to_attorney_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099m",
+  "opentax_field": "box10_attorney_proceeds / box10_attorney_fee_receipts",
+  "transform": "all fees, no client funds",
+  "note": "assumed"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].excess_golden_parachute_pmt_amt",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box3_golden_parachute",
+  "transform": "needs box 1 routed; otherwise not comparable (line 23)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "form sent only when withholding/excise > 0; box 1 routed schedule_c as included receipts when consistent, else withholding only",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].health_insurance.sep_simple_contributions_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "sep_retirement",
+  "opentax_field": "sep_contribution",
+  "transform": "plan_type SEP",
+  "note": "plan type not collected"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].qualified_tips_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "non-zero \u2192 line13b/15 not comparable",
+  "note": "needs occupation/tip-record review"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].additions_to_basis_and_sales_expense_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "disposition \u2192 asset not sent; Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].date_of_disposition",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "disposition \u2192 asset not sent; Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].sales_price_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "disposition \u2192 asset not sent; Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_maintains_written_policy_all_vehicles",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "read; Form 4562 Part V Sec. C, no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_maintains_written_policy_prohibits_personal_use",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "read; Form 4562 Part V Sec. C, no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_meets_demonstration_requirements",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "read; Form 4562 Part V Sec. C, no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_more_than_five_vehicles",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "read; Form 4562 Part V Sec. C, no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_treats_all_use_by_employees_as_personal_use",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "read; Form 4562 Part V Sec. C, no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "vehicle sale \u2192 Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "IGNORE rule; no tax effect",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].date_of_disposition",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "vehicle sale \u2192 Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].sales_price_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "vehicle sale \u2192 Form 4797 not comparable",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].depreciation_carryover_disallowed_deduction_prior_year",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "non-zero \u2192 Schedule C lines not comparable",
+  "note": "no \u00a7179 carryover input"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_income_amount",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "non-zero \u2192 line13a not comparable",
+  "note": "OpenTax derives QBI"
+ },
+ {
+  "april_path": "profile.form_staging_data.schedule_c_businesses[*].qualified_overtime_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "non-zero \u2192 line13b/15 not comparable",
+  "note": "OpenTax overtime is W-2 only"
+ }
+]

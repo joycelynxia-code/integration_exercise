@@ -1,0 +1,626 @@
+[
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_name",
+  "transform": "truncated to 40 chars",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits; placeholder 000000000 if missing/invalid (warned)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].section_409a_deferral_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box12_section_409a_deferrals",
+  "transform": "",
+  "note": "informational"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].substitute_payments_in_lieu_of_div_int_amt",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "box8_substitute_payments",
+  "transform": "rounded to whole dollars (warned)",
+  "note": "Schedule 1 line 8z"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].excess_golden_parachute_pmt_amt",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box3_golden_parachute",
+  "transform": "",
+  "note": "error if > box 1"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "payer_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099nec",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits; placeholder if missing",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "box4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.line1",
+  "transform": "sent only when line1/city/state/zip all valid",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.city",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.city",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.state",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.state",
+  "transform": "upper-cased 2-letter",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.zip",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped_assumed",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_ein",
+  "transform": "XX-XXXXXXX; placeholder if missing",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].reportable_winnings",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "box1_winnings",
+  "transform": "calendar_year=tax year; source_document_reference=april:w2g_forms[i]",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].amount",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box12_entries[].amount",
+  "transform": "",
+  "note": "taxpayer_age sent with box 12 (catch-up limits)"
+ },
+ {
+  "april_path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].code",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box12_entries[].code",
+  "transform": "lenient: upper-case, letters only, 'CODE ' prefix dropped; unknown \u2192 error; TP/TT \u2192 error (2026 codes)",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.alimony_income.alimony_income_items[*].divorce_date",
+  "status": "mapped_assumed",
+  "opentax_node": "alimony_received",
+  "opentax_field": "divorce_agreement_date",
+  "transform": "YYYY-MM-DD; missing \u2192 2018-12-31 assumed",
+  "note": "post-2018 date with taxable amount \u2192 warning"
+ },
+ {
+  "april_path": "profile.primary.government_payments.f1099g_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits; placeholder if missing",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.government_payments.f1099g_forms[*].unemployment_compensation",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_1_unemployment",
+  "transform": "",
+  "note": "owner = profile person"
+ },
+ {
+  "april_path": "profile.spouse.alimony_income.alimony_income_items[*].divorce_date",
+  "status": "mapped_assumed",
+  "opentax_node": "alimony_received",
+  "opentax_field": "divorce_agreement_date",
+  "transform": "YYYY-MM-DD; missing \u2192 2018-12-31 assumed",
+  "note": "post-2018 date with taxable amount \u2192 warning"
+ },
+ {
+  "april_path": "profile.spouse.government_payments.f1099g_forms[*].fit_withheld",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_4_federal_withheld",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_name",
+  "transform": "",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits; placeholder if missing",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.government_payments.f1099g_forms[*].unemployment_compensation",
+  "status": "mapped",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_1_unemployment",
+  "transform": "",
+  "note": "owner = profile person"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "f1099m",
+  "opentax_field": "recipient_tin",
+  "transform": "_id \u2192 T/S \u2192 synthetic SSN",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].manual_entry.amount",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income",
+  "transform": "routing other_income + description 'Other income (April 1099-MISC box 3)'",
+  "note": "assumed nonbusiness, Schedule 1 line 8z"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "f1099nec",
+  "opentax_field": "recipient_ssn",
+  "transform": "_id \u2192 synthetic SSN",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.recipients[*]._id",
+  "status": "mapped",
+  "opentax_node": "w2g",
+  "opentax_field": "box9_winner_tin",
+  "transform": "_id \u2192 synthetic SSN",
+  "note": ""
+ },
+ {
+  "april_path": "profile.form_staging_data.jobs[*].w2_info.unreported_tips_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].employers[].tips_received",
+  "transform": "per W-2 employer; tips_reported=0",
+  "note": "Form 4137 \u2192 line 1c + Schedule 2 line 5"
+ },
+ {
+  "april_path": "profile.primary.alimony_income.is_alimony_income",
+  "status": "mapped",
+  "opentax_node": "alimony_received",
+  "opentax_field": "recipient_ssn",
+  "transform": "true/_id/PRIMARY/SPOUSE \u2192 synthetic SSN; unknown \u2192 error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.deductions.gambling_losses_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_16_other_deductions",
+  "transform": "capped at W-2G + non-W-2G gambling winnings",
+  "note": "merged into an existing schedule_a if one was emitted"
+ },
+ {
+  "april_path": "profile.primary.government_payments.f1099g_forms[*].taxable_grants",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_6_taxable_grants",
+  "transform": "whole dollars; box_6_schedule1_nonbusiness_reviewed=true",
+  "note": "assumed nonbusiness grant"
+ },
+ {
+  "april_path": "profile.primary.other_income.cancellation_of_debt.discharge_type",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099c",
+  "opentax_field": "routing=excluded + exclusion_type",
+  "transform": "CHAPTER_11\u2192bankruptcy (wins), INSOLVENT\u2192insolvency with insolvency_amount=debt; unknown \u2192 error",
+  "note": "excluded debts of both spouses combined in one item"
+ },
+ {
+  "april_path": "profile.spouse.alimony_income.is_alimony_income",
+  "status": "mapped",
+  "opentax_node": "alimony_received",
+  "opentax_field": "recipient_ssn",
+  "transform": "true/_id/PRIMARY/SPOUSE \u2192 synthetic SSN; unknown \u2192 error",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.government_payments.f1099g_forms[*].taxable_grants",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_6_taxable_grants",
+  "transform": "whole dollars; box_6_schedule1_nonbusiness_reviewed=true",
+  "note": "assumed nonbusiness grant"
+ },
+ {
+  "april_path": "profile.spouse.other_income.cancellation_of_debt.discharge_type",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099c",
+  "opentax_field": "routing=excluded + exclusion_type",
+  "transform": "CHAPTER_11\u2192bankruptcy (wins), INSOLVENT\u2192insolvency with insolvency_amount=debt; unknown \u2192 error",
+  "note": "excluded debts of both spouses combined in one item"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099misc_forms[*].nonqualified_deferred_comp_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099m",
+  "opentax_field": "box15_nqdc + box15_409a_review",
+  "transform": "included_in_box3=true, interest_amount=0",
+  "note": "not comparable when box 3 < box 15 or not whole dollars"
+ },
+ {
+  "april_path": "profile.form_staging_data.f1099nec_forms[*].nonemployee_compensation_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box1_nec",
+  "transform": "for_routing=schedule_1_line_8j + nonbusiness_activity_description",
+  "note": "standalone NEC assumed nonbusiness other income (line 8j), no SE tax"
+ },
+ {
+  "april_path": "profile.form_staging_data.jobs[*].w2_info.qualified_overtime_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "w2",
+  "opentax_field": "flsa_overtime_review.employer_statement.qualified_overtime_premium",
+  "transform": "whole dollars; covered_nonexempt + furnished statement assumed",
+  "note": "not comparable if MFS/statutory/no EIN; emits schedule1a senior_zero_exclusions_review"
+ },
+ {
+  "april_path": "profile.form_staging_data.jobs[*].w2_info.qualified_tips_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "w2",
+  "opentax_field": "qualified_tips_box14_review + synthetic box14 entry",
+  "transform": "whole dollars; occupation code 101 assumed",
+  "note": "emits schedule1a senior_zero_exclusions_review"
+ },
+ {
+  "april_path": "profile.primary.alimony_income.alimony_income_items[*].alimony_received",
+  "status": "mapped_assumed",
+  "opentax_node": "alimony_received",
+  "opentax_field": "amount",
+  "transform": "agreement_reference=april:<path>; post_2018_modification_excludes_alimony=false",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.government_payments.prior_year_taxable_refund_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_2_state_refund + box_2_taxable_recovery_verified_amount",
+  "transform": "both = April taxable amount; prior_year_itemized=true; workpaper ref april:",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.jobs.non_fica_tips_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].below_20_tip_months[]",
+  "transform": "yearly total split in < $20 months (\u226412) per W-2 employer, added to employer tips_received",
+  "note": "not comparable if no W-2 employer or > $239.88 per employer"
+ },
+ {
+  "april_path": "profile.primary.other_income.cancellation_of_debt.income",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099c",
+  "opentax_field": "box2_cod_amount",
+  "transform": "synthetic 1099-C, creditor 'April: ...'; taxable unless discharge_type set",
+  "note": ""
+ },
+ {
+  "april_path": "profile.primary.other_income.nontaxable_medical_caregiver_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "no line 1d / 8s / EIC-ACTC election input; lines line1d, line1z, sch1 8s, EIC, ACTC"
+ },
+ {
+  "april_path": "profile.spouse.alimony_income.alimony_income_items[*].alimony_received",
+  "status": "mapped_assumed",
+  "opentax_node": "alimony_received",
+  "opentax_field": "amount",
+  "transform": "agreement_reference=april:<path>; post_2018_modification_excludes_alimony=false",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.jobs.non_fica_tips_amt",
+  "status": "mapped_assumed",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].below_20_tip_months[]",
+  "transform": "yearly total split in < $20 months (\u226412) per W-2 employer, added to employer tips_received",
+  "note": "not comparable if no W-2 employer or > $239.88 per employer"
+ },
+ {
+  "april_path": "profile.spouse.other_income.cancellation_of_debt.income",
+  "status": "mapped_assumed",
+  "opentax_node": "f1099c",
+  "opentax_field": "box2_cod_amount",
+  "transform": "synthetic 1099-C, creditor 'April: ...'; taxable unless discharge_type set",
+  "note": ""
+ },
+ {
+  "april_path": "profile.spouse.other_income.nontaxable_medical_caregiver_amt",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "no line 1d / 8s / EIC-ACTC election input; lines line1d, line1z, sch1 8s, EIC, ACTC"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "Schedule 1 line 19a not in OpenTax; post-2018 agreements warned only"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.alimony_payment_items[*].divorce_date",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "read to decide deductibility (pre-2019)"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.primary.alimony_payments.payor._id",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "read only"
+ },
+ {
+  "april_path": "profile.primary.other_income.digital_assets_ordinary_income_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC, payer 000000000",
+  "note": "line 8z instead of 8v; negative \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.primary.other_income.espp_income_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC",
+  "note": "line 8z; negative (loss) \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.primary.other_income.gambling_income.income",
+  "status": "rerouted",
+  "opentax_node": "w2g",
+  "opentax_field": "box1_winnings",
+  "transform": "synthetic W-2G, payer EIN 00-0000000",
+  "note": "Schedule 1 line 8b"
+ },
+ {
+  "april_path": "profile.primary.other_income.hobby_income.income",
+  "status": "rerouted",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box1_nec (schedule_1_line_8j)",
+  "transform": "synthetic 1099-NEC",
+  "note": "Schedule 1 line 8j, no SE tax"
+ },
+ {
+  "april_path": "profile.primary.other_income.jury_duty_pay.income",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC",
+  "note": "line 8z instead of 8h"
+ },
+ {
+  "april_path": "profile.primary.other_income.prize_income.income",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (prizes_awards)",
+  "transform": "synthetic 1099-MISC",
+  "note": "Schedule 1 line 8i"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "Schedule 1 line 19a not in OpenTax; post-2018 agreements warned only"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.alimony_payment_items[*].divorce_date",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "read to decide deductibility (pre-2019)"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "status": "ignored",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "PII for line 19b; no OpenTax input; never sent (IGNORE rule)"
+ },
+ {
+  "april_path": "profile.spouse.alimony_payments.payor._id",
+  "status": "not_comparable",
+  "opentax_node": "",
+  "opentax_field": "",
+  "transform": "",
+  "note": "read only"
+ },
+ {
+  "april_path": "profile.spouse.other_income.digital_assets_ordinary_income_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC, payer 000000000",
+  "note": "line 8z instead of 8v; negative \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.spouse.other_income.espp_income_amt",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC",
+  "note": "line 8z; negative (loss) \u2192 not comparable"
+ },
+ {
+  "april_path": "profile.spouse.other_income.gambling_income.income",
+  "status": "rerouted",
+  "opentax_node": "w2g",
+  "opentax_field": "box1_winnings",
+  "transform": "synthetic W-2G, payer EIN 00-0000000",
+  "note": "Schedule 1 line 8b"
+ },
+ {
+  "april_path": "profile.spouse.other_income.hobby_income.income",
+  "status": "rerouted",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box1_nec (schedule_1_line_8j)",
+  "transform": "synthetic 1099-NEC",
+  "note": "Schedule 1 line 8j, no SE tax"
+ },
+ {
+  "april_path": "profile.spouse.other_income.jury_duty_pay.income",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (other_income)",
+  "transform": "synthetic 1099-MISC",
+  "note": "line 8z instead of 8h"
+ },
+ {
+  "april_path": "profile.spouse.other_income.prize_income.income",
+  "status": "rerouted",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income (prizes_awards)",
+  "transform": "synthetic 1099-MISC",
+  "note": "Schedule 1 line 8i"
+ }
+]

@@ -27,6 +27,10 @@ type Report = {
   errors: string[];
   warnings: string[];
   unmapped: Array<{ path: string; value: Json }>;
+  /** Facts OpenTax needed that April doesn't collect, filled by assumption. */
+  assumptions: string[];
+  /** April data OpenTax can't take; these 1040 lines are not comparable. */
+  not_comparable: Array<{ lines: string[]; reason: string }>;
   ira_two_pass?: { pass1_agi: number; magi_used: number; contribution: number; owner: string };
   opentax?: { complete: boolean; failed_nodes: readonly string[]; warnings: readonly string[] };
   mef?: { exported: boolean; draft: boolean; error?: string };
@@ -85,6 +89,8 @@ async function runCase(file: string, outRoot: string): Promise<Report> {
     errors: [...mapped.errors],
     warnings: [...mapped.warnings],
     unmapped,
+    assumptions: mapped.assumptions,
+    not_comparable: mapped.notComparable,
   };
   for (const u of unmapped) report.errors.push(`unmapped field ${u.path} = ${JSON.stringify(u.value)}`);
 
@@ -181,12 +187,17 @@ async function main(argv: string[]) {
     const r = await runCase(file, outRoot);
     reports.push(r);
     const agi = r.summary ? ` AGI=${r.summary.line11_agi} tax=${r.summary.line24_total_tax}` : "";
-    console.log(`${r.status.padEnd(24)} ${r.case}${agi}  (${r.errors.length} errors, ${r.warnings.length} warnings)`);
+    const nc = r.not_comparable.length ? `, not comparable: ${[...new Set(r.not_comparable.flatMap((n) => n.lines))].join(" ")}` : "";
+    console.log(`${r.status.padEnd(24)} ${r.case}${agi}  (${r.errors.length} errors, ${r.warnings.length} warnings, ${r.assumptions.length} assumptions${nc})`);
     for (const e of r.errors) console.log(`    ✗ ${e}`);
   }
-  await writeFile(join(outRoot, "summary.json"), JSON.stringify(reports.map(({ case: c, status, errors, warnings, summary }) => ({ case: c, status, errors: errors.length, warnings: warnings.length, ...summary })), null, 2));
-  const header = ["case", "status", "errors", "warnings", ...SUMMARY_LINES];
-  const rows = reports.map((r) => [r.case, r.status, r.errors.length, r.warnings.length, ...SUMMARY_LINES.map((l) => r.summary?.[l] ?? "")]);
+  await writeFile(join(outRoot, "summary.json"), JSON.stringify(reports.map(({ case: c, status, errors, warnings, assumptions, not_comparable, summary }) => ({ case: c, status, errors: errors.length, warnings: warnings.length, assumptions: assumptions.length, not_comparable_lines: [...new Set(not_comparable.flatMap((n) => n.lines))], ...summary })), null, 2));
+  const header = ["case", "status", "errors", "warnings", "assumptions", "not_comparable_lines", ...SUMMARY_LINES];
+  const rows = reports.map((r) => [
+    r.case, r.status, r.errors.length, r.warnings.length, r.assumptions.length,
+    [...new Set(r.not_comparable.flatMap((n) => n.lines))].join(" "),
+    ...SUMMARY_LINES.map((l) => r.summary?.[l] ?? ""),
+  ]);
   await writeFile(join(outRoot, "summary.csv"), [header, ...rows].map((row) => row.join(",")).join("\n") + "\n");
   console.log(`\n${reports.filter((r) => r.status === "ok").length}/${reports.length} ok → ${outRoot}`);
   return reports.every((r) => r.status === "ok") ? 0 : 1;
