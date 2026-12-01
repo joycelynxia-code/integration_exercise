@@ -1,0 +1,3332 @@
+[
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].taxable_grants",
+  "data_keys": [
+   "1099g_taxable_grants_scholarships"
+  ],
+  "labels": [
+   "6: Taxable grants and scholarships"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.is_1099misc_nec",
+  "data_keys": [
+   "1099s_other_income"
+  ],
+  "labels": [
+   "1099s_other_income"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.cancellation_of_debt.discharge_type",
+  "data_keys": [
+   "982_reason_code_primary"
+  ],
+  "labels": [
+   "If your canceled debt isn\u2019t taxable, choose the reason below"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [
+   "CHAPTER_11",
+   "INSOLVENT"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.cancellation_of_debt.discharge_type",
+  "data_keys": [
+   "982_reason_code_spouse"
+  ],
+  "labels": [
+   "If your spouse's canceled debt isn\u2019t taxable, choose the reason below"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [
+   "CHAPTER_11",
+   "INSOLVENT"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_income.alimony_income_items[*].alimony_received",
+  "data_keys": [
+   "alimony_income_item_alimony_received"
+  ],
+  "labels": [
+   "Enter the amount of taxable alimony payments received"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_income.alimony_income_items[*].alimony_received",
+  "data_keys": [
+   "alimony_income_item_alimony_received"
+  ],
+  "labels": [
+   "Enter the amount of taxable alimony payments received"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_income.alimony_income_items[*].divorce_date",
+  "data_keys": [
+   "alimony_income_item_divorce_date"
+  ],
+  "labels": [
+   "What was the date of the original divorce or separation agreement?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_income.alimony_income_items[*].divorce_date",
+  "data_keys": [
+   "alimony_income_item_divorce_date"
+  ],
+  "labels": [
+   "What was the date of the original divorce or separation agreement?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "data_keys": [
+   "alimony_paid"
+  ],
+  "labels": [
+   "Amount of alimony paid during ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "data_keys": [
+   "alimony_paid"
+  ],
+  "labels": [
+   "Amount of alimony paid during ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.payor._id",
+  "data_keys": [
+   "alimony_payor"
+  ],
+  "labels": [
+   "Who paid the alimony?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.payor._id",
+  "data_keys": [
+   "alimony_payor"
+  ],
+  "labels": [
+   "Who paid the alimony?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_income.is_alimony_income",
+  "data_keys": [
+   "alimony_recipient"
+  ],
+  "labels": [
+   "Who received the alimony?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_income.is_alimony_income",
+  "data_keys": [
+   "alimony_recipient"
+  ],
+  "labels": [
+   "Who received the alimony?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Alimony income"
+  ],
+  "screens": [
+   "Alimony"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "apartment_suite_number"
+  ],
+  "labels": [
+   "Apartment or suite number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.nonqualified_plans",
+  "data_keys": [
+   "box_11_nonqualified_plans1",
+   "box_11_nonqualified_plans_isolated"
+  ],
+  "labels": [
+   "11: Nonqualified plans",
+   "11: Nonqualified plans"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].amount",
+  "data_keys": [
+   "box_12_amount",
+   "box_12_amount_isolated"
+  ],
+  "labels": [
+   "Amount",
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 12"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].code",
+  "data_keys": [
+   "box_12_code",
+   "box_12_code_isolated"
+  ],
+  "labels": [
+   "Code",
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 12"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_alimony_paid_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro",
+   "tax_events_deductions",
+   "tax_events_deductions2"
+  ],
+  "labels": [
+   "credits_and_deductions_other_pro",
+   "tax_events_deductions",
+   "tax_events_deductions2"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Deduction types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Deductions - Tax events",
+   "Less common credits and deductions"
+  ],
+  "options": [
+   "paid_alimony",
+   "bought_k_12_classroom_supplies",
+   "itemized_deductions_got_state_refund",
+   "is_car_loan_interest_selected",
+   "is_energy_credit",
+   "is_educational_expenses",
+   "is_credit_disallowed",
+   "is_student_loan_expenses",
+   "is_contributed_ira",
+   "is_educator_expenses",
+   "is_paid_alimony",
+   "is_contributed_sep_simple",
+   "is_student_loan_expenses2",
+   "is_contributed_ira2",
+   "is_educator_expenses2",
+   "is_paid_alimony2",
+   "is_car_loan_interest_selected2"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].divorce_date",
+  "data_keys": [
+   "date_of_divorce"
+  ],
+  "labels": [
+   "Date of original divorce or separation agreement"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].divorce_date",
+  "data_keys": [
+   "date_of_divorce"
+  ],
+  "labels": [
+   "Date of original divorce or separation agreement"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "employer_apartment_suite_number2",
+   "employer_apartment_suite_number_isolated"
+  ],
+  "labels": [
+   "Employer's Apt/Suite",
+   "Apt/Suite"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "employer_city2",
+   "employer_city_isolated"
+  ],
+  "labels": [
+   "Employer's city",
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "employer_state2",
+   "employer_state_isolated"
+  ],
+  "labels": [
+   "Employer's state",
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "employer_street_address1",
+   "employer_street_address_isolated"
+  ],
+  "labels": [
+   "Employer's street address",
+   "Employer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "employer_zip_code",
+   "employer_zip_code_isolated"
+  ],
+  "labels": [
+   "Employer's ZIP Code",
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099g_fit_withheld_primary"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099g_fit_withheld_spouse"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099g_issuer_name_primary"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099g_issuer_name_spouse"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099g_issuer_tin_primary"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099g_issuer_tin_spouse"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.is_f1099g",
+  "data_keys": [
+   "f1099g_recipient_choice"
+  ],
+  "labels": [
+   "f1099g_recipient_choice"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "1099-G Recipients"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.is_f1099g",
+  "data_keys": [
+   "f1099g_recipient_choice"
+  ],
+  "labels": [
+   "f1099g_recipient_choice"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "1099-G Recipients"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].unemployment_compensation",
+  "data_keys": [
+   "f1099g_unemployment_compensation_primary"
+  ],
+  "labels": [
+   "1: Unemployment compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].unemployment_compensation",
+  "data_keys": [
+   "f1099g_unemployment_compensation_spouse"
+  ],
+  "labels": [
+   "1: Unemployment compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099misc_owner_otherincome"
+  ],
+  "labels": [
+   "Owner"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_type",
+  "data_keys": [
+   "f1099misc_owner_otherincome"
+  ],
+  "labels": [
+   "Owner"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099misc_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].section_409a_deferral_amt",
+  "data_keys": [
+   "f1099msc_box_12_section_409a_deferrals"
+  ],
+  "labels": [
+   "Box 12: Section 409A deferrals"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].nonqualified_deferred_comp_amt",
+  "data_keys": [
+   "f1099msc_box_15_nonqualified_deferred_compensation"
+  ],
+  "labels": [
+   "Box 15: Nonqualified deferred compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].manual_entry.amount",
+  "data_keys": [
+   "f1099msc_box_3_income"
+  ],
+  "labels": [
+   "Box 3: Other income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099msc_box_4_federal_income_tax_withheld"
+  ],
+  "labels": [
+   "Box 4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].substitute_payments_in_lieu_of_div_int_amt",
+  "data_keys": [
+   "f1099msc_box_5_fishing_boat_proceeds"
+  ],
+  "labels": [
+   "Box 8: Substitute payments in lieu of dividends or interest"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099msc_payer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099msc_payer_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099msc_payer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099msc_payer_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].nonemployee_compensation_amt",
+  "data_keys": [
+   "f1099nec_box_1_nonemployee_comp"
+  ],
+  "labels": [
+   "Box 1: Nonemployee compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].excess_golden_parachute_pmt_amt",
+  "data_keys": [
+   "f1099nec_excess_golden_parachute"
+  ],
+  "labels": [
+   "Box 3: Excess golden parachute payments"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099nec_federal_income_tax_withheld"
+  ],
+  "labels": [
+   "Box 4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099nec_owner_otherincome"
+  ],
+  "labels": [
+   "Owner"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_type",
+  "data_keys": [
+   "f1099nec_owner_otherincome"
+  ],
+  "labels": [
+   "Owner"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "f1099nec_payer_apartment_suite_number"
+  ],
+  "labels": [
+   "Apartment or suite number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099nec_payer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099nec_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099nec_payer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "f1099nec_payer_street_address"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099nec_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099nec_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.deductions.gambling_losses_amt",
+  "data_keys": [
+   "gambling_losses_amt"
+  ],
+  "labels": [
+   "Total gambling losses recognized in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_other_income_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "labels": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types",
+   "Taxable Events - Income"
+  ],
+  "options": [
+   "w_2_job",
+   "self_employment_freelance",
+   "bank_interest",
+   "dividends",
+   "sold_stock_crypto",
+   "rental_property_income",
+   "social_security_benefits",
+   "retirement_income_withdrawals",
+   "income_corp_partnership_trust",
+   "backdoor_roth_ira",
+   "income",
+   "is_wages",
+   "is_self_employed",
+   "is_investment_income",
+   "is_retirement_income",
+   "is_k1",
+   "is_social_security_income",
+   "is_rental_income",
+   "is_other_income_selected"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.jobs.non_fica_tips_amt",
+  "data_keys": [
+   "non_fica_tips_amt_sp"
+  ],
+  "labels": [
+   "Incidental cash tips your spouse received but didn't report to their employer because they were less than $20/month"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Allocated tips"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.jobs.non_fica_tips_amt",
+  "data_keys": [
+   "non_fica_tips_amt_tp"
+  ],
+  "labels": [
+   "Incidental cash tips you received but didn't report to your employer because they were less than $20/month"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Allocated tips"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.digital_assets_ordinary_income_amt",
+  "data_keys": [
+   "ordinary_digital_asset_income"
+  ],
+  "labels": [
+   "Digital asset income not reported anywhere else"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.digital_assets_ordinary_income_amt",
+  "data_keys": [
+   "ordinary_digital_asset_income_sp"
+  ],
+  "labels": [
+   "Your spouse's digital asset income not reported anywhere else"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.cancellation_of_debt.income",
+  "data_keys": [
+   "other_income_debt_cancellation_primary"
+  ],
+  "labels": [
+   "Cancellation of debt"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.cancellation_of_debt.income",
+  "data_keys": [
+   "other_income_debt_cancellation_spouse"
+  ],
+  "labels": [
+   "Spouse's cancellation of debt"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.gambling_income.income",
+  "data_keys": [
+   "other_income_gambling_income_primary"
+  ],
+  "labels": [
+   "Gambling winnings (not included on a W-2G)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.gambling_income.income",
+  "data_keys": [
+   "other_income_gambling_income_spouse"
+  ],
+  "labels": [
+   "Spouse's gambling winnings (not included on a W-2G)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.hobby_income.income",
+  "data_keys": [
+   "other_income_hobby_primary"
+  ],
+  "labels": [
+   "Hobby income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.hobby_income.income",
+  "data_keys": [
+   "other_income_hobby_spouse"
+  ],
+  "labels": [
+   "Spouse's hobby income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.jury_duty_pay.income",
+  "data_keys": [
+   "other_income_jury_duty_primary"
+  ],
+  "labels": [
+   "Jury duty pay"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.jury_duty_pay.income",
+  "data_keys": [
+   "other_income_jury_duty_spouse"
+  ],
+  "labels": [
+   "Spouse's jury duty pay"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.prize_income.income",
+  "data_keys": [
+   "other_income_prize_primary"
+  ],
+  "labels": [
+   "Prizes & awards"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.prize_income.income",
+  "data_keys": [
+   "other_income_prize_spouse"
+  ],
+  "labels": [
+   "Spouse's prizes & awards"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.debt_cancellation_income.is_f1099c",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.gambling_income.is_w2g",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.income_generated.is_gambling_income",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_alimony_received_selected",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_unemployment_selected",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.hobby_income.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.jury_duty_pay.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.prize_income.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Income types - less common"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold",
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "payer_street_address"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   " 1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.government_payments.prior_year_taxable_refund_amt",
+  "data_keys": [
+   "prior_year_taxable_refund_amt"
+  ],
+  "labels": [
+   "Enter your ${TAX_YEAR-1}$ taxable state refund amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Itemized deductions"
+  ],
+  "screens": [
+   "Prior year 1099G entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "data_keys": [
+   "recipient_first_name"
+  ],
+  "labels": [
+   "Recipient's first name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "data_keys": [
+   "recipient_first_name"
+  ],
+  "labels": [
+   "Recipient's first name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "data_keys": [
+   "recipient_last_name"
+  ],
+  "labels": [
+   "Recipient's last name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "data_keys": [
+   "recipient_last_name"
+  ],
+  "labels": [
+   "Recipient's last name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "data_keys": [
+   "recipient_ssn"
+  ],
+  "labels": [
+   "Recipient's SSN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "data_keys": [
+   "recipient_ssn"
+  ],
+  "labels": [
+   "Recipient's SSN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Alimony payments"
+  ],
+  "screens": [
+   "Alimony Paid"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs",
+  "data_keys": [
+   "returning_worked_at_job"
+  ],
+  "labels": [
+   "returning_worked_at_job"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Onboarding"
+  ],
+  "screens": [
+   "Returning job"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.nontaxable_medical_caregiver_amt",
+  "data_keys": [
+   "sp_nontaxable_medical_caregiver_amt"
+  ],
+  "labels": [
+   "Nontaxable Medicaid care payments your spouse received"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].taxable_grants",
+  "data_keys": [
+   "spouse_1099g_taxable_grants"
+  ],
+  "labels": [
+   "6: Taxable grants and scholarships"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Unemployment income"
+  ],
+  "screens": [
+   "Unemployment Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.espp_income_amt",
+  "data_keys": [
+   "stock_options"
+  ],
+  "labels": [
+   "Your income or loss from exercising and holding stock options"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.other_income.espp_income_amt",
+  "data_keys": [
+   "stock_options_sp"
+  ],
+  "labels": [
+   "Your spouse's income or loss from exercising and holding stock options"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.is_medicaid_waiver_payments",
+  "data_keys": [
+   "tax_events_income_types_less_common"
+  ],
+  "labels": [
+   "tax_events_income_types_less_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types"
+  ],
+  "screens": [
+   "Income types - less common"
+  ],
+  "options": [
+   "is_unemployment_income",
+   "is_hsa",
+   "is_alimony",
+   "is_w2g",
+   "is_gambling_income",
+   "is_jury_duty_pay",
+   "is_prize_income",
+   "is_hobby_income",
+   "is_debt_cancellation_income",
+   "is_received_sold_digital_assets",
+   "is_medicaid_waiver_payments"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.other_income.nontaxable_medical_caregiver_amt",
+  "data_keys": [
+   "tp_nontaxable_medical_caregiver_amt"
+  ],
+  "labels": [
+   "Nontaxable Medicaid care payments you received"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "Miscellaneous income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.unreported_tips_amt",
+  "data_keys": [
+   "unreported_tips_amt"
+  ],
+  "labels": [
+   "Unreported tips received at this job that weren't reported to ${profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.name}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Tip and OT info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "labels": [
+   "Upload W-2 form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box14_info[*].amount",
+  "data_keys": [
+   "w2_box_14_amount_1",
+   "w2_box_14_amount_isolated"
+  ],
+  "labels": [
+   "Box 14 Amount",
+   "Box 14 Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 14"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box14_info[*].description",
+  "data_keys": [
+   "w2_box_14_code_1",
+   "w2_box_14_code_isolated"
+  ],
+  "labels": [
+   "Box 14 Description",
+   "Box 14 Description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 14"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.allocated_tips",
+  "data_keys": [
+   "w2_info_allocated_tips1",
+   "w2_info_allocated_tips_isolated"
+  ],
+  "labels": [
+   "8: Allocated tips",
+   "8: Allocated tips"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.dependent_care_benefits",
+  "data_keys": [
+   "w2_info_dependent_care_benefits1",
+   "w2_info_dependent_care_benefits_isolated"
+  ],
+  "labels": [
+   "10: Dependent care benefits",
+   "10: Dependent care benefits"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "w2_info_employer_name1",
+   "w2_info_employer_name_isolated"
+  ],
+  "labels": [
+   "Employer's name",
+   "Employer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "w2_info_employer_tin1",
+   "w2_info_employer_tin_isolated"
+  ],
+  "labels": [
+   "Employer identification number (EIN)",
+   "Employer identification number (EIN)"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.fit_withheld",
+  "data_keys": [
+   "w2_info_fit1",
+   "w2_info_fit_withheld_isolated"
+  ],
+  "labels": [
+   "2: Federal income tax withheld",
+   "2: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_statutory_employee",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "labels": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 13"
+  ],
+  "options": [
+   "is_retirement_plan",
+   "is_third_party_sick_pay",
+   "is_statutory_employee"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_third_party_sick_pay",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "labels": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 13"
+  ],
+  "options": [
+   "is_retirement_plan",
+   "is_third_party_sick_pay",
+   "is_statutory_employee"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.medicare_tax_withheld",
+  "data_keys": [
+   "w2_info_medicare_tax_withheld1",
+   "w2_info_medicare_tax_withheld_isolated"
+  ],
+  "labels": [
+   "6: Medicare tax withheld",
+   "6: Medicare tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.medicare_wages",
+  "data_keys": [
+   "w2_info_medicare_wages_tips",
+   "w2_info_medicare_wages_tips_isolated"
+  ],
+  "labels": [
+   "5: Medicare wages and tips",
+   "5: Medicare wages and tips"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_tax_withheld",
+  "data_keys": [
+   "w2_info_social_security_tax_withheld",
+   "w2_info_social_security_tax_withheld_isolated"
+  ],
+  "labels": [
+   "4: Social Security tax withheld",
+   "4: Social Security tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_tips",
+  "data_keys": [
+   "w2_info_social_security_tips1",
+   "w2_info_social_security_tips_isolated"
+  ],
+  "labels": [
+   "7: Social Security tips",
+   "7: Social Security tips"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_wages",
+  "data_keys": [
+   "w2_info_social_security_wages2",
+   "w2_info_social_security_wages_isolated"
+  ],
+  "labels": [
+   "3: Social Security wages",
+   "3: Social Security wages"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.wages",
+  "data_keys": [
+   "w2_info_wages1",
+   "w2_info_wages_isolated"
+  ],
+  "labels": [
+   "1: Wages",
+   "1: Wages"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - boxes 1-11"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.qualified_overtime_amt",
+  "data_keys": [
+   "w2_qualified_overtime_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.jobs[*].w2_info.wages_value_embedding}$ was reported in Box 1. How much of this amount was overtime pay?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Tip and OT info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.qualified_tips_amt",
+  "data_keys": [
+   "w2_qualified_tips_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.jobs[*].w2_info.tips_embedding}$ was reported in Boxes 7 and 8. How much of this amount was tax-deductible tips?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Tip and OT info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "w2_recipient",
+   "w2_recipient_isolated"
+  ],
+  "labels": [
+   "Whose W-2 is this?",
+   "Whose W-2 is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - where did you work"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].fit_withheld",
+  "data_keys": [
+   "w2g_fit_withholding"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "w2g_issuer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "w2g_payer_address"
+  ],
+  "labels": [
+   "Payer's address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "w2g_payer_city"
+  ],
+  "labels": [
+   "Payer's city"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "w2g_payer_state"
+  ],
+  "labels": [
+   "Payer's state"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "w2g_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "w2g_payer_zip_code"
+  ],
+  "labels": [
+   "Payer's zip code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].reportable_winnings",
+  "data_keys": [
+   "w2g_reportable_winnings"
+  ],
+  "labels": [
+   "1: Reportable winnings"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "w2g_winner"
+  ],
+  "labels": [
+   "Winner"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "W-2G"
+  ],
+  "options": [],
+  "kind": "federal"
+ }
+]

@@ -62,6 +62,31 @@ payload), `opentax_rejected_input` (an OpenTax schema rejected a node),
 | Cash gifts went to 50%-limit organizations. Noncash gifts are `noncash_50` and not appreciated property. | `schedule_a` |
 | No foreign trust. Digital-assets answer is "No". | `schedule_b_part_iii`, `general` |
 | A spouse's IRA contribution is routed with `form8606_filing_details.owner = spouse`. This asserts that a prior Form 8606 documents the basis. | `ira_deduction_worksheet` |
+| Dependents: SSN valid for employment, issued (and TIN issued) by the due date, US citizen/national/resident. Synthetic SSNs `401-23-4601`, `-4602`, and so on. | `general.dependents[]` |
+| Dependents: the months lived with the filer in the US are also the months in the home, and over 6 months means lived in the US over half the year. The dependent's earned income is sent as gross income. | `general.dependents[]` |
+| EIC: filer was a US resident all year with a US main home. "Not a qualifying child of another taxpayer" = April's "can be claimed as a dependent" answer is No. HOH filer was unmarried at year end per April. No prior EIC disallowance unless April's `is_eic_disallowed` is true (then the case fails). | `general` EIC reviews |
+
+## Dependents
+
+`related_parties[*]` maps to `start.general.dependents[]`. OpenTax decides
+whether each dependent counts for the CTC, the ODC or EIC from the facts sent
+(relationship, age, months in home, support, joint return, student, disabled,
+gross income). No override flags are sent.
+
+April's field catalog doesn't publish the option values for
+`relationship_to_filer`, `number_months_living_with_taxpayer` or
+`number_months_student`, so the mapper parses them leniently:
+- **Relationships:** `SON`, `STEP_DAUGHTER`, `MOTHER_IN_LAW`, `NIECE`, `OTHER` and similar names are accepted.
+- **Month counts:** `12`, `"VALUE_7"`, `"TWELVE"` and `"ALL_YEAR"` are accepted.
+- **Ambiguous or unknown values** (e.g. `"LESS_THAN_6"`) fail the case.
+
+**Confirm these against a real payload.** A gender-neutral relationship (`CHILD`,
+`SIBLING`) still computes correctly. It leaves the MeF relationship code unset,
+which blocks only the XML export.
+
+Not mapped (fail the case if set): `is_non_custodial_dependent` (Form 8332),
+and CTC/AOTC disallowance flags. Trump-account answers, dependent IP PINs and
+state data are ignored.
 
 ## Known issues
 
@@ -74,6 +99,5 @@ payload), `opentax_rejected_input` (an OpenTax schema rejected a node),
   sample's code T distribution as a qualified Roth distribution and excludes
   it from both 5a and 5b. The 1040 instructions put the gross amount on 5a.
   Expect a 5a diff against April.
-- **Not mapped yet** (these fail the case when present): dependents, W-2 box
-  12, 1099-DIV/B, rollovers, home office, COGS, Form 8606 with IRA
+- **Not mapped yet** (these fail the case when present): W-2 box 12, 1099-DIV/B, rollovers, home office, COGS, Form 8606 with IRA
   distributions, qualified tips/overtime, more than one state per form.

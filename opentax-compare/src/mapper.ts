@@ -219,6 +219,48 @@ function mapGeneral(r: Reader, year: number, hasSpouse: boolean): Record<string,
     // digital-asset income amount fails coverage, so "No" is the only case that reaches here.
     digital_assets: false,
   };
+  // ── EIC attestations ──────────────────────────────────────────────────────
+  // OpenTax allows EIC only with explicit review facts. April does not ask
+  // them directly; derive what its answers support and assume the rest
+  // (listed in README "Assumptions").
+  const claimable = (who: "primary" | "spouse") =>
+    r.peek(`profile.${who}.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another`);
+  const notClaimable = claimable("primary") === false && (!hasSpouse || claimable("spouse") === false);
+  // April only collects US home addresses.
+  general.main_home_in_us_over_half_year = true;
+  general.eic_tax_residency_review = {
+    status: "all_year_resident",
+    taxpayer_status_record_reference: "april:assumed-us-resident-all-year",
+    ...(filing_status === "mfj" && { spouse_status_record_reference: "april:assumed-us-resident-all-year" }),
+  };
+  // Prior EIC disallowance: April asks it in the "Disallowed credits" section
+  // (only shown when the filer selects it, so absent means "no").
+  const eicDisallowedPath = "profile.primary.elections_and_disallowances.disallowances.is_eic_disallowed";
+  if (r.peek(eicDisallowedPath) === true) {
+    r.errors.push("is_eic_disallowed=true: Form 8862 (year, IRS notice) is not mapped");
+  } else {
+    r.take(eicDisallowedPath);
+    general.prior_eic_disallowance_review = {
+      status: "none",
+      irs_account_record_reference: "april:elections_and_disallowances.disallowances",
+      no_nonclerical_disallowance_since_1996_verified: true,
+    };
+  }
+
+  if (notClaimable) {
+    const ref = "april:basic_info.person_claimed_as_dependent_check";
+    general.child_eic_filer_review = {
+      not_qualifying_child_of_another_taxpayer_verified: true,
+      relationship_age_residence_record_reference: ref,
+    };
+    const unmarried = r.peek("profile.primary.basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year") === false;
+    general.childless_eic_review = {
+      not_qualifying_child_of_another_taxpayer_verified: true,
+      qualifying_child_status_record_reference: ref,
+      ...(filing_status === "hoh" && unmarried && { hoh_unmarried_at_year_end_verified: true }),
+    };
+  }
+
   if (hasSpouse) {
     if (r.bool("profile.spouse.is_dead")) {
       r.errors.push("spouse.is_dead=true: deceased spouse handling not mapped");
@@ -226,6 +268,157 @@ function mapGeneral(r: Reader, year: number, hasSpouse: boolean): Record<string,
   }
   // Every key is emitted (compact drops empties) except the SSN-validity flags, which must stay true.
   return compact(general);
+}
+
+// ─── dependents ───────────────────────────────────────────────────────────────
+
+// April's field catalog does not publish the option values for relationship,
+// months-in-home or months-as-student, so values are normalized defensively and
+// anything unrecognized fails the case rather than being guessed.
+
+/** April relationship (normalized: uppercase letters only) → OpenTax DependentRelationship. */
+const RELATIONSHIP: Record<string, string> = {
+  SON: "son", DAUGHTER: "daughter",
+  STEPSON: "stepchild", STEPDAUGHTER: "stepchild", STEPCHILD: "stepchild",
+  FOSTER: "foster", FOSTERCHILD: "foster", FOSTERSON: "foster", FOSTERDAUGHTER: "foster",
+  BROTHER: "sibling", SISTER: "sibling", SIBLING: "sibling",
+  STEPBROTHER: "stepsibling", STEPSISTER: "stepsibling", STEPSIBLING: "stepsibling",
+  HALFBROTHER: "halfsibling", HALFSISTER: "halfsibling", HALFSIBLING: "halfsibling",
+  GRANDSON: "grandchild", GRANDDAUGHTER: "grandchild", GRANDCHILD: "grandchild",
+  GREATGRANDCHILD: "grandchild", GREATGRANDSON: "grandchild", GREATGRANDDAUGHTER: "grandchild",
+  GRANDPARENT: "grandparent", GRANDMOTHER: "grandparent", GRANDFATHER: "grandparent",
+  PARENT: "parent", MOTHER: "parent", FATHER: "parent",
+  STEPPARENT: "stepparent", STEPMOTHER: "stepparent", STEPFATHER: "stepparent",
+  PARENTINLAW: "parent_in_law", MOTHERINLAW: "parent_in_law", FATHERINLAW: "parent_in_law",
+  CHILDINLAW: "child_in_law", SONINLAW: "child_in_law", DAUGHTERINLAW: "child_in_law",
+  SIBLINGINLAW: "sibling_in_law", BROTHERINLAW: "sibling_in_law", SISTERINLAW: "sibling_in_law",
+  AUNT: "sibling_parent", UNCLE: "sibling_parent", AUNTUNCLE: "sibling_parent", AUNTORUNCLE: "sibling_parent",
+  NIECE: "child_sibling", NEPHEW: "child_sibling", NIECENEPHEW: "child_sibling", NIECEORNEPHEW: "child_sibling",
+  OTHER: "other", NONE: "other", UNRELATED: "other", OTHERRELATIVE: "other",
+};
+/** MeF relationship code (Form 1040 dependents column 3). Gendered codes come
+ * from April's own answer; a gender-neutral answer (e.g. "SIBLING") leaves it
+ * unset, which only blocks the XML export. */
+const IRS_CODE_BY_APRIL: Record<string, string> = {
+  BROTHER: "BROTHER", SISTER: "SISTER", STEPBROTHER: "STEPBROTHER", STEPSISTER: "STEPSISTER",
+  HALFBROTHER: "HALF BROTHER", HALFSISTER: "HALF SISTER",
+  NIECE: "NIECE", NEPHEW: "NEPHEW", AUNT: "AUNT", UNCLE: "UNCLE",
+};
+const IRS_CODE_BY_RELATIONSHIP: Record<string, string> = {
+  son: "SON", daughter: "DAUGHTER", stepchild: "STEPCHILD", foster: "FOSTER CHILD",
+  grandchild: "GRANDCHILD", grandparent: "GRANDPARENT", parent: "PARENT", stepparent: "PARENT",
+  parent_in_law: "OTHER", child_in_law: "OTHER", sibling_in_law: "OTHER", other: "OTHER",
+};
+/** Gender-neutral "child" answers: son/daughter are taxed identically; only the MeF relationship code differs. */
+const NEUTRAL_CHILD = new Set(["CHILD", "SONDAUGHTER", "SONORDAUGHTER"]);
+
+const NUMBER_WORDS: Record<string, number> = {
+  ZERO: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8,
+  NINE: 9, TEN: 10, ELEVEN: 11, TWELVE: 12, ALLYEAR: 12, FULLYEAR: 12, WHOLEYEAR: 12, NONE: 0,
+};
+
+/** A 0–12 month count from an April choice ("12", 12, "VALUE_7", "TWELVE", "ALL_YEAR"). */
+function monthCount(r: Reader, path: string): number | undefined {
+  const v = r.take(path);
+  if (v === null || v === undefined || v === "") return undefined;
+  let n: number | undefined;
+  if (typeof v === "number") n = v;
+  else {
+    const s = String(v).toUpperCase();
+    const letters = s.replace(/[^A-Z]/g, "");
+    if (/LESS|UNDER|FEWER|MORE|OVER/.test(s)) n = undefined; // ranges are ambiguous
+    else if (/\d/.test(s)) n = Number(s.match(/\d+/)![0]);
+    else n = NUMBER_WORDS[letters];
+  }
+  if (n === undefined || !Number.isInteger(n) || n < 0 || n > 12) {
+    r.errors.push(`${path}: cannot read a month count (0-12) from ${JSON.stringify(v)}`);
+    return undefined;
+  }
+  return n;
+}
+
+function mapDependents(r: Reader): Record<string, unknown>[] {
+  const n = r.arr("profile.related_parties");
+  const deps: Record<string, unknown>[] = [];
+  for (let i = 0; i < n; i++) {
+    const b = `profile.related_parties[${i}]`;
+    const label = `related_parties[${i}]`;
+    r.take(`${b}._id`);
+
+    const relRaw = r.str(`${b}.relationship_to_filer`);
+    const relKey = (relRaw ?? "").toUpperCase().replace(/[^A-Z]/g, "");
+    let relationship = RELATIONSHIP[relKey];
+    if (!relationship && NEUTRAL_CHILD.has(relKey)) {
+      relationship = "son";
+      r.warnings.push(`${label}: relationship "${relRaw}" is gender-neutral; sent as "son" (same tax treatment as daughter)`);
+    }
+    if (!relationship) r.errors.push(`${label}: unrecognized relationship_to_filer ${JSON.stringify(relRaw)}`);
+    const irs_relationship_code = IRS_CODE_BY_APRIL[relKey] ??
+      (relationship && !NEUTRAL_CHILD.has(relKey) ? IRS_CODE_BY_RELATIONSHIP[relationship] : undefined);
+    if (relationship && !irs_relationship_code) {
+      r.warnings.push(`${label}: relationship "${relRaw}" has no gendered IRS code; MeF export will need it`);
+    }
+
+    const monthsHome = monthCount(r, `${b}.dependent_info.qualifiers.number_months_living_with_taxpayer`);
+    if (monthsHome === undefined && !r.errors.some((e) => e.startsWith(`${b}.dependent_info.qualifiers.number_months`))) {
+      r.errors.push(`${label}: number_months_living_with_taxpayer is required`);
+    }
+
+    // Full-time student: April asks "full-time college student?" and, if so, for how many months.
+    const studentMonths = monthCount(r, `${b}.basic_info.education.number_months_student`);
+    const studentRaw = r.take(`${b}.basic_info.education.student_status`);
+    let full_time_student: boolean | undefined;
+    if (studentMonths !== undefined) full_time_student = studentMonths >= 5;
+    else if (studentRaw === true || /^(YES|TRUE|FULL_?TIME)$/i.test(String(studentRaw ?? ""))) {
+      full_time_student = true;
+      r.warnings.push(`${label}: full-time student without a month count; assumed at least 5 months`);
+    } else if (studentRaw === false || studentRaw === null || studentRaw === undefined || /^(NO|FALSE|NONE)$/i.test(String(studentRaw))) {
+      full_time_student = false;
+    } else r.errors.push(`${label}: unrecognized student_status ${JSON.stringify(studentRaw)}`);
+
+    const income = r.num(`${b}.earned_income`);
+    r.take(`${b}.dependent_info.income.is_income`);
+    if (income > 0) {
+      r.warnings.push(`${label}: April collects earned income (${income}); sent as gross_income for the qualifying-relative test`);
+    }
+
+    // Form 8332 release from the custodial parent needs custody facts OpenTax models separately.
+    r.onlyIfEmpty(`${b}.dependent_info.qualifiers.is_non_custodial_dependent`);
+    r.take(`${b}.basic_info.name.suffix`); // no OpenTax field; no tax effect
+
+    const middle = r.str(`${b}.basic_info.name.middle_name`);
+    const last = r.str(`${b}.basic_info.name.last_name`);
+    // IRS name control: first four characters of the last name (letters, hyphen, space).
+    const nameControl = (last ?? "").toUpperCase().replace(/[^A-Z\- ]/g, "").trimStart().slice(0, 4).trimEnd();
+    deps.push({
+      first_name: r.str(`${b}.basic_info.name.first_name`),
+      last_name: last,
+      ...(/^[A-Z]/.test(nameControl) && { name_control: nameControl }),
+      ...(middle && { middle_initial: middle.slice(0, 1) }),
+      // Real SSNs are never sent. April does not collect SSN validity or
+      // citizenship, so assume the common case (same as for filers).
+      ssn: `401-23-${String(4601 + i).padStart(4, "0")}`,
+      ssn_valid_for_employment: true,
+      ssn_issued_before_due_date: true,
+      tin_issued_by_due_date: true, // not implied for dependents; CTC and ODC both test it
+      us_citizen_national_or_resident: true,
+      dob: r.str(`${b}.basic_info.age.birth_date`),
+      relationship,
+      ...(irs_relationship_code && { irs_relationship_code }),
+      months_in_home: monthsHome ?? 0,
+      // April asks months lived with the filer *in the US*.
+      months_lived_with_you_in_us: monthsHome ?? 0,
+      lived_in_us_over_half_year: (monthsHome ?? 0) > 6,
+      full_time_student,
+      disabled: r.bool(`${b}.basic_info.disability.is_disabled`),
+      gross_income: income,
+      provided_over_half_own_support: r.bool(`${b}.dependent_info.qualifiers.is_paying_over_half_own_support`),
+      taxpayer_provided_over_half_support: r.bool(`${b}.dependent_info.qualifiers.is_taxpayer_providing_over_half_support`),
+      // April's question: "married and filing jointly for a reason other than to receive a refund?"
+      filed_joint_return_except_refund_only: r.bool(`${b}.basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year`),
+    });
+  }
+  return deps;
 }
 
 function mapW2s(
@@ -396,6 +589,18 @@ function mapScheduleC(r: Reader, businesses: Business[]): OpenTaxForm[] {
   return forms;
 }
 
+/** Box 11 is a DATE question in April's interview but some payloads hold a bare year. */
+function firstRothYear(r: Reader, path: string): number | undefined {
+  const v = r.take(path);
+  if (v === null || v === undefined || v === "") return undefined;
+  const year = typeof v === "number" ? v : Number(String(v).slice(0, 4));
+  if (!Number.isInteger(year) || year < 1998 || year > 2100) {
+    r.errors.push(`${path}: cannot read a year from ${JSON.stringify(v)}`);
+    return undefined;
+  }
+  return year;
+}
+
 function mapF1099Rs(r: Reader, ids: Record<Owner, string | undefined>, names: Record<Owner, string | undefined>): OpenTaxForm[] {
   const forms: OpenTaxForm[] = [];
   const base = "profile.form_staging_data.retirement.f1099r_forms";
@@ -447,7 +652,7 @@ function mapF1099Rs(r: Reader, ids: Record<Owner, string | undefined>, names: Re
         box7_code2: mapped[1],
         box7_ira_simple_indicator: r.bool(`${b}.is_ira_sep_simple`),
         box9a_pct_total: r.num(`${b}.percentage_of_total_distribution`),
-        box11_first_year_roth: r.num(`${b}.first_year_of_designated_roth_contribution`),
+        box11_first_year_roth: firstRothYear(r, `${b}.first_year_of_designated_roth_contribution`),
         box14_state_tax: st.withheld,
         box15_payer_state: st.state,
         box16_state_distribution: st.amount,
@@ -601,17 +806,27 @@ export function mapAprilToOpenTax(payload: Json, year = 2025): MapResult {
   };
 
   const general = mapGeneral(r, year, hasSpouse);
+  const dependents = mapDependents(r);
+  if (dependents.length) general.dependents = dependents;
+  const declared = r.peek("profile.primary.basic_info.tax_situation_indicators.is_dependents");
+  if (declared === true && dependents.length === 0) {
+    r.warnings.push("is_dependents=true but related_parties is empty; no dependents sent");
+  }
   // OpenTax's "start" node carries general (+ dependents); keep the SSN flags even if compact dropped nothing.
   const forms: OpenTaxForm[] = [{ node_type: "start", data: { general } }];
 
   // Schedule C businesses: decide refs/owners first so statutory W-2s can link to them.
   const bizCount = r.arr("profile.form_staging_data.schedule_c_businesses");
-  const businesses: Business[] = Array.from({ length: bizCount }, (_, i) => ({
-    ref: `april:schedule_c_businesses[${i}]`,
-    owner: undefined,
-    statutory: 0,
-    index: i,
-  }));
+  const businesses: Business[] = Array.from({ length: bizCount }, (_, i) => {
+    // April records the owner on the business; fall back to the statutory W-2 link below.
+    const ownerPath = `profile.form_staging_data.schedule_c_businesses[${i}].business_owner_or_signer._id`;
+    const ownerId = r.str(ownerPath);
+    let owner: Owner | undefined;
+    if (ownerId === ids.T) owner = "T";
+    else if (ownerId !== undefined && ownerId === ids.S) owner = "S";
+    else if (ownerId !== undefined) r.errors.push(`schedule_c_businesses[${i}]: owner _id ${ownerId} matches neither primary nor spouse`);
+    return { ref: `april:schedule_c_businesses[${i}]`, owner, statutory: 0, index: i };
+  });
   const statutoryTargets = businesses.filter((b) =>
     Number(r.peek(`profile.form_staging_data.schedule_c_businesses[${b.index}].income_statement.income.total_statutory_wages_amt`) ?? 0) > 0
   );

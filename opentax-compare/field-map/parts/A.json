@@ -1,0 +1,4023 @@
+[
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].account_number",
+  "data_keys": [
+   "account_number",
+   "account_number1"
+  ],
+  "label": "Account number",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.bank_account_number",
+  "transform": null,
+  "note": "Refund direct deposit; >1 account needs f8888. Debit use not modeled"
+ },
+ {
+  "path": "profile.household.submissions.localities.state.payment_refund_method_details.bank_accounts[*].account_number",
+  "data_keys": [
+   "account_number",
+   "account_number1",
+   "state_account_number",
+   "state_account_number_2"
+  ],
+  "label": "Account number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.prior_year_agi.federal.prior_year_agi",
+  "data_keys": [
+   "adjusted_gross_income_agi",
+   "primary_ip_pin_standalone",
+   "returning_adjusted_gross_income_agi",
+   "signature_option"
+  ],
+  "label": "Enter your ${TAX_YEAR - 1}$ AGI",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_prior_year_agi",
+  "transform": null,
+  "note": "E-file signature only; no tax effect (ignore-listed)"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.prior_year_agi.federal.prior_year_agi",
+  "data_keys": [
+   "adjusted_gross_income_agi_spouse",
+   "returning_spouse_adjusted_gross_income_agi",
+   "signature_option_spouse",
+   "spouse_ip_pin_standalone"
+  ],
+  "label": "Enter ${profile.flow.embeddings.spouse_name}$'s ${TAX_YEAR - 1}$ AGI",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_prior_year_agi",
+  "transform": null,
+  "note": "E-file signature only; no tax effect (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.address.residency_status",
+  "data_keys": [
+   "al_rent_home_end_tax_year",
+   "dc_primary_residence_type",
+   "homeowner_renter",
+   "homeowner_renter_tax_year",
+   "ma_renter_homeowner_neither",
+   "me_rent_own_both_neither",
+   "mn_housing_status",
+   "mo_housing_status",
+   "mt_prop_tax_residency",
+   "nj_residency_status",
+   "ri_residence_subject_to_prop_tax",
+   "select_home_status_current_tax_year",
+   "wi_residency_status"
+  ],
+  "label": "Did you rent or own your home at the end of ${TAX_YEAR}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State property-tax/renter credits (ignore-listed)"
+ },
+ {
+  "path": "profile.form_staging_data.dependent_ip_pins[*].dependent_object_id",
+  "data_keys": [
+   "amendment_dependent_with_ip_pin_name",
+   "dependent_with_ip_pin_name"
+  ],
+  "label": "Whose IP PIN is it?",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].ip_pin",
+  "transform": "join to related_parties[*]._id to place PIN on matching dependent",
+  "note": "Join key only"
+ },
+ {
+  "path": "profile.form_staging_data.dependent_ip_pins[*].ip_pin",
+  "data_keys": [
+   "amendment_ip_pin_dependent",
+   "ip_pin_dependent"
+  ],
+  "label": "Your dependent\u2019s 6-digit IP PIN",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].ip_pin",
+  "transform": "attach to dependent via dependent_object_id",
+  "note": "E-file only"
+ },
+ {
+  "path": "profile.form_staging_data.dependent_ip_pins[*].is_ip_pin",
+  "data_keys": [
+   "amendment_ip_pin_dependent",
+   "ip_pin_dependent"
+  ],
+  "label": "Your dependent\u2019s 6-digit IP PIN",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for dependent IP PIN"
+ },
+ {
+  "path": "profile.primary.address.residency_address.apt_number",
+  "data_keys": [
+   "apartment_number",
+   "apartment_number_pro",
+   "extension_apartment_number",
+   "returning_apartment_number"
+  ],
+  "label": "Apt.",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.address_line2",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.basic_info.age.birth_date",
+  "data_keys": [
+   "birth_date_ind_524",
+   "birth_date_primary",
+   "birth_date_primary_extension",
+   "birth_date_primary_pro",
+   "returning_birth_date_primary"
+  ],
+  "label": "birth_date_ind_524",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_dob",
+  "transform": null,
+  "note": "Also drives taxpayer_age_65_or_older"
+ },
+ {
+  "path": "profile.spouse.basic_info.age.birth_date",
+  "data_keys": [
+   "birth_date_spouse",
+   "birth_date_spouse_extension"
+  ],
+  "label": "When were they born?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_dob",
+  "transform": null,
+  "note": "Also drives spouse_age_65_or_older"
+ },
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].account_type",
+  "data_keys": [
+   "checking_savings_account",
+   "checking_savings_account1"
+  ],
+  "label": "Type of account",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.bank_account_type",
+  "transform": null,
+  "note": "Enum already lowercase checking/savings"
+ },
+ {
+  "path": "profile.household.submissions.localities.state.payment_refund_method_details.bank_accounts[*].account_type",
+  "data_keys": [
+   "checking_savings_account",
+   "checking_savings_account1",
+   "state_checking_savings_account_1",
+   "state_checking_savings_account_2",
+   "state_checking_savings_account_4"
+  ],
+  "label": "Type of account",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_dependents",
+  "data_keys": [
+   "children_dependents",
+   "dependents_pro",
+   "returning_children_dependents"
+  ],
+  "label": "Do you have dependents?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for related_parties"
+ },
+ {
+  "path": "profile.household.filing_status.federal",
+  "data_keys": [
+   "choice_filing_status1",
+   "choice_filing_status2",
+   "choice_filing_status_dependents_exist_pro",
+   "choice_filing_status_dependents_nonexisting_pro",
+   "choice_filing_status_extension",
+   "confirm_filing_status_single",
+   "returning_choice_filing_status2",
+   "returning_filing_status"
+  ],
+  "label": "How will you be filing for ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.filing_status",
+  "transform": "SINGLE\u2192single, MFJ\u2192mfj, MFS\u2192mfs, HOH\u2192hoh, QSS/QW\u2192qss",
+  "note": null
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year",
+  "data_keys": [
+   "choice_filing_status1",
+   "choice_filing_status2",
+   "choice_filing_status_dependents_exist_pro",
+   "choice_filing_status_dependents_nonexisting_pro"
+  ],
+  "label": "How will you be filing for ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; filing status mapped from household.filing_status"
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_planning_to_file_joint_return",
+  "data_keys": [
+   "choice_filing_status1",
+   "choice_filing_status2",
+   "choice_filing_status_dependents_exist_pro",
+   "choice_filing_status_dependents_nonexisting_pro"
+  ],
+  "label": "How will you be filing for ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; filing status mapped from household.filing_status"
+ },
+ {
+  "path": "profile.flow.investment.is_f1099_consolidated",
+  "data_keys": [
+   "choose_investment_1099_types_received"
+  ],
+  "label": "choose_investment_1099_types_received",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.flow.investment.is_f1099b",
+  "data_keys": [
+   "choose_investment_1099_types_received",
+   "income_types_pro"
+  ],
+  "label": "choose_investment_1099_types_received",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.flow.investment.is_f1099div",
+  "data_keys": [
+   "choose_investment_1099_types_received",
+   "income_types_pro"
+  ],
+  "label": "choose_investment_1099_types_received",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.flow.investment.is_f1099int",
+  "data_keys": [
+   "choose_investment_1099_types_received",
+   "income_types_pro"
+  ],
+  "label": "choose_investment_1099_types_received",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.flow.investment.is_f1099oid",
+  "data_keys": [
+   "choose_investment_1099_types_received",
+   "other_income_types_pro"
+  ],
+  "label": "choose_investment_1099_types_received",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.date",
+  "data_keys": [
+   "choose_payment_date",
+   "choose_payment_date2"
+  ],
+  "label": "Payment date",
+  "status": "partial",
+  "opentax_node": "payment_request",
+  "opentax_field": "requests[].requested_payment_date",
+  "transform": null,
+  "note": "Balance-due debit date; payment_request also needs kind, amount, request_reference, request_confirmed"
+ },
+ {
+  "path": "profile.household.submissions.localities.state.payment_refund_method_details.date",
+  "data_keys": [
+   "choose_payment_date",
+   "choose_payment_date2",
+   "state_choose_payment_date",
+   "state_choose_payment_date2",
+   "state_tax_payment_date",
+   "state_tax_payment_date3"
+  ],
+  "label": "Payment date",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.address.residency_address.city",
+  "data_keys": [
+   "city",
+   "city_pro",
+   "extension_city",
+   "returning_city"
+  ],
+  "label": "City",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.address_city",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.household.submissions.localities.state_locality.payment_refund_method_details.bank_accounts[*].account_number",
+  "data_keys": [
+   "city_account_number"
+  ],
+  "label": "Account number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.household.submissions.localities.state_locality.payment_refund_method_details.bank_accounts[*].account_type",
+  "data_keys": [
+   "city_account_type"
+  ],
+  "label": "Account type",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.contact_info.phone_number",
+  "data_keys": [
+   "city_daytime_phone_number",
+   "daytime_phone_number",
+   "daytime_phone_number2",
+   "dc_phone_number",
+   "phone_number_3",
+   "phone_number_4",
+   "returning_ut_phone_number",
+   "ut_phone_number",
+   "ut_phone_number_pro"
+  ],
+  "label": "What\u2019s your daytime phone number?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_daytime_phone",
+  "transform": null,
+  "note": "Contact info; no tax effect"
+ },
+ {
+  "path": "profile.household.submissions.localities.state_locality.payment_refund_method_details.date",
+  "data_keys": [
+   "city_pmt_date"
+  ],
+  "label": "Payment date",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.household.submissions.localities.state_locality.payment_refund_method_details.bank_accounts[*].routing_number",
+  "data_keys": [
+   "city_routing_number"
+  ],
+  "label": "Routing number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.error_message",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.file_path",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.ocr_status",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.processed_file_path",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.timestamp_uploaded",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.basic_info.uploaded_previous_year_1040.upload_status",
+  "data_keys": [
+   "connect_prior_1040"
+  ],
+  "label": "connect_prior_1040",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.address.residency_address.county",
+  "data_keys": [
+   "county"
+  ],
+  "label": "What ${profile.flow.embeddings.state_name}$ county were you living in at the end of ${TAX_YEAR}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local returns (ignore-listed)"
+ },
+ {
+  "path": "profile.flow.credits.payments.is_estimated_payments_federal",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "is_estimated_payments_federal"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; amount in estimated_tax_payments"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_charitable_contributions_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "itemized_deductions"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_ira_contributions_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "tax_events_deductions",
+   "tax_events_deductions2"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_medical_dental_expenses_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "itemized_deductions"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_mortgage_expenses_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "itemized_deductions"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_ptc_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "tax_events_credit_types",
+   "tax_events_credit_types2",
+   "user_1095_A_attestation"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_real_estate_personal_prop_taxes_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "itemized_deductions"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_student_loan_expenses_selected",
+  "data_keys": [
+   "credit_deduction_types_main_pro",
+   "tax_events_deductions",
+   "tax_events_deductions2"
+  ],
+  "label": "credit_deduction_types_main_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_disallowed_credit_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro",
+   "tax_events_credit_types",
+   "tax_events_credit_types2"
+  ],
+  "label": "credits_and_deductions_other_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_state_refund_1099g",
+  "data_keys": [
+   "credits_and_deductions_other_pro",
+   "itemized_deductions"
+  ],
+  "label": "credits_and_deductions_other_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_dependent_care_expenses_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro_dependents",
+   "tax_events_credit_types"
+  ],
+  "label": "Dependents",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.age.birth_date",
+  "data_keys": [
+   "dependent_info_birth_date"
+  ],
+  "label": "When were they born?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].dob",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.name.first_name",
+  "data_keys": [
+   "dependent_info_first_name"
+  ],
+  "label": "Dependent\u2019s first name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].first_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].earned_income",
+  "data_keys": [
+   "dependent_info_income_amt"
+  ],
+  "label": "Income during the tax year",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].gross_income",
+  "transform": "earned income sent as gross income (warning)",
+  "note": "Qualifying-relative test needs gross (not earned) income"
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.disability.is_disabled",
+  "data_keys": [
+   "dependent_info_is_disabled"
+  ],
+  "label": "Is this person permanently and totally disabled?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].disabled",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.income.is_income",
+  "data_keys": [
+   "dependent_info_is_income"
+  ],
+  "label": "Did they earn any income in ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": "UI gate; read",
+  "note": "UI gate for earned_income"
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year",
+  "data_keys": [
+   "dependent_info_is_married"
+  ],
+  "label": "Are they married and filing jointly for a reason other than to receive a refund?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].filed_joint_return_except_refund_only",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.is_paying_over_half_own_support",
+  "data_keys": [
+   "dependent_info_is_paying_over_half_own_support"
+  ],
+  "label": "Did this person pay more than half of their own support this year?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].provided_over_half_own_support",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.education.student_status",
+  "data_keys": [
+   "dependent_info_is_student"
+  ],
+  "label": "Are they a full-time college student?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].full_time_student",
+  "transform": "yes/true/FULL_TIME \u2192 true when no month count",
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.is_taxpayer_providing_over_half_support",
+  "data_keys": [
+   "dependent_info_is_taxpayer_providing_over_half_support"
+  ],
+  "label": "Did you provide over half of their total support this year?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].taxpayer_provided_over_half_support",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.name.last_name",
+  "data_keys": [
+   "dependent_info_last_name"
+  ],
+  "label": "Last name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].last_name",
+  "transform": "also derives name_control (first 4 letters)",
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.name.middle_name",
+  "data_keys": [
+   "dependent_info_middle_initial"
+  ],
+  "label": "Middle initial",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].middle_initial",
+  "transform": "first character",
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.education.number_months_student",
+  "data_keys": [
+   "dependent_info_n_months_full_time_student"
+  ],
+  "label": "How many months were they a full-time student in ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].full_time_student",
+  "transform": "months >= 5 \u2192 true",
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.number_months_living_with_taxpayer",
+  "data_keys": [
+   "dependent_info_number_of_months_living_with_taxpayer"
+  ],
+  "label": "How many months did they live with you in the US during ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].months_in_home",
+  "transform": "choice \u2192 0-12; also months_lived_with_you_in_us, lived_in_us_over_half_year (>6)",
+  "note": "April question is \"in the US\"; lived_in_us_over_half_year derivable"
+ },
+ {
+  "path": "profile.related_parties[*].relationship_to_filer",
+  "data_keys": [
+   "dependent_info_relationship"
+  ],
+  "label": "What is their relationship to you?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].relationship",
+  "transform": "normalized April value \u2192 OpenTax enum + irs_relationship_code; unknown fails",
+  "note": "Map unknowns to other"
+ },
+ {
+  "path": "profile.related_parties[*].identification.ssn_social_security_number",
+  "data_keys": [
+   "dependent_info_ssn"
+  ],
+  "label": "What\u2019s their Social Security number?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].ssn",
+  "transform": "synthetic SSN; validity/citizenship assumed true",
+  "note": "ssn_valid_for_employment, ssn_issued_before_due_date, us_citizen_national_or_resident not collected (CTC/ODC need them)"
+ },
+ {
+  "path": "profile.related_parties[*].basic_info.name.suffix",
+  "data_keys": [
+   "dependent_info_suffix_name"
+  ],
+  "label": "Suffix",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "dependents[] has no suffix field; cosmetic, no tax effect"
+ },
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.deposit_location",
+  "data_keys": [
+   "direct_debit_method",
+   "direct_debit_method2",
+   "federal_refund_method",
+   "federal_refund_method2",
+   "federal_refund_method_1"
+  ],
+  "label": "direct_debit_method",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.bank_account_number",
+  "transform": "*_DIRECT_ACCOUNT \u2192 emit bank_* fields; MAIL_CHECK/STATE_OR_FED_WEBSITE \u2192 omit",
+  "note": "Gate for refund direct deposit; no tax effect"
+ },
+ {
+  "path": "profile.household.submissions.localities.state.payment_refund_method_details.deposit_location",
+  "data_keys": [
+   "direct_debit_method",
+   "direct_debit_method2",
+   "federal_refund_method",
+   "federal_refund_method2",
+   "federal_refund_method_1",
+   "state_refund_method_1",
+   "state_refund_method_2",
+   "state_refund_method_3",
+   "state_tax_payment_method_2",
+   "state_tax_payment_method_3"
+  ],
+  "label": "direct_debit_method",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.pension.distributions_taken.over_prior_3_years",
+  "data_keys": [
+   "distributions_taken_primary"
+  ],
+  "label": "From January 1, ${TAX_YEAR - 3}$ to December 31, ${TAX_YEAR}$, how much have your plans paid out in distributions?",
+  "status": "partial",
+  "opentax_node": "start",
+  "opentax_field": "general.form8880_nonjoint_distribution_review.entries[].gross_amount",
+  "transform": null,
+  "note": "Form 8880 line 4 needs itemized dated distributions + 1099-R refs; April gives one total"
+ },
+ {
+  "path": "profile.spouse.basic_info.pension.distributions_taken.over_prior_3_years",
+  "data_keys": [
+   "distributions_taken_spouse"
+  ],
+  "label": "From January 1, ${TAX_YEAR - 3}$ to December 31, ${TAX_YEAR}$, how much have your spouse's plans paid out in distributions?",
+  "status": "partial",
+  "opentax_node": "start",
+  "opentax_field": "general.form8880_nonjoint_distribution_review.entries[].gross_amount",
+  "transform": null,
+  "note": "Form 8880 line 4 needs itemized dated distributions + 1099-R refs; April gives one total"
+ },
+ {
+  "path": "profile.primary.estimated_tax_payments.federal.payment.amount",
+  "data_keys": [
+   "estimated_payment_info_federal_amount"
+  ],
+  "label": "How much did you pay in federal estimated payments?",
+  "status": "mappable_derived",
+  "opentax_node": "f1040es",
+  "opentax_field": "payment_q1",
+  "transform": "total \u2192 payment_q1..q4 (no quarter split collected)",
+  "note": "Quarterly amounts/dates needed for Form 2210 penalty"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.expiration_date",
+  "data_keys": [
+   "expiration_date_IL1040_8200_1",
+   "primary_expiration_date",
+   "primary_expiration_date_il1040_8000_3"
+  ],
+  "label": "Expiration date",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.extension.federal.total_tax_liability_amt",
+  "data_keys": [
+   "extension_estimated_total_federal_tax_due"
+  ],
+  "label": "Estimated total federal tax for ${TAX_YEAR}$",
+  "status": "mappable",
+  "opentax_node": "ext",
+  "opentax_field": "line_4_total_tax",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.extension.federal.total_payments_amt",
+  "data_keys": [
+   "extension_estimated_total_federal_tax_paid"
+  ],
+  "label": "Total federal taxes paid for ${TAX_YEAR}$",
+  "status": "mappable",
+  "opentax_node": "ext",
+  "opentax_field": "line_5_total_payments",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.extension.federal.is_expects_to_owe",
+  "data_keys": [
+   "extension_is_expected_to_owe_taxes"
+  ],
+  "label": "extension_is_expected_to_owe_taxes",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for extension payment"
+ },
+ {
+  "path": "profile.primary.extension.federal.is_citizen_out_of_country",
+  "data_keys": [
+   "extension_is_lived_outside_us"
+  ],
+  "label": "Are you a U.S. citizen or resident who lived outside the U.S. last year?",
+  "status": "mappable",
+  "opentax_node": "ext",
+  "opentax_field": "line_8_out_of_country",
+  "transform": null,
+  "note": "Informational only"
+ },
+ {
+  "path": "profile.pro.tax_liability.is_multiple_state_resident",
+  "data_keys": [
+   "extension_live_more_than_one_state",
+   "pro_live_more_than_one_state"
+  ],
+  "label": "Did you live or earn income in more than one state during ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.primary.extension_payments.federal",
+  "data_keys": [
+   "extension_payments_federal_amount"
+  ],
+  "label": "How much did you pay with your extension?",
+  "status": "partial",
+  "opentax_node": "ext",
+  "opentax_field": "line_7_amount_paying",
+  "transform": null,
+  "note": "\u2192 Sched 3 line 10; needs payment_evidence (date, refs) not collected"
+ },
+ {
+  "path": "profile.primary.identification.ssn_social_security_number",
+  "data_keys": [
+   "extension_ssn_primary",
+   "ssn_ind_452",
+   "ssn_primary",
+   "ssn_primary_ne_0032",
+   "ssn_r0000_500_01"
+  ],
+  "label": "What\u2019s your Social Security number?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_ssn",
+  "transform": "replaced by synthetic SSN",
+  "note": "SSN validity facts (valid_for_employment, issued_before_due_date) not collected; hardcoded true"
+ },
+ {
+  "path": "profile.spouse.identification.ssn_social_security_number",
+  "data_keys": [
+   "extension_ssn_spouse",
+   "ssn_spouse",
+   "ssn_spouse_R0000_503_02",
+   "ssn_spouse_ne_0032"
+  ],
+  "label": "What\u2019s their Social Security number?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_ssn",
+  "transform": "replaced by synthetic SSN",
+  "note": "SSN validity facts (valid_for_employment, issued_before_due_date) not collected; hardcoded true"
+ },
+ {
+  "path": "profile.primary.address.residency_address.state",
+  "data_keys": [
+   "extension_state",
+   "returning_state",
+   "state1",
+   "state_pro"
+  ],
+  "label": "State",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.address_state",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.address.residency_address.address_line_1",
+  "data_keys": [
+   "extension_street_address",
+   "returning_street_address",
+   "street_address",
+   "street_address_pro"
+  ],
+  "label": "Street address",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.address_line1",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.extension.federal.paying_amt",
+  "data_keys": [
+   "extension_taxes_paid_now"
+  ],
+  "label": "Amount to pay now",
+  "status": "partial",
+  "opentax_node": "ext",
+  "opentax_field": "line_7_amount_paying",
+  "transform": null,
+  "note": "Needs payment_evidence (payment date, confirmation refs) not collected"
+ },
+ {
+  "path": "profile.primary.address.residency_address.zip_code",
+  "data_keys": [
+   "extension_zip_code",
+   "returning_zip_code",
+   "zip_code",
+   "zip_code_pro"
+  ],
+  "label": "ZIP code",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.address_zip",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.flow.investment.f1099b_display_type",
+  "data_keys": [
+   "f1099b_display_type"
+  ],
+  "label": "f1099b_display_type",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.is_filed_jointly_last_year",
+  "data_keys": [
+   "file_jointly_last_year"
+  ],
+  "label": "Did you file jointly with ${profile.flow.embeddings.spouse_name}$ last year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-verification gate"
+ },
+ {
+  "path": "profile.spouse.basic_info.name.first_name",
+  "data_keys": [
+   "first_name_R0000_503_02",
+   "first_name_spouse",
+   "first_name_spouse_extension"
+  ],
+  "label": "Spouse's first name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_first_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.basic_info.name.first_name",
+  "data_keys": [
+   "first_name_primary",
+   "first_name_primary_extension",
+   "first_name_primary_pro",
+   "first_name_r0000_500_01",
+   "returning_first_name_primary"
+  ],
+  "label": "First name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_first_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.death_date",
+  "data_keys": [
+   "hi_spouse_date_of_death",
+   "spouse_date_death"
+  ],
+  "label": "When did your spouse pass away?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_death_date",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.pro.is_has_separate_business_return",
+  "data_keys": [
+   "household_or_business"
+  ],
+  "label": "household_or_business",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.id_number",
+  "data_keys": [
+   "id_number_IL1040_8200_1",
+   "primary_id_number",
+   "primary_id_number_il1040_8000_3"
+  ],
+  "label": "ID number",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.id_type",
+  "data_keys": [
+   "id_type_IL1040_8200_1",
+   "primary_id_type",
+   "primary_id_type_il1040_8000_3"
+  ],
+  "label": "ID type",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_backdoor_roth_ira",
+  "data_keys": [
+   "income_types_pro"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_investment_income_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_k1_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_self_employment_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_social_security_income_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_wages_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.rentals.is_rental_property",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; rental data checked where it lives"
+ },
+ {
+  "path": "profile.flow.investment.f1099_data_entry_method",
+  "data_keys": [
+   "investment_1099_data_entry_choice"
+  ],
+  "label": "How would you like to enter their details?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.identity_protection_pin.ip_pin",
+  "data_keys": [
+   "ip_pin",
+   "ip_pin_standalone",
+   "signature_option"
+  ],
+  "label": "Your 6-digit IP PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_ip_pin",
+  "transform": null,
+  "note": "E-file only; no tax effect"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.identity_protection_pin.ip_pin",
+  "data_keys": [
+   "ip_pin_spouse",
+   "ip_pin_standalone_spouse",
+   "returning_spouse_sig_ip_pin",
+   "signature_option_spouse",
+   "signature_option_spouse_pin"
+  ],
+  "label": "${profile.flow.embeddings.spouse_name}$\u2019s 6-digit IP PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_ip_pin",
+  "transform": null,
+  "note": "E-file only; no tax effect"
+ },
+ {
+  "path": "profile.primary.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+  "data_keys": [
+   "is_able_someone_elses_dependent_primary"
+  ],
+  "label": "Does someone else provide more than half of your financial support?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_can_be_claimed_as_dependent",
+  "transform": null,
+  "note": "Also sets taxpayer_form8880_claimed_as_dependent"
+ },
+ {
+  "path": "profile.spouse.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+  "data_keys": [
+   "is_able_someone_elses_dependent_spouse_1"
+  ],
+  "label": "Could they be claimed as a dependent on someone else's ${TAX_YEAR}$ tax return?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_can_be_claimed_as_dependent",
+  "transform": null,
+  "note": "Also sets spouse_form8880_claimed_as_dependent"
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_military",
+  "data_keys": [
+   "is_active_military"
+  ],
+  "label": "${profile.flow.embeddings.is_military_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate (military screens); combat pay etc. captured on W-2"
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_blind",
+  "data_keys": [
+   "is_blind_primary"
+  ],
+  "label": "Are you legally blind?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_blind",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.basic_info.tax_situation_indicators.is_blind",
+  "data_keys": [
+   "is_blind_spouse"
+  ],
+  "label": "Are they legally blind?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_blind",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.flow.misc.is_dependent_ip_pin",
+  "data_keys": [
+   "is_dependent_ip_pin"
+  ],
+  "label": "is_dependent_ip_pin",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.primary.basic_info.disability.is_disabled",
+  "data_keys": [
+   "is_disabled_primary"
+  ],
+  "label": "Were you permanently and totally disabled during ${TAX_YEAR}$?",
+  "status": "partial",
+  "opentax_node": "schedule_r",
+  "opentax_field": "taxpayer_disabled",
+  "transform": null,
+  "note": "Schedule R also needs disability income + disability_evidence facts; mapper errors when true"
+ },
+ {
+  "path": "profile.spouse.basic_info.disability.is_disabled",
+  "data_keys": [
+   "is_disabled_spouse"
+  ],
+  "label": "Was your spouse permanently and totally disabled during ${profile.flow.embeddings.current_tax_year}$?",
+  "status": "partial",
+  "opentax_node": "schedule_r",
+  "opentax_field": "spouse_disabled",
+  "transform": null,
+  "note": "Schedule R also needs disability income + disability_evidence facts; mapper errors when true"
+ },
+ {
+  "path": "profile.flow.credits.payments.is_estimated_payments_state",
+  "data_keys": [
+   "is_estimated_payments_state"
+  ],
+  "label": "Did you make any ${profile.flow.embeddings.state_name}$ estimated payments towards your taxes in ${TAX_YEAR}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State estimated payments gate"
+ },
+ {
+  "path": "profile.household.tax_situation_indicators.is_filed_extension_previously",
+  "data_keys": [
+   "is_extension_payments_federal"
+  ],
+  "label": "Did you file a ${TAX_YEAR}$ extension and make a payment with it?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.extension_filed",
+  "transform": null,
+  "note": "Also ext.extension_previously_filed; no tax effect"
+ },
+ {
+  "path": "profile.flow.credits.payments.is_extension_payments_state",
+  "data_keys": [
+   "is_extension_payments_state"
+  ],
+  "label": "Did you make a ${profile.flow.embeddings.state_name}$ extension payment?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State extension gate"
+ },
+ {
+  "path": "profile.primary.basic_info.education.student_status",
+  "data_keys": [
+   "is_full_time_student_primary"
+  ],
+  "label": "Were you a full-time student at any point in ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_form8880_student_five_months",
+  "transform": "YES \u2192 true",
+  "note": "Mapper errors on student (education/2441 deemed income not mapped)"
+ },
+ {
+  "path": "profile.spouse.basic_info.education.student_status",
+  "data_keys": [
+   "is_full_time_student_spouse_1"
+  ],
+  "label": "Was your spouse a full-time student at any point in ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_form8880_student_five_months",
+  "transform": "YES \u2192 true",
+  "note": "Mapper errors on student (education/2441 deemed income not mapped)"
+ },
+ {
+  "path": "profile.flow.investment.has_investment_1099_forms",
+  "data_keys": [
+   "is_has_investment_1099s"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ receive any 1099 forms from investments in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI flow/section toggle; underlying data mapped where it lives"
+ },
+ {
+  "path": "profile.ofx.is_ofx_import_investment_selected",
+  "data_keys": [
+   "is_investment_ofx_import_requested"
+  ],
+  "label": "is_investment_ofx_import_requested",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Import method flag"
+ },
+ {
+  "path": "profile.flow.credits.payments.is_prior_year_refund_applied_federal",
+  "data_keys": [
+   "is_prior_year_refund_applied_federal"
+  ],
+  "label": "Did you have any part of your ${TAX_YEAR - 1}$ federal refund applied to your ${TAX_YEAR}$ taxes?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; amount \u2192 f1040es.applied_from_prior_year"
+ },
+ {
+  "path": "profile.flow.credits.payments.is_prior_year_refund_applied_state",
+  "data_keys": [
+   "is_prior_year_refund_applied_state"
+  ],
+  "label": "Did you have any part of your ${TAX_YEAR - 1}$ ${profile.flow.embeddings.state_name}$ refund applied to your ${TAX_YEAR}$ taxes?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State gate"
+ },
+ {
+  "path": "profile.primary.extension.federal.is_pro_confirming_estimated_extension_payments_prefilled",
+  "data_keys": [
+   "is_pro_confirming_estimated_extension_payments_prefilled"
+  ],
+  "label": "Confirming that estimated extension payments is filled by pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro workflow confirmation"
+ },
+ {
+  "path": "profile.spouse.is_dead",
+  "data_keys": [
+   "is_spouse_dead1"
+  ],
+  "label": "Has your spouse passed away?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_deceased",
+  "transform": null,
+  "note": "Mapper reads but errors when true"
+ },
+ {
+  "path": "profile.flow.credits.childcare.is_working_or_looking_for_work_all_year",
+  "data_keys": [
+   "is_working_looking_work_all_year"
+  ],
+  "label": "is_working_looking_work_all_year",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 2441 eligibility; OpenTax infers from earned income only"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.issue_date",
+  "data_keys": [
+   "issue_date_IL1040_8200_1",
+   "primary_issue_date",
+   "primary_issue_date_il1040_8000_3"
+  ],
+  "label": "Issue date",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.basic_info.name.last_name",
+  "data_keys": [
+   "last_name_primary",
+   "last_name_primary_extension",
+   "last_name_primary_pro",
+   "last_name_r0000_500_01",
+   "returning_last_name_primary"
+  ],
+  "label": "Last name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_last_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.basic_info.name.last_name",
+  "data_keys": [
+   "last_name_spouse",
+   "last_name_spouse_R0000_503_02",
+   "last_name_spouse_extension"
+  ],
+  "label": "Last name",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_last_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.household.submissions.localities.state_locality.payment_refund_method_details.deposit_location",
+  "data_keys": [
+   "locality_debit_location",
+   "locality_refund_location"
+  ],
+  "label": "locality_debit_location",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.primary.basic_info.filing_status.determination_of_filing_status.living_with_spouse.is_last_half_of_year",
+  "data_keys": [
+   "mfs_live_last_half_of_year"
+  ],
+  "label": "Did you live with your spouse for the last 6 months of ${TAX_YEAR}$?",
+  "status": "partial",
+  "opentax_node": "start",
+  "opentax_field": "general.hoh_spouse_lived_apart_review.lived_apart_last_six_months_of_tax_year_verified",
+  "transform": "invert (No \u2192 lived apart = true)",
+  "note": "Also needs separate_residence_record_reference (not collected)"
+ },
+ {
+  "path": "profile.primary.basic_info.filing_status.determination_of_filing_status.living_with_spouse.is_any_part_of_year",
+  "data_keys": [
+   "mfs_lived_with"
+  ],
+  "label": "Did you live with your spouse at any time during ${TAX_YEAR}$?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.mfs_spouse_lived_with_taxpayer",
+  "transform": null,
+  "note": "MFS only (SS taxability base)"
+ },
+ {
+  "path": "profile.household.household_income_tax_summary.federal.standard_deduction.is_forcing_itemized_deductions",
+  "data_keys": [
+   "mfs_spouse_standard"
+  ],
+  "label": "Did your spouse take the standard deduction on their ${TAX_YEAR}$ federal return?",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.mfs_spouse_itemizing",
+  "transform": null,
+  "note": "MFS: spouse itemizes forces itemizing"
+ },
+ {
+  "path": "profile.primary.basic_info.name.middle_name",
+  "data_keys": [
+   "middle_initial_primary",
+   "middle_initial_primary_extension",
+   "middle_initial_primary_pro",
+   "middle_initial_r0000_500_01",
+   "returning_middle_initial_primary"
+  ],
+  "label": "Middle initial",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_middle_initial",
+  "transform": "first character",
+  "note": null
+ },
+ {
+  "path": "profile.spouse.basic_info.name.middle_name",
+  "data_keys": [
+   "middle_initial_spouse",
+   "middle_initial_spouse_R0000_503_02",
+   "middle_initial_spouse_extension"
+  ],
+  "label": "Middle initial",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_middle_initial",
+  "transform": "first character",
+  "note": null
+ },
+ {
+  "path": "profile.primary.basic_info.disability.number_months_disabled",
+  "data_keys": [
+   "months_disabled"
+  ],
+  "label": "How many months were you disabled during ${TAX_YEAR}$?",
+  "status": "partial",
+  "opentax_node": "f2441",
+  "opentax_field": "taxpayer_is_disabled",
+  "transform": "months > 0 \u2192 true",
+  "note": "OpenTax takes boolean only; monthly deemed-income count not modeled"
+ },
+ {
+  "path": "profile.spouse.basic_info.disability.number_months_disabled",
+  "data_keys": [
+   "months_disabled_spouse"
+  ],
+  "label": "How many months was your spouse disabled during ${profile.flow.embeddings.current_tax_year}$?",
+  "status": "partial",
+  "opentax_node": "f2441",
+  "opentax_field": "spouse_is_disabled",
+  "transform": "months > 0 \u2192 true",
+  "note": "OpenTax takes boolean only; monthly deemed-income count not modeled"
+ },
+ {
+  "path": "profile.primary.basic_info.education.number_months_student",
+  "data_keys": [
+   "months_full_time_student_primary"
+  ],
+  "label": "Number of months you were a full-time student in ${TAX_YEAR}$",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_form8880_student_five_months",
+  "transform": "months >= 5 \u2192 true",
+  "note": "Also f2441.taxpayer_is_full_time_student"
+ },
+ {
+  "path": "profile.spouse.basic_info.education.number_months_student",
+  "data_keys": [
+   "months_full_time_student_spouse_1"
+  ],
+  "label": "Number of months your spouse was a full-time student in ${TAX_YEAR}$",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_form8880_student_five_months",
+  "transform": "months >= 5 \u2192 true",
+  "note": "Also f2441.spouse_is_full_time_student"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.self_select_pin.federal.next_year_self_select_pin",
+  "data_keys": [
+   "next_year_self_select_pin"
+  ],
+  "label": "Choose your 5-digit PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_signature_pin",
+  "transform": null,
+  "note": "Current-return 5-digit signature PIN; e-file only"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.self_select_pin.federal.next_year_self_select_pin_signature_date",
+  "data_keys": [
+   "next_year_self_select_pin"
+  ],
+  "label": "Choose your 5-digit PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_signature_date",
+  "transform": null,
+  "note": "E-file signature date"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.self_select_pin.federal.next_year_self_select_pin",
+  "data_keys": [
+   "next_year_self_select_pin_spouse"
+  ],
+  "label": "Spouse\u2019s 5-digit PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_signature_pin",
+  "transform": null,
+  "note": "Current-return 5-digit signature PIN; e-file only"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.self_select_pin.federal.next_year_self_select_pin_signature_date",
+  "data_keys": [
+   "next_year_self_select_pin_spouse"
+  ],
+  "label": "Spouse\u2019s 5-digit PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_signature_date",
+  "transform": null,
+  "note": "E-file signature date"
+ },
+ {
+  "path": "profile.primary.basic_info.occupation",
+  "data_keys": [
+   "occupation_primary",
+   "occupation_primary_pro",
+   "returning_occupation_primary"
+  ],
+  "label": "What\u2019s your occupation?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_occupation",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.basic_info.occupation",
+  "data_keys": [
+   "occupation_spouse"
+  ],
+  "label": "What's their occupation?",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_occupation",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.household.tax_situation_indicators.is_sale_of_virtual_currency",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.digital_assets",
+  "transform": "true \u2192 digital_assets=true",
+  "note": "Mapper hardcodes false; April asks only about sales, not receipt/rewards"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_hsa_selected",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+  "data_keys": [
+   "primary_dl_id"
+  ],
+  "label": "primary_dl_id",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.basic_info.drivers_license_or_state_id.state",
+  "data_keys": [
+   "primary_dl_id_state"
+  ],
+  "label": "primary_dl_id_state",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.primary.basic_info.contact_info.email_address",
+  "data_keys": [
+   "primary_email_address",
+   "pro_user_email_address"
+  ],
+  "label": "Email address",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_email",
+  "transform": null,
+  "note": "Contact info; no tax effect"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.identity_protection_pin.is_ip_pin",
+  "data_keys": [
+   "primary_ip_pin_standalone",
+   "returning_sig_ip_pin",
+   "signature_option"
+  ],
+  "label": "primary_ip_pin_standalone",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for IP PIN"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.prior_year_agi.federal.is_prior_year_agi",
+  "data_keys": [
+   "primary_ip_pin_standalone",
+   "returning_sig_ip_pin",
+   "signature_option"
+  ],
+  "label": "primary_ip_pin_standalone",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.self_select_pin.federal.is_self_select_pin",
+  "data_keys": [
+   "primary_ip_pin_standalone",
+   "signature_option"
+  ],
+  "label": "primary_ip_pin_standalone",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.self_select_pin.federal.self_select_pin",
+  "data_keys": [
+   "primary_ip_pin_standalone",
+   "prior_year_self_select_pin_primary",
+   "signature_option"
+  ],
+  "label": "primary_ip_pin_standalone",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_prior_year_pin",
+  "transform": null,
+  "note": "Prior-year self-select PIN as AGI alternative; e-file only"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.self_select_pin.federal.self_select_pin",
+  "data_keys": [
+   "prior_year_self_select_pin_spouse",
+   "signature_option_spouse",
+   "signature_option_spouse_pin",
+   "spouse_ip_pin_standalone"
+  ],
+  "label": "${profile.flow.embeddings.spouse_name}$\u2019s 5-digit Self-Select PIN",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_prior_year_pin",
+  "transform": null,
+  "note": "Prior-year self-select PIN as AGI alternative; e-file only"
+ },
+ {
+  "path": "profile.pro.is_employee_options_rsu_espp",
+  "data_keys": [
+   "pro_additional_questions_one"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ do any of these in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_form5695",
+  "data_keys": [
+   "pro_additional_questions_one"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ do any of these in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_form8936",
+  "data_keys": [
+   "pro_additional_questions_one"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ do any of these in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_gifts_over_limit",
+  "data_keys": [
+   "pro_additional_questions_one"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ do any of these in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_has_household_employee",
+  "data_keys": [
+   "pro_additional_questions_one"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ do any of these in ${TAX_YEAR}$?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.current_session.session_type",
+  "data_keys": [
+   "pro_call_type",
+   "pro_engagement_type_choice"
+  ],
+  "label": "pro_call_type",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.engagement_choice",
+  "data_keys": [
+   "pro_engagement_type_choice"
+  ],
+  "label": "pro_engagement_type_choice",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_children_investment_income_over_limit",
+  "data_keys": [
+   "pro_is_children_investment_income"
+  ],
+  "label": "Do you have children under 18 who earned over $1,300 from investments or savings?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro.is_foreign_bank_account",
+  "data_keys": [
+   "pro_is_foreign_bank_account"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ have control or access to a foreign bank account, investments, or trust?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro triage; Sched B Part III mapped from capital_gain_loss.schedule_b.is_foreign_accounts"
+ },
+ {
+  "path": "profile.pro.is_py_adjustment",
+  "data_keys": [
+   "pro_is_prior_year_adjustment"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ hear from the IRS or a state tax authority about changes to your last tax return?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.pro_review.engagement_style",
+  "data_keys": [
+   "pro_review_call_type"
+  ],
+  "label": "pro_review_call_type",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.identity_protection_pin.is_ip_pin",
+  "data_keys": [
+   "returning_spouse_sig_ip_pin",
+   "signature_option_spouse",
+   "signature_option_spouse_pin",
+   "spouse_ip_pin_standalone"
+  ],
+  "label": "returning_spouse_sig_ip_pin",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for IP PIN"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.prior_year_agi.federal.is_prior_year_agi",
+  "data_keys": [
+   "returning_spouse_sig_ip_pin",
+   "signature_option_spouse",
+   "signature_option_spouse_pin",
+   "spouse_ip_pin_standalone"
+  ],
+  "label": "returning_spouse_sig_ip_pin",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice"
+ },
+ {
+  "path": "profile.primary.basic_info.name.suffix",
+  "data_keys": [
+   "returning_suffix_name_primary",
+   "suffix_name_primary",
+   "suffix_name_primary_extension",
+   "suffix_name_primary_pro",
+   "suffix_r0000_500_01"
+  ],
+  "label": "Suffix",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.taxpayer_suffix",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].routing_number",
+  "data_keys": [
+   "routing_number",
+   "routing_number1"
+  ],
+  "label": "Routing number",
+  "status": "mappable",
+  "opentax_node": "start",
+  "opentax_field": "general.bank_routing_number",
+  "transform": null,
+  "note": "Refund direct deposit; >1 account needs f8888"
+ },
+ {
+  "path": "profile.household.submissions.localities.state.payment_refund_method_details.bank_accounts[*].routing_number",
+  "data_keys": [
+   "routing_number",
+   "routing_number1",
+   "state_routing_number",
+   "state_routing_number_2"
+  ],
+  "label": "Routing number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund/payment banking"
+ },
+ {
+  "path": "profile.household.submissions.localities.federal.payment_refund_method_details.is_same_account_fed_state_refund",
+  "data_keys": [
+   "same_account_fed_state_refund"
+  ],
+  "label": "same_account_fed_state_refund",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI convenience flag"
+ },
+ {
+  "path": "profile.primary.basic_info.pin.prior_year_agi.federal.prior_year_agi_option",
+  "data_keys": [
+   "signature_option"
+  ],
+  "label": "Which applies best?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice (AGI vs PIN vs none)"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.prior_year_agi.federal.prior_year_agi_option",
+  "data_keys": [
+   "signature_option_spouse",
+   "signature_option_spouse_pin"
+  ],
+  "label": "signature_option_spouse",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice (AGI vs PIN vs none)"
+ },
+ {
+  "path": "profile.spouse.basic_info.pin.self_select_pin.federal.is_self_select_pin",
+  "data_keys": [
+   "signature_option_spouse",
+   "signature_option_spouse_pin",
+   "spouse_ip_pin_standalone"
+  ],
+  "label": "signature_option_spouse",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Signature-method UI choice"
+ },
+ {
+  "path": "profile.flow.filing_status.spouse_death_year",
+  "data_keys": [
+   "spouse_death_year"
+  ],
+  "label": "What year did your spouse pass away?",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.qss_spouse_death_year",
+  "transform": "last_year\u2192TY-1, two_years_ago\u2192TY-2",
+  "note": "QSS also needs qss child/home-cost facts"
+ },
+ {
+  "path": "profile.spouse.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+  "data_keys": [
+   "spouse_dl_id"
+  ],
+  "label": "spouse_dl_id",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.spouse.basic_info.drivers_license_or_state_id.state",
+  "data_keys": [
+   "spouse_dl_id_state"
+  ],
+  "label": "spouse_dl_id_state",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.spouse.basic_info.drivers_license_or_state_id.expiration_date",
+  "data_keys": [
+   "spouse_expiration_date"
+  ],
+  "label": "Expiration date",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.spouse.basic_info.drivers_license_or_state_id.id_number",
+  "data_keys": [
+   "spouse_id_number"
+  ],
+  "label": "ID number",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.spouse.basic_info.drivers_license_or_state_id.issue_date",
+  "data_keys": [
+   "spouse_issue_date"
+  ],
+  "label": "Issue date",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State ID for e-file identity; no OpenTax field"
+ },
+ {
+  "path": "profile.spouse.basic_info.tax_situation_indicators.is_veteran",
+  "data_keys": [
+   "spouse_veteran"
+  ],
+  "label": "${profile.flow.embeddings.spouse_veteran_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; no federal 1040 effect"
+ },
+ {
+  "path": "profile.spouse.basic_info.name.suffix",
+  "data_keys": [
+   "suffix_name_spouse",
+   "suffix_name_spouse_extension",
+   "suffix_spouse_R0000_503_02"
+  ],
+  "label": "Suffix",
+  "status": "mapped",
+  "opentax_node": "start",
+  "opentax_field": "general.spouse_suffix",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.is_wants_contribution",
+  "data_keys": [
+   "trump_account_open_but_no_contribution",
+   "trump_acct_pilot_program_contribution_ind"
+  ],
+  "label": "Do you have permission to open a Trump account for this child, and would you like to open one?",
+  "status": "mappable_derived",
+  "opentax_node": "f4547",
+  "opentax_field": "requests[].initial_account_requested",
+  "transform": "YES \u2192 initial_account_requested (+pilot_contribution_requested if eligible)",
+  "note": "Needs child_ssn and request_confirmed_by_authorized_person"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.is_same_address_as_primary",
+  "data_keys": [
+   "trump_acct_child_address_same_as_filer"
+  ],
+  "label": "Is this child's address the same as yours?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.residency_address.apt_number",
+  "data_keys": [
+   "trump_acct_child_apartment_suite_number"
+  ],
+  "label": "Apt. (if applicable)",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.residency_address.city",
+  "data_keys": [
+   "trump_acct_child_city"
+  ],
+  "label": "City",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.county",
+  "data_keys": [
+   "trump_acct_child_county"
+  ],
+  "label": "County",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.residency_address.state",
+  "data_keys": [
+   "trump_acct_child_state"
+  ],
+  "label": "State",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.residency_address.address_line_1",
+  "data_keys": [
+   "trump_acct_child_street_address"
+  ],
+  "label": "Child's street address",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.residency_address.zip_code",
+  "data_keys": [
+   "trump_acct_child_zip"
+  ],
+  "label": "ZIP code",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 4547 child address not modeled in f4547; no tax computation effect"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.responsible_party_owner_email_address",
+  "data_keys": [
+   "trump_acct_email_address"
+  ],
+  "label": "Email address",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Contact info"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.responsible_party_owner_phone_number",
+  "data_keys": [
+   "trump_acct_phone_number"
+  ],
+  "label": "Phone number",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Contact info"
+ },
+ {
+  "path": "profile.related_parties[*].dependent_info.qualifiers.trump_account.responsible_party_owner._id",
+  "data_keys": [
+   "trump_acct_responsible_party"
+  ],
+  "label": "Responsible party opening the account",
+  "status": "partial",
+  "opentax_node": "f4547",
+  "opentax_field": "requests[].request_confirmed_by_authorized_person",
+  "transform": "\u2192 true",
+  "note": "OpenTax takes only confirmation, not who the responsible party is"
+ },
+ {
+  "path": "profile.pro.user_choice",
+  "data_keys": [
+   "upgrade_choice_diy_difm",
+   "upgrade_choice_diy_diwm",
+   "upgrade_choice_diy_diwm_additional_support",
+   "upgrade_choice_diy_diwm_difm"
+  ],
+  "label": "upgrade_choice_diy_difm",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro-engagement triage flag"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_not_marketplace_8962_binary_included",
+  "data_keys": [
+   "user_1095_A_attestation"
+  ],
+  "label": "user_1095_A_attestation",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle (ignore-listed)"
+ },
+ {
+  "path": "profile.primary.basic_info.tax_situation_indicators.is_veteran",
+  "data_keys": [
+   "veteran"
+  ],
+  "label": "${profile.flow.embeddings.veteran_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; no federal 1040 effect"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_account_number",
+  "data_keys": [
+   "529_plan_account_number"
+  ],
+  "label": "529 plan account number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].account_type",
+  "data_keys": [
+   "529_plan_account_type"
+  ],
+  "label": "529 plan account type",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_routing_number",
+  "data_keys": [
+   "529_plan_routing_number"
+  ],
+  "label": "529 plan routing number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_first_name",
+  "data_keys": [
+   "529_recipient_first_name"
+  ],
+  "label": "First name",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_last_name",
+  "data_keys": [
+   "529_recipient_last_name"
+  ],
+  "label": "Last name",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_ssn",
+  "data_keys": [
+   "529_recipient_social_security_number"
+  ],
+  "label": "Social Security number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_contribution_amt",
+  "data_keys": [
+   "529_state_refund_amt"
+  ],
+  "label": "How much of your refund would you like to have deposited into a 529 college savings account?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.reason_for_amending",
+  "data_keys": [
+   "amend_fed_reason"
+  ],
+  "label": "Why are you amending your ${profile.flow.embeddings.federal_and_state_amendment_text}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State amended return; federal uses amendment_request"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.charity[*].amt",
+  "data_keys": [
+   "charity_contribution_amt"
+  ],
+  "label": "${profile.flow.embeddings.charity_contribution_amt}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund check-off donations"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.charity[*].name",
+  "data_keys": [
+   "charity_name"
+  ],
+  "label": "Charity fund",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund check-off donations"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "coverage_feb_sp",
+   "coverage_january_sp",
+   "coverage_march_sp",
+   "ma_aug_sp",
+   "ma_july_sp",
+   "ma_oct_cov",
+   "ma_sep_cov",
+   "ma_sp_april",
+   "ma_sp_dec",
+   "ma_sp_june",
+   "ma_sp_may",
+   "ma_sp_november",
+   "spouse_coverage_april",
+   "spouse_coverage_august",
+   "spouse_coverage_december",
+   "spouse_coverage_february",
+   "spouse_coverage_january",
+   "spouse_coverage_july",
+   "spouse_coverage_june",
+   "spouse_coverage_march",
+   "spouse_coverage_may",
+   "spouse_coverage_november",
+   "spouse_coverage_october",
+   "spouse_coverage_september"
+  ],
+  "label": "February",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "dep_coverage_april",
+   "dep_coverage_august",
+   "dep_coverage_december",
+   "dep_coverage_february",
+   "dep_coverage_january",
+   "dep_coverage_july",
+   "dep_coverage_june",
+   "dep_coverage_march",
+   "dep_coverage_may",
+   "dep_coverage_november",
+   "dep_coverage_october",
+   "dep_coverage_september"
+  ],
+  "label": "April",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "dep_exemption_number",
+   "dependent_ecn"
+  ],
+  "label": "Enter this person's exemption number(s) here",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "dep_is_minimum_essential_coverage"
+  ],
+  "label": "In ${TAX_YEAR}$, did this person have health coverage for the entire year?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.exempt_retirement_amt",
+  "data_keys": [
+   "exempt_retirement_amt"
+  ],
+  "label": "${profile.flow.embeddings.state_retirement_exclusion_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State retirement exclusion"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.total_tax_liability_amt",
+  "data_keys": [
+   "extension_estimated_total_state_tax_due"
+  ],
+  "label": "Estimated total state tax for ${TAX_YEAR}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State extension (Form 4868 equivalent)"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.total_payments_amt",
+  "data_keys": [
+   "extension_estimated_total_state_tax_paid"
+  ],
+  "label": "Total state taxes paid for ${TAX_YEAR}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State extension (Form 4868 equivalent)"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.penalties.underpayment_penalty_amt",
+  "data_keys": [
+   "interest_due_late_payment"
+  ],
+  "label": "Interest due for late payment",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State underpayment penalty/interest"
+ },
+ {
+  "path": "profile.primary.residency_info.localities.all_states.is_address_changed_from_last_year",
+  "data_keys": [
+   "is_address_changed_from_last_year"
+  ],
+  "label": "Did you ${profile.flow.embeddings.mfj_or_spouse}$ change addresses since last year's ${profile.flow.embeddings.state_name}$ return?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.is_donating_refund",
+  "data_keys": [
+   "is_donating_refund"
+  ],
+  "label": "${profile.flow.embeddings.is_donating_refund}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund check-off donations"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_electronic_1099g",
+  "data_keys": [
+   "is_electronic_1099g"
+  ],
+  "label": "Would you like to receive your ${TAX_YEAR + 1}$ ${profile.flow.embeddings.state_name}$ 1099-G electronically?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.is_household_covered_all_year",
+  "data_keys": [
+   "is_household_covered_all_year"
+  ],
+  "label": "Did everyone in your household have minimum essential healthcare coverage for all of ${TAX_YEAR}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty; mapper consumes and discards"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.is_military_pension",
+  "data_keys": [
+   "is_military_pension"
+  ],
+  "label": "is_military_pension",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_name_changed_from_last_year",
+  "data_keys": [
+   "is_name_changed_from_last_year"
+  ],
+  "label": "${profile.flow.embeddings.name_change_global}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.is_name_changed_from_last_year",
+  "data_keys": [
+   "is_sp_name_changed_from_last_year"
+  ],
+  "label": "Did your spouse's name change since since last year's ${profile.flow.embeddings.state_name}$ return?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.is_state_campaign_fund",
+  "data_keys": [
+   "is_state_campaign_fund"
+  ],
+  "label": "${profile.flow.embeddings.is_state_campaign_fund_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State campaign fund check-off"
+ },
+ {
+  "path": "profile.spouse.elections_and_disallowances.localities.all_states.is_state_campaign_fund",
+  "data_keys": [
+   "is_state_campaign_fund_sp"
+  ],
+  "label": "${profile.flow.embeddings.is_spouse_state_campaign_fund_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State campaign fund check-off"
+ },
+ {
+  "path": "profile.primary.deductions.localities.all_states.is_taking_standard_deduction",
+  "data_keys": [
+   "is_taking_standard_deduction"
+  ],
+  "label": "is_taking_standard_deduction",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State deduction election; federal choice computed by OpenTax"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.penalties.is_underpayment_penalty",
+  "data_keys": [
+   "is_underpayment_penalty"
+  ],
+  "label": "Do you want to calculate and include any underpayment or interest penalties?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State underpayment penalty/interest"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_wants_to_donate_to_529",
+  "data_keys": [
+   "is_wants_529"
+  ],
+  "label": "Would you like to contribute to a 529 account using your refund?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State refund deposit to 529 plan"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "ma_enter_exemption_number",
+   "primary_ecn",
+   "primary_exemption_number"
+  ],
+  "label": "Enter your exemption number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "ma_ins_april",
+   "ma_ins_august",
+   "ma_ins_december",
+   "ma_ins_february",
+   "ma_ins_january",
+   "ma_ins_july",
+   "ma_ins_june",
+   "ma_ins_march",
+   "ma_ins_may",
+   "ma_ins_november",
+   "ma_ins_oct",
+   "ma_ins_september",
+   "primary_coverage_april",
+   "primary_coverage_august",
+   "primary_coverage_december",
+   "primary_coverage_february",
+   "primary_coverage_january",
+   "primary_coverage_july",
+   "primary_coverage_june",
+   "primary_coverage_march",
+   "primary_coverage_may",
+   "primary_coverage_november",
+   "primary_coverage_october",
+   "primary_coverage_september"
+  ],
+  "label": "April",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "ma_spouse_exemption_number",
+   "sp_exemption_number",
+   "spouse_ecn"
+  ],
+  "label": "Enter their exemption number",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.military_retirement_amt",
+  "data_keys": [
+   "military_pension_amt"
+  ],
+  "label": "${profile.flow.embeddings.state_military_retirement_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.paying_amt",
+  "data_keys": [
+   "much_would_like_pay_toward_2025_state_local_taxes",
+   "ny_extension_amount_paid_now"
+  ],
+  "label": "How much would you like to pay now toward your ${TAX_YEAR}$ state and local taxes?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State extension (Form 4868 equivalent)"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.amend_reason_multiple_choice",
+  "data_keys": [
+   "multichoice_state_amendment"
+  ],
+  "label": "Why are you amending your state return?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State amended return; federal uses amendment_request"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.municipality",
+  "data_keys": [
+   "municipality"
+  ],
+  "label": "${profile.flow.embeddings.municipality_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.national_guard_reserves_pay_amt",
+  "data_keys": [
+   "natlguard_reserves_amt"
+  ],
+  "label": "Enter your wages received from national guard or reserves pay",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.primary.interest_income.localities.all_states.non_fed_oth_state_interest_amt",
+  "data_keys": [
+   "other_state_tax_exempt_interest"
+  ],
+  "label": "${profile.flow.embeddings.non_fed_other_interest_global}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State addback/subtraction; federal exempt interest comes from 1099-INT box 8"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.pension_type",
+  "data_keys": [
+   "pension_type"
+  ],
+  "label": "What is the source of this 1099-R?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State retirement exclusion"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "primary_is_minimum_essential_coverage"
+  ],
+  "label": "Did you have minimum essential healthcare coverage for all of ${TAX_YEAR}$?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty; mapper consumes and discards"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.military_active_duty_pay_amt",
+  "data_keys": [
+   "primary_military_active_duty_pay_amt"
+  ],
+  "label": "${profile.flow.embeddings.military_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.primary.interest_income.localities.all_states.municipal_state_bond_interest_amt",
+  "data_keys": [
+   "primary_muni_bond"
+  ],
+  "label": "${profile.flow.embeddings.municipal_state_bond_interest_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State addback/subtraction; federal exempt interest comes from 1099-INT box 8"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.refund_applied_from_last_years_tax_refund",
+  "data_keys": [
+   "prior_year_refund_applied_state_amount"
+  ],
+  "label": "How much did you apply to your ${TAX_YEAR}$ ${profile.flow.embeddings.state_name}$ taxes?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State overpayment applied / to next year"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_addback_amt",
+  "data_keys": [
+   "ptet_addback_amt"
+  ],
+  "label": "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.state_ptet_addback_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State PTET; federal effect already in K-1 amounts"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_credit_amt",
+  "data_keys": [
+   "ptet_credit_amt"
+  ],
+  "label": "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.state_ptet_credit_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State PTET; federal effect already in K-1 amounts"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.error_message",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.file_path",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.ocr_status",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.processed_file_path",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.timestamp_uploaded",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.upload_status",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "label": "${profile.flow.embeddings.state_ptet_upload_form_text}$",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata (state PTET K-1)"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_state_withholding_amt",
+  "data_keys": [
+   "ptet_state_withholding_amt"
+  ],
+  "label": "Enter the amount of pass-through entity state withholding, if any",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State PTET; federal effect already in K-1 amounts"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.apply_refund_to_next_year_amt",
+  "data_keys": [
+   "refund_applied_to_next_year"
+  ],
+  "label": "refund_applied_to_next_year",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State overpayment applied / to next year"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.school_district",
+  "data_keys": [
+   "school_district"
+  ],
+  "label": "${profile.flow.embeddings.school_district_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State/local only"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.reason_code",
+  "data_keys": [
+   "singlechoice_state_amendment"
+  ],
+  "label": "Why are you amending your state return?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State amended return; federal uses amendment_request"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.exempt_retirement_amt",
+  "data_keys": [
+   "sp_exempt_retirement_amt"
+  ],
+  "label": "${profile.flow.embeddings.state_retirement_exclusion_amt_text_spouse}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State retirement exclusion"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.mfs_spouse_fed_agi_amt",
+  "data_keys": [
+   "sp_fed_agi"
+  ],
+  "label": "${profile.flow.embeddings.mfs_spouse_fed_agi_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State MFS computation input"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.military_retirement_amt",
+  "data_keys": [
+   "sp_military_pension_amt"
+  ],
+  "label": "${profile.flow.embeddings.spouse_state_military_retirement_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.national_guard_reserves_pay_amt",
+  "data_keys": [
+   "sp_natlguard_reserves_amt"
+  ],
+  "label": "Enter your spouse's wages received from national guard or reserves pay",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "spouse_is_minimum_essential_coverage"
+  ],
+  "label": "In ${TAX_YEAR}$, did your spouse have health coverage for the entire year?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State individual mandate (CA/MA/NJ/RI/DC); no federal penalty; mapper consumes and discards"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.military_active_duty_pay_amt",
+  "data_keys": [
+   "spouse_military_active_duty_pay_amt"
+  ],
+  "label": "${profile.flow.embeddings.spouse_military_amt_text}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": "profile.spouse.interest_income.localities.all_states.municipal_state_bond_interest_amt",
+  "data_keys": [
+   "spouse_muni_bond"
+  ],
+  "label": "Enter the amount of your spouse's interest income on state and local bonds and obligations that is not taxable in ${profile.flow.embeddings.state_name}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State addback/subtraction; federal exempt interest comes from 1099-INT box 8"
+ },
+ {
+  "path": "profile.spouse.interest_income.localities.all_states.non_fed_oth_state_interest_amt",
+  "data_keys": [
+   "spouse_non_fed_int"
+  ],
+  "label": "Enter the total amount of interest income your spouse received from states other than ${profile.flow.embeddings.state_name}$ if it was not included as part of your federal income",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State addback/subtraction; federal exempt interest comes from 1099-INT box 8"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.state_campaign_fund_choice",
+  "data_keys": [
+   "state_campaign_fund_choice"
+  ],
+  "label": "state_campaign_fund_choice",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State campaign fund check-off"
+ },
+ {
+  "path": "profile.primary.deductions.localities.all_states.gambling_losses_amt",
+  "data_keys": [
+   "state_gambling_losses_amt"
+  ],
+  "label": "Enter the total amount of ${profile.flow.embeddings.state_name}$ gambling losses you ${profile.flow.embeddings.mfj_and_spouse}$ realized during ${TAX_YEAR}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State gambling/lottery adjustment"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.entity_level_tax_adjustment_amt",
+  "data_keys": [
+   "state_k1_adjustment_amt"
+  ],
+  "label": "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.ptet_state_adjustment_embedding}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State PTET; federal effect already in K-1 amounts"
+ },
+ {
+  "path": "profile.primary.gambling_income.winnings_localities.all_states.state_lottery_amt",
+  "data_keys": [
+   "state_lottery_amt"
+  ],
+  "label": "${profile.flow.embeddings.state_lottery_amt}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State gambling/lottery adjustment"
+ },
+ {
+  "path": "profile.spouse.gambling_income.winnings_localities.all_states.state_lottery_amt",
+  "data_keys": [
+   "state_lottery_amt_sp"
+  ],
+  "label": "Enter your spouse's gambling winnings that come from a lottery or contest in ${profile.flow.embeddings.state_name}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State gambling/lottery adjustment"
+ },
+ {
+  "path": "profile.spouse.elections_and_disallowances.localities.all_states.state_campaign_fund_choice",
+  "data_keys": [
+   "state_spouse_election"
+  ],
+  "label": "${profile.flow.embeddings.state_name}$: What's your spouse's political party fund designation?",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State campaign fund check-off"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.localities.all_states.is_military_pay",
+  "data_keys": [
+   "w_2_military_pay_received_us_armed_forces"
+  ],
+  "label": "${profile.flow.embeddings.w2_military_pay}$",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State military pay/pension exclusion"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "belongs_to"
+  ],
+  "label": "Whose Section 1256 contract is this?",
+  "status": "mappable_derived",
+  "opentax_node": "form6781",
+  "opentax_field": null,
+  "transform": "owner T/S; form6781 is one per return, aggregate both",
+  "note": "Ownership not modeled by form6781"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "breturn_document_financial"
+  ],
+  "label": "Most recent business income and financial documents",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document upload"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "breturn_document_formation"
+  ],
+  "label": "Business formation documents",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document upload"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "breturn_document_other"
+  ],
+  "label": "Optional additional documents",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document upload"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "breturn_document_prior_year_return"
+  ],
+  "label": "${TAX_YEAR - 1}$ business return",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document upload"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "components_description"
+  ],
+  "label": "Component description",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 1 component detail not modeled; only account id + net gain/loss"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "components_gain_loss_amt"
+  ],
+  "label": "Enter the gain or loss amount",
+  "status": "mappable_derived",
+  "opentax_node": "form6781",
+  "opentax_field": "accounts[].gain_loss",
+  "transform": "sum components into account gain_loss",
+  "note": "Component breakdown lost"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "dependent_ip_pin"
+  ],
+  "label": "PIN",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].ip_pin",
+  "transform": "attach to dependent chosen in dependent_with_ip_pin",
+  "note": "E-file only"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "dependent_with_ip_pin"
+  ],
+  "label": "Dependent",
+  "status": "mappable_derived",
+  "opentax_node": "start",
+  "opentax_field": "general.dependents[].ip_pin",
+  "transform": "join key to dependent",
+  "note": "Join key only"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "foreign_treated_as_ordinary_amt"
+  ],
+  "label": "Foreign currency contracts treated as ordinary gains or losses",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (foreign-currency-as-ordinary) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "foreign_treated_as_ordinary_amt_sp"
+  ],
+  "label": "Foreign currency contracts treated as ordinary gains or losses",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (foreign-currency-as-ordinary) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "form_1099b_other_amt"
+  ],
+  "label": "Other Adjustments",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (other) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "form_1099b_other_amt_sp"
+  ],
+  "label": "Other Adjustments",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (other) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "form_1099b_other_description"
+  ],
+  "label": "Other Adjustments Description",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 adjustment statement not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "form_1099b_other_description_sp"
+  ],
+  "label": "Other Adjustments Description",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 adjustment statement not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "hedging_transaction_amt"
+  ],
+  "label": "Regulated futures part of a hedging transaction",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (hedging) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "hedging_transaction_amt_sp"
+  ],
+  "label": "Regulated futures part of a hedging transaction",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (hedging) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "is_form_1099b_adjustments"
+  ],
+  "label": "Does your Form 1099-B include a gain or loss from regulated futures or foreign currency contracts that need an adjustment?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for 6781 adjustments"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "is_mixed_straddle_election",
+   "is_mixed_straddle_account",
+   "is_straddle_by_straddle",
+   "is_net_section_1256"
+  ],
+  "label": "Check the following election(s) you would like to make or have made regarding your section 1256 contracts and straddles: ",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 election boxes A-D not modeled (incl. net 1256 loss carryback election)"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "is_taxes_withheld_business"
+  ],
+  "label": "is_taxes_withheld_business",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Archived UI gate"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "mixed_straddle_amt"
+  ],
+  "label": "Regulated futures part of a mixed straddle",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (mixed straddle) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "mixed_straddle_amt_sp"
+  ],
+  "label": "Regulated futures part of a mixed straddle",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 4 1099-B adjustment (mixed straddle) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "mixed_straddle_explanation"
+  ],
+  "label": "Mixed Straddle Account Election description for the IRS",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Mixed straddle account election statement not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "net_section_1256_carryback_amt"
+  ],
+  "label": "Enter the amount of the loss you want to carry back to prior tax years",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 line 6 carryback not modeled (only prior_year_loss_carryover)"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_30_minute_kickoff_call_reschedule_time"
+  ],
+  "label": "pro_30_minute_kickoff_call_reschedule_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_30_minute_kickoff_call_reserve_time"
+  ],
+  "label": "pro_30_minute_kickoff_call_reserve_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_30_minute_review_call_schedule_time"
+  ],
+  "label": "pro_30_minute_review_call_schedule_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_30_minute_review_call_schedule_time_new"
+  ],
+  "label": "pro_30_minute_review_call_schedule_time_new",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_90_minute_kickoff_call_reschedule_time"
+  ],
+  "label": "pro_90_minute_kickoff_call_reschedule_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_90_minute_kickoff_call_reserve_time"
+  ],
+  "label": "pro_90_minute_kickoff_call_reserve_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_review_30_minute_review_call_reschedule"
+  ],
+  "label": "pro_review_30_minute_review_call_reschedule",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_review_30_minute_review_call_reserve_time"
+  ],
+  "label": "pro_review_30_minute_review_call_reserve_time",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Pro call scheduling"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_review_documents"
+  ],
+  "label": "Documents for Pro Review",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document upload"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "pro_schedule_c_notes"
+  ],
+  "label": "pro_schedule_c_notes",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Free-text notes for pro"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "returning_is_filing_same_state"
+  ],
+  "label": "returning_is_filing_same_state",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Returning-user UI gate"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "returning_same_filing_status"
+  ],
+  "label": "returning_same_filing_status",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Returning-user UI gate"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "section1256_amt"
+  ],
+  "label": "Enter your net gain or loss",
+  "status": "mappable",
+  "opentax_node": "form6781",
+  "opentax_field": "accounts[].gain_loss",
+  "transform": null,
+  "note": "Form 6781 line 1 per account"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "section1256_identification"
+  ],
+  "label": "Broker or Account Identification",
+  "status": "mappable",
+  "opentax_node": "form6781",
+  "opentax_field": "accounts[].account_identification",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "state_tax_payment_method"
+  ],
+  "label": "Select one",
+  "status": "state_only",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "State balance-due payment method"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_acquired_date"
+  ],
+  "label": "Date acquired",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_belongs_to"
+  ],
+  "label": "Whose straddle is this?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_cost_basis_amt"
+  ],
+  "label": "Cost or other basis plus expense of sale",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_description"
+  ],
+  "label": "Description of straddle",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_gross_sales_amt"
+  ],
+  "label": "Gross sales price",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_sold_date"
+  ],
+  "label": "Date closed out or sold",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "straddles_unrecognized_gain_amt"
+  ],
+  "label": "Unrecognized gain on offsetting positions",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part II straddle losses/gains not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "unrecognized_group_acquired_date"
+  ],
+  "label": "Date acquired",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part III unrecognized gains (informational) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "unrecognized_group_belongs_to"
+  ],
+  "label": "Whose unrecognized gain is this?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part III unrecognized gains (informational) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "unrecognized_group_cost_basis_amt"
+  ],
+  "label": "Cost or basis amount as adjusted",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part III unrecognized gains (informational) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "unrecognized_group_description"
+  ],
+  "label": "Description",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part III unrecognized gains (informational) not modeled"
+ },
+ {
+  "path": null,
+  "data_keys": [
+   "unrecognized_group_fmv_last_day_year_amt"
+  ],
+  "label": "Fair market value on last business day of the tax year",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 6781 Part III unrecognized gains (informational) not modeled"
+ }
+]

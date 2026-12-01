@@ -1,0 +1,120 @@
+{
+  "profile": {
+    "household": {
+      "state_nexus": ["TX"],
+      "filing_status": { "federal": "HOH" }
+    },
+    "primary": {
+      "_id": "00000000-0000-4000-8000-000000000011",
+      "basic_info": {
+        "name": { "first_name": "Jordan", "last_name": "Sample", "middle_name": null, "suffix": null },
+        "age": { "birth_date": "1988-04-02" },
+        "occupation": "Warehouse lead",
+        "tax_situation_indicators": {
+          "is_dependents": true,
+          "is_married_on_final_day_of_tax_year": false,
+          "is_blind": false
+        },
+        "disability": { "is_disabled": false },
+        "education": { "student_status": "NONE" },
+        "person_claimed_as_dependent_check": { "is_possible_to_be_claimed_as_dependent_of_another": false }
+      },
+      "address": {
+        "residency_address": { "address_line_1": "200 Test Ave", "apt_number": null, "city": "Houston", "state": "TX", "zip_code": "77001" }
+      },
+      "identification": { "ssn_social_security_number": "000-00-0011" },
+      "elections_and_disallowances": { "is_presidential_election_fund_donation": false },
+      "capital_gain_loss": { "schedule_b": { "is_foreign_accounts": false } }
+    },
+    "related_parties": [
+      {
+        "_id": "00000000-0000-4000-8000-000000000021",
+        "relationship_to_filer": "DAUGHTER",
+        "basic_info": {
+          "name": { "first_name": "Avery", "last_name": "Sample", "middle_name": "L", "suffix": null },
+          "age": { "birth_date": "2017-06-15" },
+          "disability": { "is_disabled": false },
+          "education": { "student_status": false },
+          "tax_situation_indicators": { "is_married_on_final_day_of_tax_year": false }
+        },
+        "identification": { "ssn_social_security_number": "000-00-0021" },
+        "earned_income": 0,
+        "dependent_info": {
+          "income": { "is_income": false },
+          "qualifiers": {
+            "number_months_living_with_taxpayer": "12",
+            "is_paying_over_half_own_support": false,
+            "is_taxpayer_providing_over_half_support": true
+          }
+        }
+      },
+      {
+        "_id": "00000000-0000-4000-8000-000000000022",
+        "relationship_to_filer": "SON",
+        "basic_info": {
+          "name": { "first_name": "Riley", "last_name": "Sample", "middle_name": null, "suffix": null },
+          "age": { "birth_date": "2006-02-20" },
+          "disability": { "is_disabled": false },
+          "education": { "student_status": true, "number_months_student": "9" },
+          "tax_situation_indicators": { "is_married_on_final_day_of_tax_year": false }
+        },
+        "identification": { "ssn_social_security_number": "000-00-0022" },
+        "earned_income": 2500,
+        "dependent_info": {
+          "income": { "is_income": true },
+          "qualifiers": {
+            "number_months_living_with_taxpayer": "12",
+            "is_paying_over_half_own_support": false,
+            "is_taxpayer_providing_over_half_support": true
+          }
+        }
+      },
+      {
+        "_id": "00000000-0000-4000-8000-000000000023",
+        "relationship_to_filer": "MOTHER",
+        "basic_info": {
+          "name": { "first_name": "Pat", "last_name": "Sample", "middle_name": null, "suffix": null },
+          "age": { "birth_date": "1958-09-09" },
+          "disability": { "is_disabled": false },
+          "education": { "student_status": false },
+          "tax_situation_indicators": { "is_married_on_final_day_of_tax_year": false }
+        },
+        "identification": { "ssn_social_security_number": "000-00-0023" },
+        "earned_income": 3000,
+        "dependent_info": {
+          "income": { "is_income": true },
+          "qualifiers": {
+            "number_months_living_with_taxpayer": "12",
+            "is_paying_over_half_own_support": false,
+            "is_taxpayer_providing_over_half_support": true
+          }
+        }
+      }
+    ],
+    "form_staging_data": {
+      "jobs": [
+        {
+          "w2_info": {
+            "input_form_addressing_info": {
+              "issuer": {
+                "name": "Example Logistics LLC",
+                "tin_tax_identification_number": "123456789",
+                "address": { "address_line_1": "1 Dock Rd", "apt_number": null, "city": "Houston", "state": "TX", "zip_code": "77002" }
+              },
+              "recipients": [{ "_id": "00000000-0000-4000-8000-000000000011" }]
+            },
+            "wages": 42000,
+            "fit_withheld": 2100,
+            "social_security_wages": 42000,
+            "social_security_tax_withheld": 2604,
+            "medicare_wages": 42000,
+            "medicare_tax_withheld": 609,
+            "is_retirement_plan": false,
+            "is_statutory_employee": false,
+            "is_third_party_sick_pay": false
+          }
+        }
+      ]
+    }
+  }
+}

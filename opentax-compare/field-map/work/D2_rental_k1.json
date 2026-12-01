@@ -1,0 +1,3171 @@
+[
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_realtor_material_participant",
+  "data_keys": [
+   "is_real_estate_material_participant"
+  ],
+  "labels": [
+   "Are you a real estate professional who materially participated in this rental activity?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental purposes"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_f1099_filed",
+  "data_keys": [
+   "is_rental_filing_1099"
+  ],
+  "labels": [
+   "Did you (or will you) file the required Form 1099(s)?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].amt_adjustments[*].amt",
+  "data_keys": [
+   "k1_amt_adjustment_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].amt_adjustments[*].code",
+  "data_keys": [
+   "k1_amt_adjustment_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [
+   "CODE_A",
+   "CODE_B",
+   "CODE_C"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].beginning_date",
+  "data_keys": [
+   "k1_beginning_date"
+  ],
+  "labels": [
+   "If this is not a calendar year K-1, enter the beginning tax year date"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].credits[*].amt",
+  "data_keys": [
+   "k1_credits_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].credits[*].code",
+  "data_keys": [
+   "k1_credits_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].end_date",
+  "data_keys": [
+   "k1_end_date"
+  ],
+  "labels": [
+   "If this is not a calendar year K-1, enter the end tax year date"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].health_insurance.health_insurance_premiums_paid_amt",
+  "data_keys": [
+   "k1_health_insurance_premiums_paid_amt"
+  ],
+  "labels": [
+   "Enter the total amount paid in ${TAX_YEAR}$ for health insurance coverage established under this K-1"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].interest_income_amt",
+  "data_keys": [
+   "k1_interest_income_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_interest_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].is_amended",
+  "data_keys": [
+   "k1_is_amended"
+  ],
+  "labels": [
+   "Is this K-1 amended?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.is_basis_required",
+  "data_keys": [
+   "k1_is_basis_required"
+  ],
+  "labels": [
+   "Do you need to calculate basis for this S corporation?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].is_final",
+  "data_keys": [
+   "k1_is_final"
+  ],
+  "labels": [
+   "Is this K-1 final?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].is_material_participation",
+  "data_keys": [
+   "k1_is_material_participation"
+  ],
+  "labels": [
+   "Did you ${profile.flow.embeddings.mfj_or_spouse}$ materially participate in this activity?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "k1_issuer_address_line_1"
+  ],
+  "labels": [
+   "Issuer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "k1_issuer_apt_number"
+  ],
+  "labels": [
+   "Apt/Suite"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "k1_issuer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].issuer_name",
+  "data_keys": [
+   "k1_issuer_name"
+  ],
+  "labels": [
+   "K-1 issuer name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "k1_issuer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "k1_issuer_tin"
+  ],
+  "labels": [
+   "Employer identification number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "k1_issuer_zip"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].net_long_term_capital_gain_loss_amt",
+  "data_keys": [
+   "k1_net_longterm_capital_gain_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_net_long_capital_gain_loss_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].net_rental_income_amt",
+  "data_keys": [
+   "k1_net_rental_income_amt"
+  ],
+  "labels": [
+   "Box 2 Net rental real estate income (loss)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].net_short_term_capital_gain_loss_amt",
+  "data_keys": [
+   "k1_net_shortterm_capital_gain_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_net_short_capital_gain_loss_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].ordinary_dividends_amt",
+  "data_keys": [
+   "k1_ordinary_dividends_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_ordinary_dividends_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].ordinary_income_amt",
+  "data_keys": [
+   "k1_ordinary_income_amt"
+  ],
+  "labels": [
+   "Box 1 Ordinary business income (loss)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_deductions[*].amt",
+  "data_keys": [
+   "k1_other_deductions_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_deductions[*].code",
+  "data_keys": [
+   "k1_other_deductions_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].amt",
+  "data_keys": [
+   "k1_other_income_loss_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].code",
+  "data_keys": [
+   "k1_other_income_loss_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].amt",
+  "data_keys": [
+   "k1_other_information_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].code",
+  "data_keys": [
+   "k1_other_information_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].other_rental_income_amt",
+  "data_keys": [
+   "k1_other_rental_income_amt"
+  ],
+  "labels": [
+   "Box 3 Other net rental income (loss)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].owner",
+  "data_keys": [
+   "k1_owner"
+  ],
+  "labels": [
+   "Whose Schedule K-1 is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].participation_type",
+  "data_keys": [
+   "k1_participation_type"
+  ],
+  "labels": [
+   "Were you ${profile.flow.embeddings.mfj_or_spouse}$ an active or passive participant in this activity in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [
+   "ACTIVE",
+   "PASSIVE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.guaranteed_for_capital_amt",
+  "data_keys": [
+   "k1_partner_guaranteed_capital"
+  ],
+  "labels": [
+   "Box 4b Guaranteed payments for capital"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.guaranteed_for_services_amt",
+  "data_keys": [
+   "k1_partner_guaranteed_services"
+  ],
+  "labels": [
+   "Box 4a Guaranteed payments for services"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.tax_exempt_inc_nondeduct_expenses_amt",
+  "data_keys": [
+   "k1_partner_tax_exempt_inc_nondeduct_expenses_amt"
+  ],
+  "labels": [
+   "Box 18, Code A \u2014 Tax-exempt interest income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.partner_type",
+  "data_keys": [
+   "k1_partner_type"
+  ],
+  "labels": [
+   "General or limited partner?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [
+   "GENERAL",
+   "LIMITED",
+   "NONE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].qualified_business_income_deduction_info.qbi_income_amount",
+  "data_keys": [
+   "k1_qbi_amount"
+  ],
+  "labels": [
+   "Enter the total QBI income or loss for this business"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].qualified_business_income_deduction_info.qbi_category",
+  "data_keys": [
+   "k1_qbi_category"
+  ],
+  "labels": [
+   "Does this K1 income qualify for the QBI deduction?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [
+   "QBI",
+   "SSTB",
+   "NONE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].qualified_dividends_amt",
+  "data_keys": [
+   "k1_qualified_dividends_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_qualified_dividends_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.allocation_percentage",
+  "data_keys": [
+   "k1_scorp_allocation_percent"
+  ],
+  "labels": [
+   "Current year allocation percentage"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].section179_deduction_amt",
+  "data_keys": [
+   "k1_section179_deduction_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.k1_section179_deduction_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.self_employment_earnings_loss_amt",
+  "data_keys": [
+   "k1_self_employment_earnings_loss_amt"
+  ],
+  "labels": [
+   "Box 14 Code A Net earnings (loss) from self-employment"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].amt",
+  "data_keys": [
+   "k1_shareholder_basis_amt"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].code",
+  "data_keys": [
+   "k1_shareholder_basis_code"
+  ],
+  "labels": [
+   "Code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 Additional Info"
+  ],
+  "options": [
+   "CODE_A",
+   "CODE_B",
+   "CODE_C"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].k1_type",
+  "data_keys": [
+   "k1_type"
+  ],
+  "labels": [
+   "What type of K-1 is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [
+   "PARTNERSHIP",
+   "S_CORPORATION"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].is_prior_year_passive_loss_carryover",
+  "data_keys": [
+   "passive_loss_carryover_last_year_tax_return_k_1"
+  ],
+  "labels": [
+   "Are there passive loss carryovers from last year\u2019s tax return for this K-1?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K-1 Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].prior_year_loss_carryover_amt",
+  "data_keys": [
+   "py_carryforward_loss_rental"
+  ],
+  "labels": [
+   "Prior year unallowed carryover losses for this rental"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental purposes"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].fit_withheld",
+  "data_keys": [
+   "rental_1099_misc_fit_withheld_amt"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "rental_1099_misc_payer_address1"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "rental_1099_misc_payer_city"
+  ],
+  "labels": [
+   "Payer's city"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "rental_1099_misc_payer_nm"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_type",
+  "data_keys": [
+   "rental_1099_misc_payer_nm"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "rental_1099_misc_payer_state"
+  ],
+  "labels": [
+   "Payer's state"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "rental_1099_misc_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "rental_1099_misc_payer_zip"
+  ],
+  "labels": [
+   "Payer's ZIP Code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].rent_amt",
+  "data_keys": [
+   "rental_1099_misc_rents"
+  ],
+  "labels": [
+   "1: Rents"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].royalties_amt",
+  "data_keys": [
+   "rental_1099_misc_royalties"
+  ],
+  "labels": [
+   "2: Royalties"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "rental_1099misc_payer_apartment_suite_number"
+  ],
+  "labels": [
+   "Payer's apartment/suite number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_acquired_this_year",
+  "data_keys": [
+   "rental_acquired_this_year"
+  ],
+  "labels": [
+   "Did you start or acquire this rental in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.advertising_amt",
+  "data_keys": [
+   "rental_advertising_amt"
+  ],
+  "labels": [
+   "Advertising"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].address.apt_number",
+  "data_keys": [
+   "rental_apartment_number"
+  ],
+  "labels": [
+   "Apartment number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].business_use_percent",
+  "data_keys": [
+   "rental_asset_business_use_percent"
+  ],
+  "labels": [
+   "Business use percent"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].cost_of_asset_amt",
+  "data_keys": [
+   "rental_asset_cost"
+  ],
+  "labels": [
+   "Cost of asset"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].date_placed_in_service",
+  "data_keys": [
+   "rental_asset_date_placed_service"
+  ],
+  "labels": [
+   "Date placed in service"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].date_of_disposition",
+  "data_keys": [
+   "rental_asset_date_sold"
+  ],
+  "labels": [
+   "Date sold"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].depreciable_life",
+  "data_keys": [
+   "rental_asset_depreciable_life"
+  ],
+  "labels": [
+   "Depreciable life"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].convention",
+  "data_keys": [
+   "rental_asset_depreciation_convention"
+  ],
+  "labels": [
+   "Depreciation convention"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].depreciation_method",
+  "data_keys": [
+   "rental_asset_depreciation_method"
+  ],
+  "labels": [
+   "Depreciation method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].description",
+  "data_keys": [
+   "rental_asset_description"
+  ],
+  "labels": [
+   "Asset description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].is_listed_property",
+  "data_keys": [
+   "rental_asset_is_listed_prop"
+  ],
+  "labels": [
+   "Is this asset considered listed property?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].accumulated_depreciation_amt",
+  "data_keys": [
+   "rental_asset_py_accum_depr"
+  ],
+  "labels": [
+   "Enter the total amount of Section 179 deduction and depreciation claimed in prior years for this asset"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].additions_to_basis_and_sales_expense_amt",
+  "data_keys": [
+   "rental_asset_sale_exp"
+  ],
+  "labels": [
+   "Sale expenses or basis adjustment"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].sales_price_amt",
+  "data_keys": [
+   "rental_asset_sale_price"
+  ],
+  "labels": [
+   "Sale price"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.assets[*].elected_section_179_amt",
+  "data_keys": [
+   "rental_asset_section_179_election_amount"
+  ],
+  "labels": [
+   "Section 179 election amount (if any)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].qualified_business_income_deduction_info.qbi_category",
+  "data_keys": [
+   "rental_category_for_qbi_purposes"
+  ],
+  "labels": [
+   "Does this business qualify for the QBI deduction?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Qualified Business Income (QBI)"
+  ],
+  "options": [
+   "QBI",
+   "SSTB",
+   "NONE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].address.city",
+  "data_keys": [
+   "rental_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.cleaning_and_maintenance_amt",
+  "data_keys": [
+   "rental_cleaning_maintenance"
+  ],
+  "labels": [
+   "Cleaning and maintenance"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.commissions_amt",
+  "data_keys": [
+   "rental_commissions"
+  ],
+  "labels": [
+   "Commissions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].num_days_rented",
+  "data_keys": [
+   "rental_days_rented"
+  ],
+  "labels": [
+   "Rental purposes"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental purposes"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_disposed_of_this_year",
+  "data_keys": [
+   "rental_dispose_of_this_year"
+  ],
+  "labels": [
+   "Did you give up ownership of this rental in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.insurance_amt",
+  "data_keys": [
+   "rental_insurance"
+  ],
+  "labels": [
+   "Insurance"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.interest.other_interest_expense_amt",
+  "data_keys": [
+   "rental_interest"
+  ],
+  "labels": [
+   "Other interest"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].income.is_1099misc_withholding",
+  "data_keys": [
+   "rental_is_1099_misc_entry"
+  ],
+  "labels": [
+   "rental_is_1099_misc_entry"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_rental_vehicles",
+  "data_keys": [
+   "rental_is_business_vehicles"
+  ],
+  "labels": [
+   "Did you have car or light truck expenses for this rental?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets and vehicle "
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_business_depreciable_assets",
+  "data_keys": [
+   "rental_is_depreciable_assets"
+  ],
+  "labels": [
+   "Do you have any depreciable assets to report for this property in ${profile.flow.embeddings.current_tax_year}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental assets and vehicle "
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].is_f1099_payments_made",
+  "data_keys": [
+   "rental_is_issued_1099s"
+  ],
+  "labels": [
+   "Did you make any payments for this rental in ${TAX_YEAR}$ that require you to issue Form 1099(s)?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.legal_and_professional_service_amt",
+  "data_keys": [
+   "rental_legal_professional_fees"
+  ],
+  "labels": [
+   "Legal and other professional fees"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.management_fees_amt",
+  "data_keys": [
+   "rental_management_fees"
+  ],
+  "labels": [
+   "Management fees"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.interest.mortgage_interest_paid_amt",
+  "data_keys": [
+   "rental_mortgage_interest_paid_banks"
+  ],
+  "labels": [
+   "Mortgage interest paid to banks"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].rental_name",
+  "data_keys": [
+   "rental_name"
+  ],
+  "labels": [
+   "Rental or royalty name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.other_expenses[*].amt",
+  "data_keys": [
+   "rental_other_exp_amount"
+  ],
+  "labels": [
+   "Amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.other_expenses[*].desc",
+  "data_keys": [
+   "rental_other_exp_desc"
+  ],
+  "labels": [
+   "Describe your other expenses"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].participation_type",
+  "data_keys": [
+   "rental_participation_type2"
+  ],
+  "labels": [
+   "Did you have active or passive participation in this activity?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [
+   "ACTIVE",
+   "PASSIVE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].num_days_personal",
+  "data_keys": [
+   "rental_personal_days"
+  ],
+  "labels": [
+   "Personal purposes"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental purposes"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation_carryover_disallowed_deduction_prior_year",
+  "data_keys": [
+   "rental_prior_year_section179_carryover"
+  ],
+  "labels": [
+   "Enter any amount from line 13 of your ${profile.flow.embeddings.previous_tax_year}$ Form 4562 for this rental."
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Prior year depreciation question"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].property_owner",
+  "data_keys": [
+   "rental_property_royalty_belong"
+  ],
+  "labels": [
+   "Who does the rental property or royalty belong to?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].qualified_business_income_deduction_info.qbi_income_amount",
+  "data_keys": [
+   "rental_qbi_amt"
+  ],
+  "labels": [
+   "Enter the total QBI income for this business"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Qualified Business Income (QBI)"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.repairs_amt",
+  "data_keys": [
+   "rental_repairs"
+  ],
+  "labels": [
+   "Repairs"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].income.income_amt",
+  "data_keys": [
+   "rental_royalty_income"
+  ],
+  "labels": [
+   "${profile.form_staging_data.schedule_e_items[*].embeddings.rental_royalty_1099_misc}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental income"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].address.state",
+  "data_keys": [
+   "rental_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].address.address_line_1",
+  "data_keys": [
+   "rental_street_address"
+  ],
+  "labels": [
+   "Street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.supplies_expense_amt",
+  "data_keys": [
+   "rental_supplies"
+  ],
+  "labels": [
+   "Supplies"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.taxes_amt",
+  "data_keys": [
+   "rental_taxes"
+  ],
+  "labels": [
+   "Taxes"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].rental_type",
+  "data_keys": [
+   "rental_type"
+  ],
+  "labels": [
+   "Property type"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].other_property_desc",
+  "data_keys": [
+   "rental_type_other_property_desc"
+  ],
+  "labels": [
+   "Other property description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Property basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].f1099_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "rental_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental 1099-MISC Uploads"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].expenses.utilities_amt",
+  "data_keys": [
+   "rental_utilities"
+  ],
+  "labels": [
+   "Utilities"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental Expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].accumulated_depreciation_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_accumulatddepr_prior_years"
+  ],
+  "labels": [
+   "Enter the total amount of Section 179 deduction and accumulated depreciation claimed for this vehicle in prior years"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].other_actual_expenses_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_actual_expenses_paid"
+  ],
+  "labels": [
+   "Other actual expenses paid in ${TAX_YEAR}$)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_another_vehicle_available_for_personal_use",
+  "data_keys": [
+   "rental_vehicle_actual_exp_another_vehicle_personal_use"
+  ],
+  "labels": [
+   "Do you have another vehicle available for personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use_percent",
+  "data_keys": [
+   "rental_vehicle_actual_exp_business_percent"
+  ],
+  "labels": [
+   "Business use percent"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].convention",
+  "data_keys": [
+   "rental_vehicle_actual_exp_depr_convention"
+  ],
+  "labels": [
+   "Depreciation convention"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].depreciable_life",
+  "data_keys": [
+   "rental_vehicle_actual_exp_depr_life"
+  ],
+  "labels": [
+   "Depreciable life"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].depreciation_method",
+  "data_keys": [
+   "rental_vehicle_actual_exp_depr_method"
+  ],
+  "labels": [
+   "Depreciation method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].auto_loan_interest_paid_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_loan_int"
+  ],
+  "labels": [
+   "Loan interest paid for this vehicle in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use",
+  "data_keys": [
+   "rental_vehicle_actual_exp_off_duty"
+  ],
+  "labels": [
+   "Was your vehicle available for personal use during off-duty hours?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].personal_property_taxes_paid_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_personal_property_taxes_paid"
+  ],
+  "labels": [
+   "Personal property taxes paid for this vehicle in ${TAX_YEAR}$)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].date_of_disposition",
+  "data_keys": [
+   "rental_vehicle_actual_exp_sale_date"
+  ],
+  "labels": [
+   "Date sold"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_sale_expenses"
+  ],
+  "labels": [
+   "Sale expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].sales_price_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_sale_price"
+  ],
+  "labels": [
+   "Sale price"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].elected_section_179_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_section_179_deduction"
+  ],
+  "labels": [
+   "${TAX_YEAR}$ Section 179 deduction for this vehicle (if any)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].cost_of_asset_amt",
+  "data_keys": [
+   "rental_vehicle_actual_exp_vehicle_cost"
+  ],
+  "labels": [
+   "Vehicle cost"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_another_vehicle_available_for_personal_use",
+  "data_keys": [
+   "rental_vehicle_another_vehicle"
+  ],
+  "labels": [
+   "Do you have another vehicle available for personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_business_vehicle_available_for_personal_use",
+  "data_keys": [
+   "rental_vehicle_available_off_duty"
+  ],
+  "labels": [
+   "Was your vehicle available for personal use during off-duty hours?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year",
+  "data_keys": [
+   "rental_vehicle_basic_info_year"
+  ],
+  "labels": [
+   "Year"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].vehicle_info.year",
+  "data_keys": [
+   "rental_vehicle_basic_info_year2"
+  ],
+  "labels": [
+   "Year"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_business",
+  "data_keys": [
+   "rental_vehicle_business_miles"
+  ],
+  "labels": [
+   "For business use?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting",
+  "data_keys": [
+   "rental_vehicle_commuting_miles"
+  ],
+  "labels": [
+   "For commuting?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].date_placed_in_service",
+  "data_keys": [
+   "rental_vehicle_date_placed_in_svc"
+  ],
+  "labels": [
+   "When did you start using this vehicle for this rental?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].date_placed_in_service",
+  "data_keys": [
+   "rental_vehicle_date_placed_in_svc2"
+  ],
+  "labels": [
+   "When did you start using this vehicle for this business?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].vehicle_info.make",
+  "data_keys": [
+   "rental_vehicle_make"
+  ],
+  "labels": [
+   "Make"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].vehicle_info.make",
+  "data_keys": [
+   "rental_vehicle_make2"
+  ],
+  "labels": [
+   "Make"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].vehicle_info.model",
+  "data_keys": [
+   "rental_vehicle_model"
+  ],
+  "labels": [
+   "Model"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].vehicle_info.model",
+  "data_keys": [
+   "rental_vehicle_model2"
+  ],
+  "labels": [
+   "Model"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person",
+  "data_keys": [
+   "rental_vehicle_owner_or_related_person_use"
+  ],
+  "labels": [
+   "Was this vehicle used by an employee that is more than a 5% owner or that is related to you?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.parking_tolls_and_fees_amount",
+  "data_keys": [
+   "rental_vehicle_parking_tolls"
+  ],
+  "labels": [
+   "Enter the amount you spent on tolls and parking fees for this vehicle"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.parking_tolls_and_fees_amount",
+  "data_keys": [
+   "rental_vehicle_parking_tolls2"
+  ],
+  "labels": [
+   "Enter the amount you spent on tolls and parking fees for this vehicle"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_other",
+  "data_keys": [
+   "rental_vehicle_personal_miles"
+  ],
+  "labels": [
+   "For personal and other use?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "data_keys": [
+   "rental_vehicle_records_documentation"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_written_evidence_mileage_deduction",
+  "data_keys": [
+   "rental_vehicle_records_documentation"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "data_keys": [
+   "rental_vehicle_records_documented"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_written_evidence_mileage_deduction",
+  "data_keys": [
+   "rental_vehicle_records_documented"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental vehicles"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.is_maintains_written_policy_prohibits_personal_use",
+  "data_keys": [
+   "rental_vehicle_written_policy_prohibits_personal_use_excludes_commuting"
+  ],
+  "labels": [
+   "Do you have a written policy that prohibits personal use of vehicles by employees, except for commuting?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Vehicle policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.is_maintains_written_policy_all_vehicles",
+  "data_keys": [
+   "rental_vehicle_written_policy_prohibits_personal_use_includes_commuting"
+  ],
+  "labels": [
+   "Do you have a written policy that prohibits all personal use of vehicles, including commuting, by employees?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Vehicle policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.is_more_than_five_vehicles",
+  "data_keys": [
+   "rental_vehicles_is_five_or_more_vehicles"
+  ],
+  "labels": [
+   "Do you provide more than five vehicles to employees, collect information from them about vehicle use, and keep the information you receive?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Vehicle policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.is_meets_demonstration_requirements",
+  "data_keys": [
+   "rental_vehicles_is_meets_demonstration_requirements"
+  ],
+  "labels": [
+   "Do you meet the requirements for qualified automobile demonstration use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Vehicle policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].depreciation.is_treats_all_use_by_employees_as_personal_use",
+  "data_keys": [
+   "rental_vehicless_treats_vehicle_as_personal_use"
+  ],
+  "labels": [
+   "Do you treat all vehicle use by employees as personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Vehicle policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_e_items[*].address.zip_code",
+  "data_keys": [
+   "rental_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Rental Income"
+  ],
+  "screens": [
+   "Rental basic info"
+  ],
+  "options": [],
+  "kind": "federal"
+ }
+]

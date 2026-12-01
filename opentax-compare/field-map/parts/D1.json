@@ -1,0 +1,2168 @@
+[
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].error_message",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].file_path",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].ocr_status",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].processed_file_path",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].timestamp_uploaded",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].upload_status",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "label": "Summary statement upload",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].exempt_interest_dividends_amount",
+  "data_keys": [
+   "1099div_info_exempt_interest_dividends"
+  ],
+  "label": "12: Exempt interest dividends",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box12",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].private_activity_bond_int_amt",
+  "data_keys": [
+   "1099div_private_activity_bond_int_div"
+  ],
+  "label": "13: Private activity bond interest dividends",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box13",
+  "transform": null,
+  "note": "Not yet in mapper; <= box12; AMT preference"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjusted_cost_basis",
+  "data_keys": [
+   "adjusted_cost_basis"
+  ],
+  "label": "Adjusted cost basis",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "adjustment_amount",
+  "transform": "adjusted - reported basis -> adjustment_amount with code B",
+  "note": "No adjusted-basis field; express as 8949 code B adjustment"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.allowable_capital_loss",
+  "data_keys": [
+   "allowable_loss_tax_year_1_schedule_d_line_21"
+  ],
+  "label": "Allowable loss",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover",
+  "transform": "worksheet input (PY D line 21)",
+  "note": "Feeds both line 6 and line 14 carryovers"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].backdoor_roth_amt",
+  "data_keys": [
+   "backdoor_roth_amt"
+  ],
+  "label": "Enter the amount of this 1099-R distribution that was converted from a traditional IRA to a Roth IRA",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "rollover_code",
+  "transform": "split 1099-R into converted/unconverted items",
+  "note": "C sends whole box2a; partial conversion needs split; prior basis not applied to C"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.basis_conversions_rollovers_amt",
+  "data_keys": [
+   "basis_conv_rollovers_amt"
+  ],
+  "label": "Enter the basis for any conversions made from a traditional IRA or qualified retirement plan to a Roth IRA before ${TAX_YEAR}$",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_owner_inventory_review.conversions[].prior_form8606.filed_line17_nontaxable",
+  "transform": "per-conversion records",
+  "note": "Needs per-year conversion records (prior 8606, 5498, 1099-R); April gives one total"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.basis_conversions_rollovers_amt",
+  "data_keys": [
+   "basis_conv_rollovers_amt_sp"
+  ],
+  "label": "Enter the basis for any conversions your spouse made from a traditional IRA or qualified retirement plan to a Roth IRA before ${TAX_YEAR}$",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_owner_inventory_review.conversions[].prior_form8606.filed_line17_nontaxable",
+  "transform": "per-conversion records",
+  "note": "Needs per-year conversion records (prior 8606, 5498, 1099-R); April gives one total"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "data_keys": [
+   "basis_roth_ira_cont_amt"
+  ],
+  "label": "Enter your total basis in Roth IRA contributions",
+  "status": "mappable_derived",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "copy to owner's code-J 1099-R",
+  "note": "Only applies to code J distributions"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "data_keys": [
+   "basis_roth_ira_cont_amt_sp"
+  ],
+  "label": "Enter your spouse's total basis in Roth IRA contributions",
+  "status": "mappable_derived",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_prior_contribution_basis",
+  "transform": "copy to owner's code-J 1099-R",
+  "note": "Only applies to code J distributions"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_sep_simple_plan_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro_business",
+   "tax_events_deductions"
+  ],
+  "label": "Business",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle; underlying amounts mapped where they live"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.ctyplus1_contribution_amt",
+  "data_keys": [
+   "ctyplus1_contribution_amt",
+   "ctyplus1_contribution_amt2"
+  ],
+  "label": "Enter your traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15 of ${TAX_YEAR + 1}$",
+  "status": "mappable_derived",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": null,
+  "note": "No separate field; assumed included in traditional_ira_amount"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.ctyplus1_contribution_amt",
+  "data_keys": [
+   "ctyplus1_contribution_amt_sp",
+   "ctyplus1_contribution_amt_sp2"
+  ],
+  "label": "Enter your spouse's traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15 of ${TAX_YEAR+1}$",
+  "status": "mappable_derived",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": null,
+  "note": "No separate field; assumed included in traditional_ira_amount"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.disallowed_prior_year_interest_expense_amt",
+  "data_keys": [
+   "disallowed_prior_year_interest_expense_amt"
+  ],
+  "label": "Disallowed investment interest expense from ${TAX_YEAR-1}$ Form 4952, line 7",
+  "status": "partial",
+  "opentax_node": "form4952",
+  "opentax_field": "prior_year_carryforward",
+  "transform": null,
+  "note": "Requires prior_year_carryforward_source (filed 2024 4952, PDFs, ack) + AMT line 7"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_treasury_amt",
+  "data_keys": [
+   "f099int_info_treasury_bond_premium"
+  ],
+  "label": "12: Bond premium on Treasury obligations",
+  "status": "mappable",
+  "opentax_node": "f1099int",
+  "opentax_field": "box12",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].amt",
+  "data_keys": [
+   "f1099b_adjustment_amount"
+  ],
+  "label": "Basis adjustment amount",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "adjustment_amount",
+  "transform": "sum of adjustment amounts (signed)",
+  "note": "Single amount per row"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].code",
+  "data_keys": [
+   "f1099b_adjustment_code"
+  ],
+  "label": "Basis adjustment code",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "adjustment_codes",
+  "transform": "concatenate codes (e.g. \"BW\"); April enum not exported",
+  "note": "Single codes string per row"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.applicable_checkbox_on_form_8949",
+  "data_keys": [
+   "f1099b_applicable_checkbox",
+   "f1099b_applicable_checkbox_table_view"
+  ],
+  "label": "Select the applicable item for this transaction:",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "part",
+  "transform": "8949 box A/B/D/E -> f1099b.part; C/F -> f8949.part",
+  "note": "April enum not in export; part encodes term + basis-reported"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.purchase_date_or_various",
+  "data_keys": [
+   "f1099b_applicable_checkbox_table_view",
+   "is_f1099b_info_acqusition_single_date"
+  ],
+  "label": "Sales category",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "date_acquired",
+  "transform": "VARIOUS -> date_acquired \"VARIOUS\"",
+  "note": "No separate flag; folded into date_acquired string"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.cost_or_other_basis",
+  "data_keys": [
+   "f1099b_info_cost_or_other_basis",
+   "f1099b_info_cost_or_other_basis_table_view"
+  ],
+  "label": "Purchase price or basis",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "cost_basis",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_acquired",
+  "data_keys": [
+   "f1099b_info_date_acquired_longterm"
+  ],
+  "label": "Date purchased",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "date_acquired",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_sold_or_disposed",
+  "data_keys": [
+   "f1099b_info_date_sold"
+  ],
+  "label": "Date sold",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "date_sold",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.description_of_property",
+  "data_keys": [
+   "f1099b_info_description_of_property",
+   "f1099b_info_description_of_property_table_view"
+  ],
+  "label": "Description of asset sold",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "description",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.proceeds",
+  "data_keys": [
+   "f1099b_info_proceeds",
+   "f1099b_info_proceeds_table_view"
+  ],
+  "label": "Sale price (Proceeds)",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "proceeds",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099b_info_recipient",
+   "f1099b_info_recipient2"
+  ],
+  "label": "Whose 1099 is this?",
+  "status": "mappable_derived",
+  "opentax_node": "f1099b",
+  "opentax_field": "recipient_ssn",
+  "transform": "recipient _id -> synthetic SSN",
+  "note": "Ownership per policy"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.wash_sale_loss_disallowed",
+  "data_keys": [
+   "f1099b_info_wash_sale_loss_disallowed",
+   "f1099b_info_wash_sale_loss_disallowed_table_view"
+  ],
+  "label": "Wash gain or loss disallowed",
+  "status": "mappable",
+  "opentax_node": "f1099b",
+  "opentax_field": "box1g_wash_sale_loss_disallowed",
+  "transform": null,
+  "note": "OpenTax adds code W"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.is_rsu_espp",
+  "data_keys": [
+   "f1099b_is_rsu_espp"
+  ],
+  "label": "Do any of these sales include employee stock?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate; effect captured via adjusted basis / code B"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].capital_gain_distributions_amount",
+  "data_keys": [
+   "f1099div_info_capital_gain_distributions"
+  ],
+  "label": "2a: Total capital gain distrbutions",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box2a",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].cash_liquidation_distributions_amount",
+  "data_keys": [
+   "f1099div_info_cash_liquidation_distributions"
+  ],
+  "label": "9: Cash liquidation distributions",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box9",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099div_info_fit_withheld"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box4",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_country_or_us_possession",
+  "data_keys": [
+   "f1099div_info_foreign_country_or_us_possession"
+  ],
+  "label": "8: Foreign country or US posession",
+  "status": "mappable_derived",
+  "opentax_node": "f1099div",
+  "opentax_field": "box8",
+  "transform": "country name -> string; ISO-2 also for foreign_tax_irs_country_code",
+  "note": "Free-text box; IRS code needed only for foreign tax credit"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_tax_paid_amount",
+  "data_keys": [
+   "f1099div_info_foreign_tax_paid"
+  ],
+  "label": "7: Foreign tax paid",
+  "status": "partial",
+  "opentax_node": "f1099div",
+  "opentax_field": "box7",
+  "transform": null,
+  "note": "Needs holdingPeriodDays/foreign_tax_holding_review, foreign_source_dividends_usd, IRS country code; April lacks"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].investment_expenses_amount",
+  "data_keys": [
+   "f1099div_info_investment_expenses"
+  ],
+  "label": "6: Investment expenses",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box6",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099div_info_issuer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "payerName",
+  "transform": null,
+  "note": "Required when Schedule B filed"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099div_info_issuer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "payerTin",
+  "transform": "strip non-digits (9 digits)",
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].noncash_liquidation_distributions_amount",
+  "data_keys": [
+   "f1099div_info_noncash_liquidation_distributions"
+  ],
+  "label": "10: Noncash liquidation distributions",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box10",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].nondividend_distributions_amount",
+  "data_keys": [
+   "f1099div_info_nondividend_distributions"
+  ],
+  "label": "3: Nondividend distributions",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box3",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].ordinary_dividends_amount",
+  "data_keys": [
+   "f1099div_info_ordinary_dividends"
+  ],
+  "label": "1a: Total ordinary dividends",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box1a",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].qualified_dividends_amount",
+  "data_keys": [
+   "f1099div_info_qualified_dividends"
+  ],
+  "label": "1b: Qualified dividends",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box1b",
+  "transform": null,
+  "note": "Not yet in mapper; must be <= box1a"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099div_info_recipient"
+  ],
+  "label": "Whose 1099-DIV is this?",
+  "status": "mappable_derived",
+  "opentax_node": "f1099div",
+  "opentax_field": "recipient_tin",
+  "transform": "recipient _id -> synthetic SSN (T/S)",
+  "note": "Ownership per policy"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].section_199a_dividends_amount",
+  "data_keys": [
+   "f1099div_info_section_199a_dividends"
+  ],
+  "label": "5: Section 199a dividends",
+  "status": "mappable",
+  "opentax_node": "f1099div",
+  "opentax_field": "box5",
+  "transform": null,
+  "note": "Not yet in mapper; feeds QBI"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_amt",
+  "data_keys": [
+   "f1099int_info_bond_premium"
+  ],
+  "label": "11: Bond premium",
+  "status": "mappable_derived",
+  "opentax_node": "f1099int",
+  "opentax_field": "box11",
+  "transform": "also set elect_bond_premium_amortization=true",
+  "note": "OpenTax ignores box11 unless \u00a7171 election flag set; April does not ask"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].early_withdrawal_penalty_amount",
+  "data_keys": [
+   "f1099int_info_early_withdrawal_penalty"
+  ],
+  "label": "2: Early withdrawal penalty",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box2",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099int_info_fit_withheld"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box4",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].foreign_country_or_us_possession",
+  "data_keys": [
+   "f1099int_info_foreign_country_or_us_possession"
+  ],
+  "label": "7: Foreign country or US possession",
+  "status": "mappable",
+  "opentax_node": "f1099int",
+  "opentax_field": "box7",
+  "transform": "country name string",
+  "note": "Mapper only accepts empty today"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].foreign_tax_paid_amount",
+  "data_keys": [
+   "f1099int_info_foreign_tax_paid"
+  ],
+  "label": "6: Foreign tax paid",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box6",
+  "transform": null,
+  "note": "Mapped, but OpenTax FTC also needs foreign_source_interest_usd + IRS country code"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].interest_income_amount",
+  "data_keys": [
+   "f1099int_info_interest_income"
+  ],
+  "label": "1: Interest income",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box1",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].interest_us_savings_bond_treasury_obligations_amount",
+  "data_keys": [
+   "f1099int_info_interest_us_savings_bond_treasury_obligations"
+  ],
+  "label": "3: Interest on US savings bond and treasury obligations",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box3",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].investment_expenses_amount",
+  "data_keys": [
+   "f1099int_info_investment_expenses"
+  ],
+  "label": "5: Investment expenses",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box5",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099int_info_issuer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099int_info_issuer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "payer_tin",
+  "transform": "strip non-digits",
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].market_discount_amt",
+  "data_keys": [
+   "f1099int_info_market_discount"
+  ],
+  "label": "10: Market discount",
+  "status": "mappable",
+  "opentax_node": "f1099int",
+  "opentax_field": "box10",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099int_info_recipient"
+  ],
+  "label": "Whose 1099-INT is this?",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "recipient_tin",
+  "transform": "recipient _id -> synthetic SSN",
+  "note": "Ownership per policy"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].specified_private_activity_bond_interest_amount",
+  "data_keys": [
+   "f1099int_info_specified_private_activity_bond_interest"
+  ],
+  "label": "9: Specified private activity bond interest",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box9",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_tax_exempt_amt",
+  "data_keys": [
+   "f1099int_info_tax_exempt_bond_premium"
+  ],
+  "label": "13: Bond premium on tax-exempt bonds",
+  "status": "mappable",
+  "opentax_node": "f1099int",
+  "opentax_field": "box13",
+  "transform": null,
+  "note": "Not yet in mapper; <= box8"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].tax_exempt_cusip",
+  "data_keys": [
+   "f1099int_info_tax_exempt_cusip_bond_number"
+  ],
+  "label": "14: Tax-exempt and tax credit bond CUSIP no.",
+  "status": "mappable",
+  "opentax_node": "f1099int",
+  "opentax_field": "box14",
+  "transform": null,
+  "note": "Informational string"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].tax_exempt_interest_amount",
+  "data_keys": [
+   "f1099int_info_tax_exempt_interest"
+  ],
+  "label": "8: Tax exempt interest",
+  "status": "mapped",
+  "opentax_node": "f1099int",
+  "opentax_field": "box8",
+  "transform": null,
+  "note": "In mapF1099Ints"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].acquisition_premium_amt",
+  "data_keys": [
+   "f1099oid_info_acquisition_premium"
+  ],
+  "label": "6: Acquisition premium",
+  "status": "mappable_derived",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box6_acquisition_premium",
+  "transform": "set box6_applies_to=taxable_oid (tax_exempt_oid if box11>0)",
+  "note": "OpenTax requires box6 classification April does not ask"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].description",
+  "data_keys": [
+   "f1099oid_info_description"
+  ],
+  "label": "7: Description",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box7_description",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].early_withdrawal_penalty",
+  "data_keys": [
+   "f1099oid_info_early_withdrawal_penalty"
+  ],
+  "label": "3: Early withdrawal penalty",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box3_early_withdrawal_penalty",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099oid_info_fit_withheld"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box4_federal_withheld",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099oid_info_issuer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": "Required by schema"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099oid_info_issuer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "payer_tin",
+  "transform": "strip non-digits",
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].oid_amount",
+  "data_keys": [
+   "f1099oid_info_oid_amount"
+  ],
+  "label": "1: Amount of original issue discount for the year",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box1_oid",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].other_periodic_interest",
+  "data_keys": [
+   "f1099oid_info_periodic_interest"
+  ],
+  "label": "2: Other periodic interest",
+  "status": "mappable",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box2_other_interest",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099oid_info_recipient"
+  ],
+  "label": "Whose 1099-OID is this?",
+  "status": "mappable_derived",
+  "opentax_node": "f1099oid",
+  "opentax_field": "recipient_tin",
+  "transform": "recipient _id -> synthetic SSN",
+  "note": "Ownership per policy"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].tax_exempt_oid_amt",
+  "data_keys": [
+   "f1099oid_info_tax_exempt_original_issue_discount"
+  ],
+  "label": "11: Tax exempt original issue discount",
+  "status": "partial",
+  "opentax_node": "f1099oid",
+  "opentax_field": "box11_tax_exempt_oid",
+  "transform": null,
+  "note": "OpenTax requires explicit box11_pab_oid (PAB share); April does not collect"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].capital_gain",
+  "data_keys": [
+   "f1099r_capital_gain"
+  ],
+  "label": "3: Capital gain",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box3_capital_gain",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].distribution_codes",
+  "data_keys": [
+   "f1099r_distribution_codes"
+  ],
+  "label": "7: Distribution code(s)",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box7_distribution_code",
+  "transform": "ONE..EIGHT -> \"1\"..\"8\"; letters pass through; 2nd code -> box7_code2",
+  "note": "OpenTax enum lacks code 9; April enum not exported"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].employee_contributions_amt",
+  "data_keys": [
+   "f1099r_employee_contributions"
+  ],
+  "label": "5: Employee contributions or insurance premiums",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box5_employee_contributions",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].first_year_of_designated_roth_contribution",
+  "data_keys": [
+   "f1099r_first_year_of_designated_roth_contribution"
+  ],
+  "label": "11: First year of designated Roth contrib.",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box11_first_year_roth",
+  "transform": "DATE -> year (YYYY)",
+  "note": "Mapper uses r.num on a DATE; needs year extraction"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099r_fit_withheld_1"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box4_federal_withheld",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].gross_distribution",
+  "data_keys": [
+   "f1099r_gross_distribution"
+  ],
+  "label": "1: Gross distribution",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box1_gross_distribution",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_ira_sep_simple",
+  "data_keys": [
+   "f1099r_is_ira_sep_simple"
+  ],
+  "label": "Is the \"IRA/SEP/SIMPLE\" box checked?",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box7_ira_simple_indicator",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_taxable_amount_not_determined",
+  "data_keys": [
+   "f1099r_is_taxable_amount_not_determined"
+  ],
+  "label": "2b: Is the \"Taxable amount not determined\" box checked?",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box2b_not_determined",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_total_distribution",
+  "data_keys": [
+   "f1099r_is_total_distribution"
+  ],
+  "label": "2b: Is the 'Total distribution' box checked?",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box2b_total_dist",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "f1099r_issuer_address"
+  ],
+  "label": "Payer's street address",
+  "status": "mappable",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_line1",
+  "transform": null,
+  "note": "Mapper ignores issuer address"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099r_issuer_city"
+  ],
+  "label": "City",
+  "status": "mappable",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_city",
+  "transform": null,
+  "note": "Mapper ignores issuer address"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099r_issuer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099r_issuer_state"
+  ],
+  "label": "State",
+  "status": "mappable",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_state",
+  "transform": null,
+  "note": "Mapper ignores issuer address"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099r_issuer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_ein",
+  "transform": "strip non-digits",
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099r_issuer_zip_code"
+  ],
+  "label": "ZIP code",
+  "status": "mappable",
+  "opentax_node": "f1099r",
+  "opentax_field": "payer_address_zip",
+  "transform": null,
+  "note": "Mapper ignores issuer address"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].percentage_of_total_distribution",
+  "data_keys": [
+   "f1099r_percentage_of_total_distribution"
+  ],
+  "label": "9a: Your percentage of total distribution",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box9a_pct_total",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099r_recipient"
+  ],
+  "label": "Whose 1099-R is this?",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "ts",
+  "transform": "recipient _id -> T/S + synthetic recipient_ssn",
+  "note": "Ownership per policy"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].taxable_amount",
+  "data_keys": [
+   "f1099r_taxable_amount"
+  ],
+  "label": "2a: Taxable amount",
+  "status": "mapped",
+  "opentax_node": "f1099r",
+  "opentax_field": "box2a_taxable_amount",
+  "transform": null,
+  "note": "In mapF1099Rs"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].benefits_repaid_to_ssa",
+  "data_keys": [
+   "fssa_1099_benefits_repaid_to_ssa_primary"
+  ],
+  "label": "4: Benefits Repaid to the SSA in ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box4_repaid",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].benefits_repaid_to_ssa",
+  "data_keys": [
+   "fssa_1099_benefits_repaid_to_ssa_spouse"
+  ],
+  "label": "4: Benefits Repaid to the SSA in ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box4_repaid",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].fit_withheld",
+  "data_keys": [
+   "fssa_1099_fit_withheld_primary"
+  ],
+  "label": "Voluntary Federal Income Tax Withheld",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box6_federal_withheld",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].fit_withheld",
+  "data_keys": [
+   "fssa_1099_fit_withheld_spouse"
+  ],
+  "label": "Voluntary Federal Income Tax Withheld",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box6_federal_withheld",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].ssa_benefits_paid",
+  "data_keys": [
+   "fssa_1099_ssa_benefits_paid_primary"
+  ],
+  "label": "3: Benefits Paid During ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box3_gross_benefits",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].ssa_benefits_paid",
+  "data_keys": [
+   "fssa_1099_ssa_benefits_paid_spouse"
+  ],
+  "label": "3: Benefits Paid During ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box3_gross_benefits",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].ssa_net_benefits",
+  "data_keys": [
+   "fssa_1099_ssa_net_benefits_primary"
+  ],
+  "label": "5: Net Benefits for ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box5_net_benefits",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].ssa_net_benefits",
+  "data_keys": [
+   "fssa_1099_ssa_net_benefits_spouse"
+  ],
+  "label": "5: Net Benefits for ${TAX_YEAR}$",
+  "status": "mapped",
+  "opentax_node": "ssa1099",
+  "opentax_field": "box5_net_benefits",
+  "transform": null,
+  "note": "In mapSsa; owner from primary/spouse path"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.fthb_expenses_amt",
+  "data_keys": [
+   "fthb_expenses_amt"
+  ],
+  "label": "Enter the amount of your Roth IRA distribution used to buy, build, or rebuild a first home",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 8606 line 20 first-home exception unsupported; Roth reviews require no homebuyer amount"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.fthb_expenses_amt",
+  "data_keys": [
+   "fthb_expenses_amt_sp"
+  ],
+  "label": "Enter the amount of your spouse's Roth IRA distribution used to buy, build, or rebuild a first home",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Form 8606 line 20 first-home exception unsupported; Roth reviews require no homebuyer amount"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.gross_income_prop_held_for_investment_amt",
+  "data_keys": [
+   "gross_income_prop_held_for_investment_amt"
+  ],
+  "label": "Gross income from investment property (excluding net gain from sales)",
+  "status": "mappable_derived",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_gross_income",
+  "transform": "total minus 1099 amounts flagged investment_property_for_form4952",
+  "note": "OpenTax sources 1099 income separately; avoid double count"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_retirement_distributions_1099r_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle; underlying amounts mapped where they live"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.investment_interest_expense_amt",
+  "data_keys": [
+   "investment_interest_expense_amt"
+  ],
+  "label": "Investment interest expense you paid or accrued in ${TAX_YEAR}$",
+  "status": "partial",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_interest_expense",
+  "transform": null,
+  "note": "Requires amt_refigure facts and K-1 exclusion confirmation; April lacks"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_backdoor_roth_rollover",
+  "data_keys": [
+   "is_backdoor_roth"
+  ],
+  "label": "Did you convert any of this distribution from a Traditional IRA to a Roth IRA? Or traditional SEP/SIMPLE to a Roth SEP/SIMPLE",
+  "status": "mappable_derived",
+  "opentax_node": "f1099r",
+  "opentax_field": "rollover_code",
+  "transform": "yes -> \"C\"",
+  "note": "Conversion routes box2a to Form 8606 line 16; mapper errors today"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.is_investment_interest_expenses",
+  "data_keys": [
+   "is_investment_interest_expenses",
+   "other_income_types_pro"
+  ],
+  "label": "Did you have investment interest expenses, or file Form 4952 last year with an amount on line 7?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for Form 4952 questions"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.is_prior_nondeductible_contribution",
+  "data_keys": [
+   "is_py_nondeductible_contribution"
+  ],
+  "label": "Have you made nondeductible contributions or nontaxable rollovers from a qualified retirement plan in previous years?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for IRA basis questions"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.is_prior_nondeductible_contribution",
+  "data_keys": [
+   "is_py_nondeductible_contribution_sp"
+  ],
+  "label": "Has your spouse made nondeductible contributions or nontaxable rollovers from a qualified retirement plan in previous years?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for IRA basis questions"
+ },
+ {
+  "path": "profile.ofx.is_ofx_import_retirement_selected",
+  "data_keys": [
+   "is_retirement_ofx_import_requested"
+  ],
+  "label": "is_retirement_ofx_import_requested",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OFX import UI flag"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_rolled_over",
+  "data_keys": [
+   "is_rolled_over",
+   "is_rolled_over2"
+  ],
+  "label": "Did you roll over part or all of this distribution into a Traditional IRA or another qualified retirement account within 60 days of receiving this distribution?",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "rollover_code",
+  "transform": "G/S full, X partial",
+  "note": "IRA rollovers need ira_rollover (dates, destination, account no.); April lacks. Mapper errors"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.is_roth_py_excess_contributions",
+  "data_keys": [
+   "is_roth_py_excess_cont"
+  ],
+  "label": "Did you make excess Roth IRA contributions last year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for prior-year excess amounts"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.is_roth_py_excess_contributions",
+  "data_keys": [
+   "is_roth_py_excess_cont_sp"
+  ],
+  "label": "Did your spouse make excess Roth IRA contributions last year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for prior-year excess amounts"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.is_trad_py_excess_contributions",
+  "data_keys": [
+   "is_trad_py_excess_cont"
+  ],
+  "label": "Did you make excess traditional IRA contributions last year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for prior-year excess amounts"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.is_trad_py_excess_contributions",
+  "data_keys": [
+   "is_trad_py_excess_cont_sp"
+  ],
+  "label": "Did your spouse make excess traditional IRA contributions last year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for prior-year excess amounts"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.long_term_capital_gain_loss",
+  "data_keys": [
+   "long_term_loss_carryover"
+  ],
+  "label": "Net long-term capital gain or loss",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_14_carryover",
+  "transform": "Capital Loss Carryover Worksheet (PY D line 15)",
+  "note": "OpenTax takes computed carryover"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_capital_gain_from_disposition_amt",
+  "data_keys": [
+   "net_capital_gain_from_disposition_amt"
+  ],
+  "label": "Net capital gain from the sale of investment property",
+  "status": "mappable_derived",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_net_capital_gain",
+  "transform": "net of sourced amounts",
+  "note": "Line 4e"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_gain_from_disposition_amt",
+  "data_keys": [
+   "net_gain_from_disposition_amt"
+  ],
+  "label": "Net gain from the sale of investment property",
+  "status": "mappable_derived",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_net_disposition_gain",
+  "transform": "net of sourced 1099-B gains",
+  "note": "Line 4d; avoid double count"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_gains_to_include_in_income_amt",
+  "data_keys": [
+   "net_gains_to_include_in_income_amt"
+  ],
+  "label": "Amount of qualified dividends and net gain from the sale or exchange of investment property you choose to include in investment income",
+  "status": "mappable",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_income_election",
+  "transform": null,
+  "note": "Line 4g election"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].non_backdoor_rollover_amt",
+  "data_keys": [
+   "non_backdoor_rollover_amt"
+  ],
+  "label": "non_backdoor_rollover_amt",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "partial_rollover_amount",
+  "transform": "with rollover_code X",
+  "note": "IRA rollovers need ira_rollover evidence (dates/destination/account)"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.other_investment_expenses_amt",
+  "data_keys": [
+   "other_investment_expenses_amt"
+  ],
+  "label": "Other investment expenses not already entered here",
+  "status": "mappable_derived",
+  "opentax_node": "form4952",
+  "opentax_field": "investment_expenses",
+  "transform": "set investment_expenses_exclude_sourced_k1=true",
+  "note": "Line 5; needs K-1 exclusion confirmation"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "data_keys": [
+   "py_conv_nontax_amt"
+  ],
+  "label": "If you made Roth IRA conversions before ${TAX_YEAR}$, enter your nontaxable basis in those conversions",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_owner_inventory_review.conversions[].prior_form8606.filed_line17_nontaxable",
+  "transform": "per-conversion records",
+  "note": "Needs per-conversion prior 8606/5498/1099-R records"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "data_keys": [
+   "py_conv_nontax_amt_sp"
+  ],
+  "label": "If your spouse made Roth IRA conversions before ${TAX_YEAR}$, enter their nontaxable basis in those conversions",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "roth_owner_inventory_review.conversions[].prior_form8606.filed_line17_nontaxable",
+  "transform": "per-conversion records",
+  "note": "Needs per-conversion prior 8606/5498/1099-R records"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].qcd_amt",
+  "data_keys": [
+   "qcd_amt"
+  ],
+  "label": "How much of the amount in 2a above was a Qualified Charitable Distribution (QCD)?",
+  "status": "mappable",
+  "opentax_node": "f1099r",
+  "opentax_field": "qcd_partial_amount",
+  "transform": "= gross -> qcd_full=true",
+  "note": "IRA-only; not yet in mapper"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.qual_dividends_in_gross_income_amt",
+  "data_keys": [
+   "qual_dividends_in_gross_income_amt"
+  ],
+  "label": "Qualified dividends included in your gross investment income",
+  "status": "mappable_derived",
+  "opentax_node": "form4952",
+  "opentax_field": "other_investment_property_qualified_dividends",
+  "transform": "net of sourced 1099-DIV 1b",
+  "note": "Avoid double count with 1099 sources"
+ },
+ {
+  "path": "profile.primary.retirement.is_fssa1099",
+  "data_keys": [
+   "received_fssa1099"
+  ],
+  "label": "received_fssa1099",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for SSA-1099 entries"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "data_keys": [
+   "roth_excess_withdrawn_amt"
+  ],
+  "label": "Amount of prior year excess Roth IRA contributions withdrawn by the filing deadline",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "reduces line 24 computation",
+  "note": "OpenTax takes computed line 24"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "data_keys": [
+   "roth_excess_withdrawn_amt_sp"
+  ],
+  "label": "Amount of your spouse's prior year excess Roth IRA contributions withdrawn by the filing deadline",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "reduces line 24 computation",
+  "note": "OpenTax takes computed line 24"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_ira_amount",
+  "data_keys": [
+   "roth_ira_contributions_primary"
+  ],
+  "label": "How much did you contribute to your Roth IRA account(s) for ${TAX_YEAR}$?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Roth contribution input; affects Saver's credit and 5329 current excess"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_ira_amount",
+  "data_keys": [
+   "roth_ira_contributions_spouse"
+  ],
+  "label": "How much did your spouse contribute to their Roth IRA account(s) for ${TAX_YEAR}$?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Roth contribution input; affects Saver's credit and 5329 current excess"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "data_keys": [
+   "roth_py_excess_cont_amt"
+  ],
+  "label": "Enter the excess contributions reported on line 24 of your Form 5329 for ${TAX_YEAR-1}$",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line24 = PY excess - distributions/unused room + current excess",
+  "note": "OpenTax takes computed line 24"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "data_keys": [
+   "roth_py_excess_cont_amt_sp"
+  ],
+  "label": "Enter the excess contributions reported on line 24 of their Form 5329 for ${TAX_YEAR-1}$",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_roth_ira",
+  "transform": "line24 = PY excess - distributions/unused room + current excess",
+  "note": "OpenTax takes computed line 24"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.countries[*].name",
+  "data_keys": [
+   "sch_b_country_name"
+  ],
+  "label": "Select the country or countries where you own or control a foreign financial account(s)",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_b_part_iii",
+  "opentax_field": "foreign_countries[].name",
+  "transform": "country -> {name, irs_code (2-letter IRS code)}",
+  "note": "Needs IRS country code lookup"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.is_fin_cen_filing_required",
+  "data_keys": [
+   "sch_b_is_fin_cen_filing_required"
+  ],
+  "label": "Are you required to file FinCEN Form 114 Report of Foreign Bank and Financial Accounts (FBAR) to report that financial interest or signature authority?",
+  "status": "mappable",
+  "opentax_node": "schedule_b_part_iii",
+  "opentax_field": "fincen_form114_required",
+  "transform": null,
+  "note": "Not yet in mapper"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.is_foreign_accounts",
+  "data_keys": [
+   "sch_b_is_foreign_accounts"
+  ],
+  "label": "Did you own or control a foreign financial account in ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "schedule_b_part_iii",
+  "opentax_field": "foreign_accounts_question",
+  "transform": null,
+  "note": "Primary only; yes -> mapper error (FBAR detail unmapped)"
+ },
+ {
+  "path": "profile.primary.retirement.sep_simple_qualified_plan_deductible_amount",
+  "data_keys": [
+   "sep_simple_qualified_plan_deductible_amount_primary"
+  ],
+  "label": "Your contribution amount",
+  "status": "partial",
+  "opentax_node": "sep_retirement",
+  "opentax_field": "sep_contribution",
+  "transform": "SIMPLE -> simple_employee_contribution",
+  "note": "Needs plan_type (SEP/SIMPLE/solo 401k); April collects one amount, no type"
+ },
+ {
+  "path": "profile.spouse.retirement.sep_simple_qualified_plan_deductible_amount",
+  "data_keys": [
+   "sep_simple_qualified_plan_deductible_amount_spouse"
+  ],
+  "label": "Your spouse's contribution amount",
+  "status": "partial",
+  "opentax_node": "sep_retirement",
+  "opentax_field": "sep_contribution",
+  "transform": "SIMPLE -> simple_employee_contribution",
+  "note": "Needs plan_type (SEP/SIMPLE/solo 401k); April collects one amount, no type"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.short_term_capital_gain_loss",
+  "data_keys": [
+   "short_term_loss_carryover"
+  ],
+  "label": "Net short-term capital gain or loss",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover",
+  "transform": "Capital Loss Carryover Worksheet (PY D line 7)",
+  "note": "OpenTax takes computed carryover"
+ },
+ {
+  "path": "profile.spouse.retirement.is_fssa1099",
+  "data_keys": [
+   "sp_received_fssa1099"
+  ],
+  "label": "Did your spouse receive a form SSA-1099 this year?",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate for SSA-1099 entries"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.taxable_income",
+  "data_keys": [
+   "taxable_income_tax_year_1_form_1040"
+  ],
+  "label": "Taxable income",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_d",
+  "opentax_field": "line_6_carryover",
+  "transform": "worksheet input (PY 1040 line 15)",
+  "note": "Feeds both carryovers"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "data_keys": [
+   "trad_excess_withdrawn_amt"
+  ],
+  "label": "Amount of prior year excess Traditional IRA contributions withdrawn by the filing deadline",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "reduces line 16 computation",
+  "note": "OpenTax takes computed line 16"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "data_keys": [
+   "trad_excess_withdrawn_amt_sp"
+  ],
+  "label": "Amount of your spouse's prior year excess Traditional IRA contributions withdrawn by the filing deadline",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "reduces line 16 computation",
+  "note": "OpenTax takes computed line 16"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "data_keys": [
+   "trad_py_excess_cont_amt"
+  ],
+  "label": "Enter the excess contributions reported on line 16 of your Form 5329 for ${TAX_YEAR-1}$",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line16 = PY excess - withdrawals/unused room + current excess",
+  "note": "OpenTax takes computed line 16"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "data_keys": [
+   "trad_py_excess_cont_amt_sp"
+  ],
+  "label": "Enter the excess contributions reported on line 16 of your spouse\u2019s Form 5329 for ${TAX_YEAR-1}$",
+  "status": "mappable_derived",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].excess_traditional_ira",
+  "transform": "line16 = PY excess - withdrawals/unused room + current excess",
+  "note": "OpenTax takes computed line 16"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.traditional_ira_amount",
+  "data_keys": [
+   "traditional_ira_contributions_primary"
+  ],
+  "label": "How much did you contribute to your traditional IRA account(s) for ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": null,
+  "note": "Single contributor only; both spouses -> mapper error"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.traditional_ira_amount",
+  "data_keys": [
+   "traditional_ira_contributions_spouse"
+  ],
+  "label": "How much did your spouse contribute to their traditional IRA account(s) for ${TAX_YEAR}$?",
+  "status": "mapped",
+  "opentax_node": "ira_deduction_worksheet",
+  "opentax_field": "ira_contribution",
+  "transform": null,
+  "note": "Single contributor only; both spouses -> mapper error"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.traditional_iras_basis_amt",
+  "data_keys": [
+   "traditional_iras_basis_amt",
+   "traditional_iras_basis_amt2"
+  ],
+  "label": "Enter your total basis in traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and earlier years",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "prior_ira_basis",
+  "transform": "copy to owner's IRA 1099-Rs",
+  "note": "Needs form8606_distribution_evidence (prior 8606, year-end statement); only used with distributions"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.traditional_iras_basis_amt",
+  "data_keys": [
+   "traditional_iras_basis_amt_sp",
+   "traditional_iras_basis_amt_sp2"
+  ],
+  "label": "Enter your spouse's total basis in traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and earlier years",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "prior_ira_basis",
+  "transform": "copy to owner's IRA 1099-Rs",
+  "note": "Needs form8606_distribution_evidence (prior 8606, year-end statement); only used with distributions"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "label": "Upload 1099-DIV form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "label": "Upload 1099-INT form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "label": "Upload 1099-OID form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "label": "Upload 1099-R form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_retirement_plan",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "label": "w2_info_line13_info1",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box13_retirement_plan",
+  "transform": "MULTI_CHOICE contains is_retirement_plan -> true",
+  "note": "Also drives IRA active_participant"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.year_end_roth_ira_amt",
+  "data_keys": [
+   "year_end_roth_amt"
+  ],
+  "label": "Value of your Roth IRAs as of December 31, ${TAX_YEAR}$.",
+  "status": "mappable",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].roth_ira_value",
+  "transform": null,
+  "note": "Caps 6% excise base; only needed with excess"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.year_end_roth_ira_amt",
+  "data_keys": [
+   "year_end_roth_amt_sp"
+  ],
+  "label": "Value of your spouse's Roth IRAs as of December 31, ${TAX_YEAR}$",
+  "status": "mappable",
+  "opentax_node": "form5329",
+  "opentax_field": "owner_entries[].roth_ira_value",
+  "transform": null,
+  "note": "Caps 6% excise base; only needed with excess"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.year_end_trad_ira_amt",
+  "data_keys": [
+   "year_end_trad_ira_amt",
+   "year_end_trad_ira_amt2"
+  ],
+  "label": "Enter the total value of all your traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "year_end_ira_value",
+  "transform": "also form5329 owner_entries[].traditional_ira_value",
+  "note": "8606 line 6 needs form8606_distribution_evidence year-end statement"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.year_end_trad_ira_amt",
+  "data_keys": [
+   "year_end_trad_ira_amt_sp",
+   "year_end_trad_ira_amt_sp2"
+  ],
+  "label": "Enter the total value of all your spouse's traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$",
+  "status": "partial",
+  "opentax_node": "f1099r",
+  "opentax_field": "year_end_ira_value",
+  "transform": "also form5329 owner_entries[].traditional_ira_value",
+  "note": "8606 line 6 needs form8606_distribution_evidence year-end statement"
+ }
+]

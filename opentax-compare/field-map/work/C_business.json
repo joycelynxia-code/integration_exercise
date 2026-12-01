@@ -1,0 +1,4240 @@
+[
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.is_1099miscnec_withholding",
+  "data_keys": [
+   "1099s_business"
+  ],
+  "labels": [
+   "1099s_business"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_another_vehicle_available_for_personal_use",
+  "data_keys": [
+   "actual_exp_another_vehicle_available_personal_use"
+  ],
+  "labels": [
+   "Do you have another vehicle available for personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "data_keys": [
+   "actual_exp_records_documented"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [
+   "YES_WRITTEN",
+   "YES_NO_EVIDENCE",
+   "NO"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_written_evidence_mileage_deduction",
+  "data_keys": [
+   "actual_exp_records_documented"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [
+   "YES_WRITTEN",
+   "YES_NO_EVIDENCE",
+   "NO"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use",
+  "data_keys": [
+   "actual_exp_vehicle_available_personal_use_duty_hours"
+  ],
+  "labels": [
+   "Was your vehicle available for personal use during off-duty hours?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].address.apt_number",
+  "data_keys": [
+   "apartment_number1"
+  ],
+  "labels": [
+   "Suite number (if applicable)"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].nonqualified_deferred_comp_amt",
+  "data_keys": [
+   "biz1099misc_box_15_nonqualified_deferred_compensation"
+  ],
+  "labels": [
+   "15: Nonqualified deferred compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fit_withheld",
+  "data_keys": [
+   "biz_1099misc__federal_income_tax_withheld"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fishing_boat_amt",
+  "data_keys": [
+   "biz_1099misc__fishing_boat_proceeds"
+  ],
+  "labels": [
+   "5: Fishing boat proceeds"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].paid_to_attorney_amt",
+  "data_keys": [
+   "biz_1099misc__gross_proceeds_paid_attorney"
+  ],
+  "labels": [
+   "10: Gross proceeds paid to an attorney"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].medical_and_health_payments_amt",
+  "data_keys": [
+   "biz_1099misc__medical_healthcare_payments"
+  ],
+  "labels": [
+   "6: Medical and healthcare payments"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "biz_1099misc_apt_suite_number"
+  ],
+  "labels": [
+   "Apt/suite number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].manual_entry.amount",
+  "data_keys": [
+   "biz_1099misc_other_income"
+  ],
+  "labels": [
+   "3: Other income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "biz_1099misc_payer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "biz_1099misc_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_type",
+  "data_keys": [
+   "biz_1099misc_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "biz_1099misc_payer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "biz_1099misc_payer_street_address"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "biz_1099misc_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "biz_1099misc_payer_zip"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].rent_amt",
+  "data_keys": [
+   "biz_1099misc_rents"
+  ],
+  "labels": [
+   "1: Rents"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].royalties_amt",
+  "data_keys": [
+   "biz_1099misc_royalties"
+  ],
+  "labels": [
+   "2: Royalties"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].excess_golden_parachute_pmt_amt",
+  "data_keys": [
+   "biz_1099nec_excess_golden_parachute_payments"
+  ],
+  "labels": [
+   "3: Excess golden parachute payments"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].fit_withheld",
+  "data_keys": [
+   "biz_1099nec_federal_income_tax_withheld"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].nonemployee_compensation_amt",
+  "data_keys": [
+   "biz_1099nec_nonemployee_compensation"
+  ],
+  "labels": [
+   "1: Nonemployee compensation"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "biz_1099nec_payer_apt_suite_number"
+  ],
+  "labels": [
+   "Apt/Suite number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "biz_1099nec_payer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "biz_1099nec_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_type",
+  "data_keys": [
+   "biz_1099nec_payer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "biz_1099nec_payer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "biz_1099nec_payer_street_address"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "biz_1099nec_payer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "biz_1099nec_payer_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Data Entry"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.expense_types.is_employees_contractors_exp",
+  "data_keys": [
+   "biz_expense_types"
+  ],
+  "labels": [
+   "biz_expense_types"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Expense types"
+  ],
+  "options": [
+   "is_marketing_and_sales_exp",
+   "is_employees_contractors_exp",
+   "is_operational_exp",
+   "is_professional_or_office_exp",
+   "is_property_equipment_exp"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.expense_types.is_marketing_and_sales_exp",
+  "data_keys": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "labels": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Expense types"
+  ],
+  "options": [
+   "is_marketing_and_sales_exp",
+   "is_employees_contractors_exp",
+   "is_operational_exp",
+   "is_professional_or_office_exp",
+   "is_property_equipment_exp"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.expense_types.is_operational_exp",
+  "data_keys": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "labels": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Expense types"
+  ],
+  "options": [
+   "is_marketing_and_sales_exp",
+   "is_employees_contractors_exp",
+   "is_operational_exp",
+   "is_professional_or_office_exp",
+   "is_property_equipment_exp"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.expense_types.is_professional_or_office_exp",
+  "data_keys": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "labels": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Expense types"
+  ],
+  "options": [
+   "is_marketing_and_sales_exp",
+   "is_employees_contractors_exp",
+   "is_operational_exp",
+   "is_professional_or_office_exp",
+   "is_property_equipment_exp"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.expense_types.is_property_equipment_exp",
+  "data_keys": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "labels": [
+   "biz_expense_types",
+   "gigwork_exp_types"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Expense types"
+  ],
+  "options": [
+   "is_marketing_and_sales_exp",
+   "is_employees_contractors_exp",
+   "is_operational_exp",
+   "is_professional_or_office_exp",
+   "is_property_equipment_exp"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].accounting_method",
+  "data_keys": [
+   "breturn_accounting_method"
+  ],
+  "labels": [
+   "Accounting method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CASH",
+   "ACCRUAL"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].address.apt_number",
+  "data_keys": [
+   "breturn_apartment_number"
+  ],
+  "labels": [
+   "Suite number (if applicable)"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Address"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].name",
+  "data_keys": [
+   "breturn_business_name"
+  ],
+  "labels": [
+   "Business name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].start_date",
+  "data_keys": [
+   "breturn_business_start_operating_date"
+  ],
+  "labels": [
+   "When did your business start operating?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Basic Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].address.city",
+  "data_keys": [
+   "breturn_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Address"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].identification.ein_employer_identification_number",
+  "data_keys": [
+   "breturn_employer_id_number_ein"
+  ],
+  "labels": [
+   "Employer ID number (EIN)"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Basic Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].entity_type",
+  "data_keys": [
+   "breturn_entity_type"
+  ],
+  "labels": [
+   "What type of business entity is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [
+   "SOLE_PROPRIETOR",
+   "SM_LLC",
+   "MM_LLC",
+   "PARTNERSHIP",
+   "S_CORP",
+   "C_CORP"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_change_ownership",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_foreign_assets",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_issued_1099s",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_major_operational_changes",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_major_purchases_sales",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_multiple_sales",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].events.is_processed_payroll",
+  "data_keys": [
+   "breturn_events"
+  ],
+  "labels": [
+   "Did any of the following apply to your business in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Events"
+  ],
+  "options": [
+   "CHANGE_OWNERSHIP",
+   "MAJOR_PURCHASES_SALES",
+   "PROCESSED_PAYROLL",
+   "MULTIPLE_SALES",
+   "ISSUED_1099S",
+   "FOREIGN_ASSETS",
+   "MAJOR_OPERATIONAL_CHANGES"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].formation_state",
+  "data_keys": [
+   "breturn_formation_state"
+  ],
+  "labels": [
+   "Where was your business formed?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Basic Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].is_filed_return_last_year",
+  "data_keys": [
+   "breturn_is_filed_prior_year"
+  ],
+  "labels": [
+   "Was a return filed for your business last year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Basic Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.is_full_owners_domiciled_as_community_property",
+  "data_keys": [
+   "breturn_is_mfj_and_community_property"
+  ],
+  "labels": [
+   "Are the spouses domiciled in a community-property state and own 100% of the LLC as community property?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.is_owners_married_and_filing_business_as_mfj",
+  "data_keys": [
+   "breturn_is_owners_mfj"
+  ],
+  "labels": [
+   "Are the two members married to each other AND filing jointly (MFJ)?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.is_filed_form_2553_s_corp",
+  "data_keys": [
+   "breturn_llc_filed_form_2553"
+  ],
+  "labels": [
+   "Has the LLC filed a Form 2553 (S-corporation election) in 2025?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.is_filed_form_8832_c_corp",
+  "data_keys": [
+   "breturn_llc_filed_form_8832"
+  ],
+  "labels": [
+   "Has the LLC filed Form 8832 electing to be taxed as a C-corporation?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.members_in_llc_choice",
+  "data_keys": [
+   "breturn_llc_members"
+  ],
+  "labels": [
+   "How many members did the LLC have at the end of 2025?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [
+   "TWO",
+   "THREE_OR_MORE"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].llc_tax_determination.return_type_choice",
+  "data_keys": [
+   "breturn_mm_llc_taxation_determination_choice",
+   "breturn_sm_llc_taxation_determination_choice"
+  ],
+  "labels": [
+   "How is your LLC taxed?",
+   "How is your LLC taxed?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Tax Determination"
+  ],
+  "options": [
+   "PARTNERSHIP",
+   "DISREGARDED_ENTITY_SCHEDULE_C",
+   "S_CORP",
+   "C_CORP",
+   "UNKNOWN"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.apt_number",
+  "data_keys": [
+   "breturn_owner_apartment_number"
+  ],
+  "labels": [
+   "Apartment number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].capital_contributed_during_tax_year",
+  "data_keys": [
+   "breturn_owner_capital_contributed"
+  ],
+  "labels": [
+   "How much capital did they contribute to the business?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.city",
+  "data_keys": [
+   "breturn_owner_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.country",
+  "data_keys": [
+   "breturn_owner_country"
+  ],
+  "labels": [
+   "Country"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].name.first_name",
+  "data_keys": [
+   "breturn_owner_first_name"
+  ],
+  "labels": [
+   "First name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].name.last_name",
+  "data_keys": [
+   "breturn_owner_last_name"
+  ],
+  "labels": [
+   "Last name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].name.middle_name",
+  "data_keys": [
+   "breturn_owner_middle_initial"
+  ],
+  "labels": [
+   "Middle initial"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].percent_ownership_on_last_day_of_tax_year",
+  "data_keys": [
+   "breturn_owner_ownership_percentage"
+  ],
+  "labels": [
+   "What percentage of the business did they own on Dec 31 ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].partner_type",
+  "data_keys": [
+   "breturn_owner_partner_type"
+  ],
+  "labels": [
+   "What type of business partner are they?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [
+   "DOMESTIC",
+   "FOREIGN"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].ssn_social_security_number",
+  "data_keys": [
+   "breturn_owner_social_security_number_ssn"
+  ],
+  "labels": [
+   "What\u2019s their Social Security number?"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.state",
+  "data_keys": [
+   "breturn_owner_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.address_line_1",
+  "data_keys": [
+   "breturn_owner_street_address"
+  ],
+  "labels": [
+   "Street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].name.suffix",
+  "data_keys": [
+   "breturn_owner_suffix"
+  ],
+  "labels": [
+   "Suffix"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].owners[*].mailing_address.zip_code",
+  "data_keys": [
+   "breturn_owner_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Ownership"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].business_code_number",
+  "data_keys": [
+   "breturn_principal_business_code"
+  ],
+  "labels": [
+   "Principal business"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Basic Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].address.state",
+  "data_keys": [
+   "breturn_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Address"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].address.address_line_1",
+  "data_keys": [
+   "breturn_street_address"
+  ],
+  "labels": [
+   "Street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Address"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.business_returns[*].address.zip_code",
+  "data_keys": [
+   "breturn_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business Returns"
+  ],
+  "screens": [
+   "Business Address"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].accounting_method",
+  "data_keys": [
+   "business_accounting_method_choice_1"
+  ],
+  "labels": [
+   "Accounting method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3"
+  ],
+  "options": [
+   "cash",
+   "accrual"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_cogs",
+  "data_keys": [
+   "business_activities_choicemc"
+  ],
+  "labels": [
+   "business_activities_choicemc"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - step 2 of 2"
+  ],
+  "options": [
+   "is_business_returns_allowances",
+   "is_business_cogs"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_returns_allowances",
+  "data_keys": [
+   "business_activities_choicemc"
+  ],
+  "labels": [
+   "business_activities_choicemc"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - step 2 of 2"
+  ],
+  "options": [
+   "is_business_returns_allowances",
+   "is_business_cogs"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.advertising_amount",
+  "data_keys": [
+   "business_advertising_exp"
+  ],
+  "labels": [
+   "Advertising"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Marketing and sales expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].accumulated_depreciation_amt",
+  "data_keys": [
+   "business_asset_accumulated_depr_1"
+  ],
+  "labels": [
+   "Enter the total amount of Section 179 deduction and depreciation previously claimed for this asset"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].additions_to_basis_and_sales_expense_amt",
+  "data_keys": [
+   "business_asset_basis_adjustment_amt_1"
+  ],
+  "labels": [
+   "Cost of or other basis of improvements and sales expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].convention",
+  "data_keys": [
+   "business_asset_convention_1"
+  ],
+  "labels": [
+   "Depreciation convention"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].date_of_disposition",
+  "data_keys": [
+   "business_asset_date_of_disposition_1"
+  ],
+  "labels": [
+   "Date of sale"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].depreciable_life",
+  "data_keys": [
+   "business_asset_life1"
+  ],
+  "labels": [
+   "Depreciable life"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].depreciation_method",
+  "data_keys": [
+   "business_asset_method1"
+  ],
+  "labels": [
+   "Depreciation method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].sales_price_amt",
+  "data_keys": [
+   "business_asset_sales_amt_1"
+  ],
+  "labels": [
+   "Sales price"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].elected_section_179_amt",
+  "data_keys": [
+   "business_asset_section_179_amt_1"
+  ],
+  "labels": [
+   "Section 179 election amount (if any)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].business_use_percent",
+  "data_keys": [
+   "business_asset_use_percent_1"
+  ],
+  "labels": [
+   "Business use percent"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_category",
+  "data_keys": [
+   "business_category_for_qbi_purposes"
+  ],
+  "labels": [
+   "business_category_for_qbi_purposes"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Qualified Business Income (QBI)"
+  ],
+  "options": [
+   "qualified_trade_business",
+   "specified_service_trade_business",
+   "not_qbi"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.commissions_and_fees_amount",
+  "data_keys": [
+   "business_commissions_fees_exp"
+  ],
+  "labels": [
+   "Commissions and fees"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Marketing and sales expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.contract_labor_amount",
+  "data_keys": [
+   "business_contract_labor"
+  ],
+  "labels": [
+   "Contract labor"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Employee and contractor expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].identification.ein_employer_identification_number",
+  "data_keys": [
+   "business_ein"
+  ],
+  "labels": [
+   "Employer ID number (EIN)"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 1 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.employee_benefit_program_amount",
+  "data_keys": [
+   "business_employee_benefit_programs"
+  ],
+  "labels": [
+   "Employee benefit programs"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Employee and contractor expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.insurance_amount",
+  "data_keys": [
+   "business_expenses_insurance"
+  ],
+  "labels": [
+   "Insurance (other than health insurance)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.legal_and_professional_service_amount",
+  "data_keys": [
+   "business_expenses_legal_professional"
+  ],
+  "labels": [
+   "Legal and professional fees"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Professional and office expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.mortgage_interest_paid_banks_amount",
+  "data_keys": [
+   "business_expenses_mortgage_interest"
+  ],
+  "labels": [
+   "Mortgage interest (paid to banks, etc.)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Professional and office expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.office_expenses_amount",
+  "data_keys": [
+   "business_expenses_office_expense"
+  ],
+  "labels": [
+   "Office expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Professional and office expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.other_interest_expense_amount",
+  "data_keys": [
+   "business_expenses_other_interest"
+  ],
+  "labels": [
+   "Other business interest expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Professional and office expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.other_business_property_rent_amount",
+  "data_keys": [
+   "business_expenses_property_rental"
+  ],
+  "labels": [
+   "Other business property rental expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Property and equipment expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.machinery_and_equipment_rent_amount",
+  "data_keys": [
+   "business_expenses_rental_exp_vehicles_machinery_equipment"
+  ],
+  "labels": [
+   "Rental expense on vehicles, machinery, and equipment"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Property and equipment expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.repairs_and_maintenance_amount",
+  "data_keys": [
+   "business_expenses_repairs_maintenance"
+  ],
+  "labels": [
+   "Repairs and maintenance"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Property and equipment expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.supplies_expense_amount",
+  "data_keys": [
+   "business_expenses_supplies"
+  ],
+  "labels": [
+   "Everyday supplies"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Property and equipment expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].health_insurance.health_insurance_premiums_paid_amt",
+  "data_keys": [
+   "business_health_ins_premiums_amt"
+  ],
+  "labels": [
+   "Health insurance premiums"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_start",
+  "data_keys": [
+   "business_inventory_beginning_of_year"
+  ],
+  "labels": [
+   "Valuation of inventory, beginning of year"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_materials_supplies_amount",
+  "data_keys": [
+   "business_inventory_cost_materials_supplies"
+  ],
+  "labels": [
+   "Enter the cost of materials and supplies related to inventory"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_end",
+  "data_keys": [
+   "business_inventory_end_of_year"
+  ],
+  "labels": [
+   "Enter the cost of inventory remaining at the end of the year"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_labor_amount",
+  "data_keys": [
+   "business_inventory_labor_expense"
+  ],
+  "labels": [
+   "Enter the amount of labor expense related to inventory"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.other_cost_amount",
+  "data_keys": [
+   "business_inventory_other_costs"
+  ],
+  "labels": [
+   "Enter the amount of other costs related to inventory"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.inventory_purchased_during_year",
+  "data_keys": [
+   "business_inventory_purchased_during_year"
+  ],
+  "labels": [
+   "Enter the amount of inventory purchased during the year (do not include the cost of items withdrawn for personal use)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.meals.other_meals_expense_amount",
+  "data_keys": [
+   "business_meals_at_50percent"
+  ],
+  "labels": [
+   "Deductible business meals"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].name",
+  "data_keys": [
+   "business_name"
+  ],
+  "labels": [
+   "Business name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 1 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.other_income_info.amount",
+  "data_keys": [
+   "business_other_income"
+  ],
+  "labels": [
+   "Other income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - step 1 of 2"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_income_amount",
+  "data_keys": [
+   "business_qbi_amount"
+  ],
+  "labels": [
+   "Enter the total QBI income for this business"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Qualified Business Income (QBI)"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.returns_and_allowances_amount",
+  "data_keys": [
+   "business_returns_allowances"
+  ],
+  "labels": [
+   "Enter the total returns and allowances for this activity"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.taxes_licenses_amount",
+  "data_keys": [
+   "business_taxes_licenses"
+  ],
+  "labels": [
+   "Taxes and licenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.parking_tolls_and_fees_amount",
+  "data_keys": [
+   "business_tolls_fees_expense_1"
+  ],
+  "labels": [
+   "Enter the amount you spent on tolls and parking fees for this vehicle"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.total_statutory_wages_amt",
+  "data_keys": [
+   "business_total_statutory_wages_amt"
+  ],
+  "labels": [
+   "Wages for this business reported on W-2s"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - step 1 of 2"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.travel_amount",
+  "data_keys": [
+   "business_travel"
+  ],
+  "labels": [
+   "Travel expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "business_upload_1099_misc"
+  ],
+  "labels": [
+   "1099-MISC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "business_upload_1099_nec"
+  ],
+  "labels": [
+   "1099-NEC"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "1099-MISC/NEC Upload"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].home_business.square_footage_used_for_business",
+  "data_keys": [
+   "business_use_of_home_business_use_size"
+  ],
+  "labels": [
+   "Size of the business area"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Use of Home"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].home_business.square_footage_of_home",
+  "data_keys": [
+   "business_use_of_home_total_home_size"
+  ],
+  "labels": [
+   "Total size of your home"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Use of Home"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.utilities_amount",
+  "data_keys": [
+   "business_utilities_exp"
+  ],
+  "labels": [
+   "Utilities"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.make",
+  "data_keys": [
+   "business_vehicle_actual-exp_make"
+  ],
+  "labels": [
+   "Make"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.model",
+  "data_keys": [
+   "business_vehicle_actual-exp_model"
+  ],
+  "labels": [
+   "Model"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].other_actual_expenses_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_actual_expenses_paid"
+  ],
+  "labels": [
+   "Other actual expenses paid in ${TAX_YEAR}$)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use_percent",
+  "data_keys": [
+   "business_vehicle_actual_exp_business_use_percent"
+  ],
+  "labels": [
+   "Business use percent"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].date_placed_in_service",
+  "data_keys": [
+   "business_vehicle_actual_exp_date_placed_in_svc"
+  ],
+  "labels": [
+   "When did you start using this vehicle for this business?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].depreciation_method",
+  "data_keys": [
+   "business_vehicle_actual_exp_depr_method"
+  ],
+  "labels": [
+   "Depreciation method"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].depreciable_life",
+  "data_keys": [
+   "business_vehicle_actual_exp_depreciable_life"
+  ],
+  "labels": [
+   "Depreciable life"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].convention",
+  "data_keys": [
+   "business_vehicle_actual_exp_depreciation_convention"
+  ],
+  "labels": [
+   "Depreciation convention"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].date_of_disposition",
+  "data_keys": [
+   "business_vehicle_actual_exp_disposition_dt"
+  ],
+  "labels": [
+   "Date sold"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].auto_loan_interest_paid_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_loan_int"
+  ],
+  "labels": [
+   "Loan interest paid for this vehicle in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].personal_property_taxes_paid_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_personal_property_taxes_paid"
+  ],
+  "labels": [
+   "Personal property taxes paid for this vehicle in ${TAX_YEAR}$)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_sales_expenses"
+  ],
+  "labels": [
+   "Sales expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].sales_price_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_sales_price"
+  ],
+  "labels": [
+   "Sale price"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].accumulated_depreciation_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_section_179_claimed_prioryears"
+  ],
+  "labels": [
+   "Enter the total amount of Section 179 deduction and accumulated depreciation claimed for this vehicle in prior years"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].elected_section_179_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_section_179_deduction"
+  ],
+  "labels": [
+   "${TAX_YEAR}$ Section 179 deduction (if any)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.parking_tolls_and_fees_amount",
+  "data_keys": [
+   "business_vehicle_actual_exp_tolls_parking_fees"
+  ],
+  "labels": [
+   "Enter the amount you spent on tolls and parking fees for this vehicle"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].cost_of_asset_amt",
+  "data_keys": [
+   "business_vehicle_actual_exp_vehicle_cost"
+  ],
+  "labels": [
+   "Vehicle cost"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person",
+  "data_keys": [
+   "business_vehicle_actual_exp_vehicle_used_employee_5_owner_related"
+  ],
+  "labels": [
+   "Was this vehicle used by an employee that is more than a 5% owner or that is related to you?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.year",
+  "data_keys": [
+   "business_vehicle_actual_exp_year"
+  ],
+  "labels": [
+   "Year"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.make",
+  "data_keys": [
+   "business_vehicle_basic_info_make_1"
+  ],
+  "labels": [
+   "Make"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.model",
+  "data_keys": [
+   "business_vehicle_basic_info_model_1"
+  ],
+  "labels": [
+   "Model"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year",
+  "data_keys": [
+   "business_vehicle_basic_info_year_1"
+  ],
+  "labels": [
+   "Year"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_business",
+  "data_keys": [
+   "business_vehicle_business_miles"
+  ],
+  "labels": [
+   "For business use?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting",
+  "data_keys": [
+   "business_vehicle_commuting_miles_1"
+  ],
+  "labels": [
+   "For commuting?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].date_placed_in_service",
+  "data_keys": [
+   "business_vehicle_date_placed_in_service_1"
+  ],
+  "labels": [
+   "When did you start using this vehicle for this business?"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_evidence_to_support_mileage_deduction_exists",
+  "data_keys": [
+   "business_vehicle_mileage_records_1"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [
+   "yes_written",
+   "yes_no_evidence",
+   "no"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_written_evidence_mileage_deduction",
+  "data_keys": [
+   "business_vehicle_mileage_records_1"
+  ],
+  "labels": [
+   "Do you have any records that document the mileage driven for this business?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [
+   "yes_written",
+   "yes_no_evidence",
+   "no"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_other",
+  "data_keys": [
+   "business_vehicle_other_miles"
+  ],
+  "labels": [
+   "For personal and other use?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.wages_amount",
+  "data_keys": [
+   "business_wages_paid_to_employees"
+  ],
+  "labels": [
+   "Wages"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Employee and contractor expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].address.city",
+  "data_keys": [
+   "city1"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].date_placed_in_service",
+  "data_keys": [
+   "date_placed_service"
+  ],
+  "labels": [
+   "Date placed in service"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].cost_of_asset_amt",
+  "data_keys": [
+   "depreciable_new_asset_basis"
+  ],
+  "labels": [
+   "Cost of asset"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].description",
+  "data_keys": [
+   "depreciable_new_asset_description"
+  ],
+  "labels": [
+   "Asset description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].amount",
+  "data_keys": [
+   "expense_amount"
+  ],
+  "labels": [
+   "Other expense amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Other expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].description",
+  "data_keys": [
+   "expense_description"
+  ],
+  "labels": [
+   "Other expense description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Other expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].business_code_number",
+  "data_keys": [
+   "gigwork_biz_code",
+   "principal_business_or_profession_code"
+  ],
+  "labels": [
+   "What type of work is it?",
+   "What type of business is it?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 1 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].business_description.business_activity",
+  "data_keys": [
+   "gigwork_description",
+   "principal_business_or_profession_description"
+  ],
+  "labels": [
+   "Briefly describe what you do",
+   "Business description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 1 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_depreciable_assets",
+  "data_keys": [
+   "gigwork_has_assets",
+   "schedc_business_activities_choice"
+  ],
+  "labels": [
+   "Do you have assets you use for this business that you need to depreciate or write off?",
+   "schedc_business_activities_choice"
+  ],
+  "question_types": [
+   "MULTI_CHOICE",
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3",
+   "[ARCHIVE] Pro Vehicle and Asset Questions"
+  ],
+  "options": [
+   "pro_is_business_vehicles",
+   "pro_is_business_depreciable_assets"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_vehicles",
+  "data_keys": [
+   "gigwork_has_vehicle",
+   "schedc_business_activities_choice"
+  ],
+  "labels": [
+   "Did you use a car or other vehicle for this business during ${TAX_YEAR}$?",
+   "schedc_business_activities_choice"
+  ],
+  "question_types": [
+   "MULTI_CHOICE",
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3",
+   "[ARCHIVE] Pro Vehicle and Asset Questions"
+  ],
+  "options": [
+   "pro_is_business_vehicles",
+   "pro_is_business_depreciable_assets"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_schedule_c_filed_last_year",
+  "data_keys": [
+   "gigworker_started_work_in_cty",
+   "started_business_during_taxyear"
+  ],
+  "labels": [
+   "Did you start this work in ${TAX_YEAR}$?",
+   "Did you start or acquire this business during ${profile.flow.embeddings.current_tax_year}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].is_listed_property",
+  "data_keys": [
+   "is_business_asset_listed_property_1"
+  ],
+  "labels": [
+   "Is this asset considered listed property?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Depreciable Assets Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099_issuance_info.is_f1099_filed",
+  "data_keys": [
+   "is_business_filing_1099"
+  ],
+  "labels": [
+   "Did you (or will you) file these 1099 Form(s)?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_other_business_expenses",
+  "data_keys": [
+   "is_business_other_expenses"
+  ],
+  "labels": [
+   "Does this business have any other expenses?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Other expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].f1099_issuance_info.is_f1099_required",
+  "data_keys": [
+   "is_business_required_file_1099_1"
+  ],
+  "labels": [
+   "Did this business make any payments in ${profile.flow.embeddings.current_tax_year}$ that would require it to issue 1099 Form(s)?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].home_business.is_home_business",
+  "data_keys": [
+   "is_business_use_of_home"
+  ],
+  "labels": [
+   "is_business_use_of_home"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Use of Home"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_business_vehicle_available_for_personal_use",
+  "data_keys": [
+   "is_business_vehicle_available_for_personal_use_1"
+  ],
+  "labels": [
+   "Was your vehicle available for personal use during off-duty hours?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_maintains_written_policy_all_vehicles",
+  "data_keys": [
+   "is_maintains_written_policy_all_vehicles"
+  ],
+  "labels": [
+   "Do you have a written policy that prohibits all personal use of vehicles, including commuting?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_maintains_written_policy_prohibits_personal_use",
+  "data_keys": [
+   "is_maintains_written_policy_prohibits_personal_use"
+  ],
+  "labels": [
+   "Do you have a written policy that prohibits personal use of vehicles, except for commuting?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_meets_demonstration_requirements",
+  "data_keys": [
+   "is_meets_demonstration_requirements"
+  ],
+  "labels": [
+   "Do you meet the requirements for qualified automobile demonstration use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_more_than_five_vehicles",
+  "data_keys": [
+   "is_more_than_five_vehicles"
+  ],
+  "labels": [
+   "Do you provide more than five vehicles to employees, collect information from them about vehicle use, and keep the information you receive?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.is_another_vehicle_available_for_personal_use",
+  "data_keys": [
+   "is_other_vehicle_available_personal_use_1"
+  ],
+  "labels": [
+   "Do you have another vehicle available for personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.is_treats_all_use_by_employees_as_personal_use",
+  "data_keys": [
+   "is_treats_all_use_by_employees_as_personal_use"
+  ],
+  "labels": [
+   "Do you treat all vehicle use for this business as personal use?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Vehicle Policies"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_work_and_home_same_address",
+  "data_keys": [
+   "is_work_and_home_same_address"
+  ],
+  "labels": [
+   "is_work_and_home_same_address"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation_carryover_disallowed_deduction_prior_year",
+  "data_keys": [
+   "prior_year_section179_carryover"
+  ],
+  "labels": [
+   "Enter any amount from line 13 of your ${profile.flow.embeddings.previous_tax_year}$ Form 4562 for this business."
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Prior year depreciation info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].is_material_participation",
+  "data_keys": [
+   "pro_sched_c_materially_participated"
+  ],
+  "labels": [
+   "Did you materially participate in the operation of this business during ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].business_owner_or_signer._id",
+  "data_keys": [
+   "proprietor_name"
+  ],
+  "labels": [
+   "Whose business is it?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 1 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].qualified_overtime_amt",
+  "data_keys": [
+   "schc_qualified_overtime_amt"
+  ],
+  "labels": [
+   "Enter the qualified overtime for this business reported to you on Form 1099-NEC (box 1) or Form 1099-MISC (box 3) that are eligible for the No Tax on Overtime deduction"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Tips and OT"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].qualified_tips_amt",
+  "data_keys": [
+   "schc_qualified_tips_amt"
+  ],
+  "labels": [
+   "Enter qualified tips for this business reported to you on Form 1099-NEC (box 1), Form 1099-MISC (box 3), or Form 1099-K (box 1a) that are eligible for the No Tax on Tips deduction"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Tips and OT"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].business_setup",
+  "data_keys": [
+   "schedc_biz_setup"
+  ],
+  "labels": [
+   "schedc_biz_setup"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Setup"
+  ],
+  "options": [
+   "GIG_WORKER",
+   "BUSINESS"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].health_insurance.sep_simple_contributions_amt",
+  "data_keys": [
+   "sep_simple_biz_amt2"
+  ],
+  "labels": [
+   "Retirement expense"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Operational expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].address.state",
+  "data_keys": [
+   "state2"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].address.address_line_1",
+  "data_keys": [
+   "streetaddress1"
+  ],
+  "labels": [
+   "Street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.total_gross_receipts_amount",
+  "data_keys": [
+   "total_business_gross_receipts",
+   "total_business_gross_receipts_with_forms"
+  ],
+  "labels": [
+   "Gross receipts",
+   "Gross receipts"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - step 1 of 2"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.inventory_valuation_method",
+  "data_keys": [
+   "valuation_method_closing_inventory"
+  ],
+  "labels": [
+   "Select the method used to value closing inventory"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Income - inventory"
+  ],
+  "options": [
+   "cost",
+   "lower_cost_market"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.schedule_c_businesses[*].address.zip_code",
+  "data_keys": [
+   "zip2"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Business"
+  ],
+  "screens": [
+   "Business Basic Info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "federal"
+ }
+]

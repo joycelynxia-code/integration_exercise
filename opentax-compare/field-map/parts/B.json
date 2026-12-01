@@ -1,0 +1,1813 @@
+[
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].taxable_grants",
+  "data_keys": [
+   "1099g_taxable_grants_scholarships"
+  ],
+  "label": "6: Taxable grants and scholarships",
+  "status": "mappable_derived",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_6_taxable_grants",
+  "transform": "whole dollars; set box_6_schedule1_nonbusiness_reviewed=true",
+  "note": "Box 6 needs payer, recipient_tin, source_document_reference."
+ },
+ {
+  "path": "profile.primary.other_income.is_1099misc_nec",
+  "data_keys": [
+   "1099s_other_income"
+  ],
+  "label": "1099s_other_income",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.other_income.cancellation_of_debt.discharge_type",
+  "data_keys": [
+   "982_reason_code_primary"
+  ],
+  "label": "If your canceled debt isn’t taxable, choose the reason below",
+  "status": "mappable_derived",
+  "opentax_node": "f1099c",
+  "opentax_field": "exclusion_type",
+  "transform": "CHAPTER_11→bankruptcy, INSOLVENT→insolvency; set routing=\"excluded\"",
+  "note": "April multi-choice vs single enum; insolvency needs insolvency_amount (not collected)."
+ },
+ {
+  "path": "profile.spouse.other_income.cancellation_of_debt.discharge_type",
+  "data_keys": [
+   "982_reason_code_spouse"
+  ],
+  "label": "If your spouse's canceled debt isn’t taxable, choose the reason below",
+  "status": "mappable_derived",
+  "opentax_node": "f1099c",
+  "opentax_field": "exclusion_type",
+  "transform": "CHAPTER_11→bankruptcy, INSOLVENT→insolvency; set routing=\"excluded\"",
+  "note": "April multi-choice vs single enum; insolvency needs insolvency_amount (not collected)."
+ },
+ {
+  "path": "profile.primary.alimony_income.alimony_income_items[*].alimony_received",
+  "data_keys": [
+   "alimony_income_item_alimony_received"
+  ],
+  "label": "Enter the amount of taxable alimony payments received",
+  "status": "partial",
+  "opentax_node": "alimony_received",
+  "opentax_field": "amount",
+  "transform": null,
+  "note": "Also requires agreement_reference (synthesize) and post_2018_modification_excludes_alimony, which April does not ask."
+ },
+ {
+  "path": "profile.spouse.alimony_income.alimony_income_items[*].alimony_received",
+  "data_keys": [
+   "alimony_income_item_alimony_received"
+  ],
+  "label": "Enter the amount of taxable alimony payments received",
+  "status": "partial",
+  "opentax_node": "alimony_received",
+  "opentax_field": "amount",
+  "transform": null,
+  "note": "Also requires agreement_reference (synthesize) and post_2018_modification_excludes_alimony, which April does not ask."
+ },
+ {
+  "path": "profile.primary.alimony_income.alimony_income_items[*].divorce_date",
+  "data_keys": [
+   "alimony_income_item_divorce_date"
+  ],
+  "label": "What was the date of the original divorce or separation agreement?",
+  "status": "mappable",
+  "opentax_node": "alimony_received",
+  "opentax_field": "divorce_agreement_date",
+  "transform": "YYYY-MM-DD",
+  "note": null
+ },
+ {
+  "path": "profile.spouse.alimony_income.alimony_income_items[*].divorce_date",
+  "data_keys": [
+   "alimony_income_item_divorce_date"
+  ],
+  "label": "What was the date of the original divorce or separation agreement?",
+  "status": "mappable",
+  "opentax_node": "alimony_received",
+  "opentax_field": "divorce_agreement_date",
+  "transform": "YYYY-MM-DD",
+  "note": null
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "data_keys": [
+   "alimony_paid"
+  ],
+  "label": "Amount of alimony paid during ${TAX_YEAR}$",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax has no alimony-paid (Sch 1 line 19a) input."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].alimony_paid",
+  "data_keys": [
+   "alimony_paid"
+  ],
+  "label": "Amount of alimony paid during ${TAX_YEAR}$",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax has no alimony-paid (Sch 1 line 19a) input."
+ },
+ {
+  "path": "profile.primary.alimony_payments.payor._id",
+  "data_keys": [
+   "alimony_payor"
+  ],
+  "label": "Who paid the alimony?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction unsupported in OpenTax."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.payor._id",
+  "data_keys": [
+   "alimony_payor"
+  ],
+  "label": "Who paid the alimony?",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction unsupported in OpenTax."
+ },
+ {
+  "path": "profile.primary.alimony_income.is_alimony_income",
+  "data_keys": [
+   "alimony_recipient"
+  ],
+  "label": "Who received the alimony?",
+  "status": "mappable_derived",
+  "opentax_node": "alimony_received",
+  "opentax_field": "recipient_ssn",
+  "transform": "chosen person → synthetic SSN",
+  "note": null
+ },
+ {
+  "path": "profile.spouse.alimony_income.is_alimony_income",
+  "data_keys": [
+   "alimony_recipient"
+  ],
+  "label": "Who received the alimony?",
+  "status": "mappable_derived",
+  "opentax_node": "alimony_received",
+  "opentax_field": "recipient_ssn",
+  "transform": "chosen person → synthetic SSN",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "apartment_suite_number"
+  ],
+  "label": "Apartment or suite number",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099m has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.nonqualified_plans",
+  "data_keys": [
+   "box_11_nonqualified_plans1",
+   "box_11_nonqualified_plans_isolated"
+  ],
+  "label": "11: Nonqualified plans",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box11_nonqual_plans",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].amount",
+  "data_keys": [
+   "box_12_amount",
+   "box_12_amount_isolated"
+  ],
+  "label": "Amount",
+  "status": "mappable",
+  "opentax_node": "w2",
+  "opentax_field": "box12_entries[].amount",
+  "transform": null,
+  "note": "Not yet in mapper; pair with code."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box12_info[*].code",
+  "data_keys": [
+   "box_12_code",
+   "box_12_code_isolated"
+  ],
+  "label": "Code",
+  "status": "mappable",
+  "opentax_node": "w2",
+  "opentax_field": "box12_entries[].code",
+  "transform": "April code letter → same letter (A..Z, AA..HH, TP, TT)",
+  "note": "April options not exported; verify letters. Code G/D need extra review fields (code_g_*, excess_deferral_review)."
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_alimony_paid_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro",
+   "tax_events_deductions",
+   "tax_events_deductions2"
+  ],
+  "label": "credits_and_deductions_other_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle."
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].divorce_date",
+  "data_keys": [
+   "date_of_divorce"
+  ],
+  "label": "Date of original divorce or separation agreement",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction unsupported in OpenTax."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].divorce_date",
+  "data_keys": [
+   "date_of_divorce"
+  ],
+  "label": "Date of original divorce or separation agreement",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction unsupported in OpenTax."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "employer_apartment_suite_number2",
+   "employer_apartment_suite_number_isolated"
+  ],
+  "label": "Employer's Apt/Suite",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_address_line2",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "employer_city2",
+   "employer_city_isolated"
+  ],
+  "label": "Employer's city",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_address_city",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "employer_state2",
+   "employer_state_isolated"
+  ],
+  "label": "Employer's state",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_address_state",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "employer_street_address1",
+   "employer_street_address_isolated"
+  ],
+  "label": "Employer's street address",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_address_line1",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "employer_zip_code",
+   "employer_zip_code_isolated"
+  ],
+  "label": "Employer's ZIP Code",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_address_zip",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099g_fit_withheld_primary"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_4_federal_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099g_fit_withheld_spouse"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_4_federal_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099g_issuer_name_primary"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099g_issuer_name_spouse"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099g_issuer_tin_primary"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits",
+  "note": null
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099g_issuer_tin_spouse"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits",
+  "note": null
+ },
+ {
+  "path": "profile.primary.government_payments.is_f1099g",
+  "data_keys": [
+   "f1099g_recipient_choice"
+  ],
+  "label": "f1099g_recipient_choice",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Owner/gate flag; owner implied by primary/spouse path → recipient_tin."
+ },
+ {
+  "path": "profile.spouse.government_payments.is_f1099g",
+  "data_keys": [
+   "f1099g_recipient_choice"
+  ],
+  "label": "f1099g_recipient_choice",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Owner/gate flag; owner implied by primary/spouse path → recipient_tin."
+ },
+ {
+  "path": "profile.primary.government_payments.f1099g_forms[*].unemployment_compensation",
+  "data_keys": [
+   "f1099g_unemployment_compensation_primary"
+  ],
+  "label": "1: Unemployment compensation",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_1_unemployment",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].unemployment_compensation",
+  "data_keys": [
+   "f1099g_unemployment_compensation_spouse"
+  ],
+  "label": "1: Unemployment compensation",
+  "status": "mappable",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_1_unemployment",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099misc_owner_otherincome"
+  ],
+  "label": "Owner",
+  "status": "mappable_derived",
+  "opentax_node": "f1099m",
+  "opentax_field": "recipient_tin",
+  "transform": "_id → taxpayer/spouse → synthetic SSN",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_type",
+  "data_keys": [
+   "f1099misc_owner_otherincome"
+  ],
+  "label": "Owner",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document type label."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099misc_payer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_name",
+  "transform": "truncate to 40 chars",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].section_409a_deferral_amt",
+  "data_keys": [
+   "f1099msc_box_12_section_409a_deferrals"
+  ],
+  "label": "Box 12: Section 409A deferrals",
+  "status": "mappable",
+  "opentax_node": "f1099m",
+  "opentax_field": "box12_section_409a_deferrals",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].nonqualified_deferred_comp_amt",
+  "data_keys": [
+   "f1099msc_box_15_nonqualified_deferred_compensation"
+  ],
+  "label": "Box 15: Nonqualified deferred compensation",
+  "status": "partial",
+  "opentax_node": "f1099m",
+  "opentax_field": "box15_nqdc",
+  "transform": null,
+  "note": "OpenTax requires box15_409a_review (409A interest workpaper) and source_document_reference."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].manual_entry.amount",
+  "data_keys": [
+   "f1099msc_box_3_income"
+  ],
+  "label": "Box 3: Other income",
+  "status": "mappable_derived",
+  "opentax_node": "f1099m",
+  "opentax_field": "box3_other_income",
+  "transform": "set box3_other_income_routing=\"other_income\" (+ description)",
+  "note": "OpenTax requires box3 routing and, for other_income, a payment description; April collects neither."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099msc_box_4_federal_income_tax_withheld"
+  ],
+  "label": "Box 4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099m",
+  "opentax_field": "box4_federal_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].substitute_payments_in_lieu_of_div_int_amt",
+  "data_keys": [
+   "f1099msc_box_5_fishing_boat_proceeds"
+  ],
+  "label": "Box 8: Substitute payments in lieu of dividends or interest",
+  "status": "mappable",
+  "opentax_node": "f1099m",
+  "opentax_field": "box8_substitute_payments",
+  "transform": null,
+  "note": "April data_key says fishing boat (box5) but label/path is box 8; trust path."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099msc_payer_city"
+  ],
+  "label": "City",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099m has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099msc_payer_payer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099m",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits or XX-XXXXXXX",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099msc_payer_state"
+  ],
+  "label": "State",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099m has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099msc_payer_zip_code"
+  ],
+  "label": "ZIP code",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099m has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].nonemployee_compensation_amt",
+  "data_keys": [
+   "f1099nec_box_1_nonemployee_comp"
+  ],
+  "label": "Box 1: Nonemployee compensation",
+  "status": "partial",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box1_nec",
+  "transform": null,
+  "note": "OpenTax requires for_routing (schedule_c needs business ref; 8j needs activity description). Standalone NEC has no route in April."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].excess_golden_parachute_pmt_amt",
+  "data_keys": [
+   "f1099nec_excess_golden_parachute"
+  ],
+  "label": "Box 3: Excess golden parachute payments",
+  "status": "mappable",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box3_golden_parachute",
+  "transform": null,
+  "note": "Must be ≤ box1."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099nec_federal_income_tax_withheld"
+  ],
+  "label": "Box 4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "f1099nec",
+  "opentax_field": "box4_federal_withheld",
+  "transform": null,
+  "note": "Requires recipient_ssn."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099nec_owner_otherincome"
+  ],
+  "label": "Owner",
+  "status": "mappable_derived",
+  "opentax_node": "f1099nec",
+  "opentax_field": "recipient_ssn",
+  "transform": "_id → taxpayer/spouse → synthetic SSN",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_type",
+  "data_keys": [
+   "f1099nec_owner_otherincome"
+  ],
+  "label": "Owner",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Document type label."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.apt_number",
+  "data_keys": [
+   "f1099nec_payer_apartment_suite_number"
+  ],
+  "label": "Apartment or suite number",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099nec has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099nec_payer_city"
+  ],
+  "label": "City",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099nec has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099nec_payer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "f1099nec",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099nec_payer_state"
+  ],
+  "label": "State",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099nec has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "f1099nec_payer_street_address"
+  ],
+  "label": "Payer's street address",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099nec has no payer address fields."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099nec_payer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "f1099nec",
+  "opentax_field": "payer_tin",
+  "transform": "9 digits",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099nec_zip_code"
+  ],
+  "label": "ZIP code",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099nec has no payer address fields."
+ },
+ {
+  "path": "profile.primary.deductions.gambling_losses_amt",
+  "data_keys": [
+   "gambling_losses_amt"
+  ],
+  "label": "Total gambling losses recognized in ${TAX_YEAR}$",
+  "status": "mappable_derived",
+  "opentax_node": "schedule_a",
+  "opentax_field": "line_16_other_deductions",
+  "transform": "add to other itemized deductions, capped at gambling winnings",
+  "note": "No dedicated gambling-loss field; OpenTax cap not enforced here."
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_other_income_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "label": "income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle."
+ },
+ {
+  "path": "profile.spouse.jobs.non_fica_tips_amt",
+  "data_keys": [
+   "non_fica_tips_amt_sp"
+  ],
+  "label": "Incidental cash tips your spouse received but didn't report to their employer because they were less than $20/month",
+  "status": "partial",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].below_20_tip_months[].tips_received",
+  "transform": null,
+  "note": "OpenTax needs per-employer, per-month detail; April collects a yearly total."
+ },
+ {
+  "path": "profile.primary.jobs.non_fica_tips_amt",
+  "data_keys": [
+   "non_fica_tips_amt_tp"
+  ],
+  "label": "Incidental cash tips you received but didn't report to your employer because they were less than $20/month",
+  "status": "partial",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].below_20_tip_months[].tips_received",
+  "transform": null,
+  "note": "OpenTax needs per-employer, per-month detail; April collects a yearly total."
+ },
+ {
+  "path": "profile.primary.other_income.digital_assets_ordinary_income_amt",
+  "data_keys": [
+   "ordinary_digital_asset_income"
+  ],
+  "label": "Digital asset income not reported anywhere else",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Only general.digital_assets yes/no exists; no ordinary digital-asset income amount. Mapper fails if non-empty."
+ },
+ {
+  "path": "profile.spouse.other_income.digital_assets_ordinary_income_amt",
+  "data_keys": [
+   "ordinary_digital_asset_income_sp"
+  ],
+  "label": "Your spouse's digital asset income not reported anywhere else",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Only general.digital_assets yes/no exists; no ordinary digital-asset income amount. Mapper fails if non-empty."
+ },
+ {
+  "path": "profile.primary.other_income.cancellation_of_debt.income",
+  "data_keys": [
+   "other_income_debt_cancellation_primary"
+  ],
+  "label": "Cancellation of debt",
+  "status": "partial",
+  "opentax_node": "f1099c",
+  "opentax_field": "box2_cod_amount",
+  "transform": null,
+  "note": "f1099c requires creditor_name; April collects only an amount, not a 1099-C."
+ },
+ {
+  "path": "profile.spouse.other_income.cancellation_of_debt.income",
+  "data_keys": [
+   "other_income_debt_cancellation_spouse"
+  ],
+  "label": "Spouse's cancellation of debt",
+  "status": "partial",
+  "opentax_node": "f1099c",
+  "opentax_field": "box2_cod_amount",
+  "transform": null,
+  "note": "f1099c requires creditor_name; April collects only an amount, not a 1099-C."
+ },
+ {
+  "path": "profile.primary.other_income.gambling_income.income",
+  "data_keys": [
+   "other_income_gambling_income_primary"
+  ],
+  "label": "Gambling winnings (not included on a W-2G)",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No non-W-2G gambling input; w2g needs payer EIN/source doc for positive winnings."
+ },
+ {
+  "path": "profile.spouse.other_income.gambling_income.income",
+  "data_keys": [
+   "other_income_gambling_income_spouse"
+  ],
+  "label": "Spouse's gambling winnings (not included on a W-2G)",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No non-W-2G gambling input; w2g needs payer EIN/source doc for positive winnings."
+ },
+ {
+  "path": "profile.primary.other_income.hobby_income.income",
+  "data_keys": [
+   "other_income_hobby_primary"
+  ],
+  "label": "Hobby income",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Sch 1 line 8j input without a 1099-NEC/MISC document."
+ },
+ {
+  "path": "profile.spouse.other_income.hobby_income.income",
+  "data_keys": [
+   "other_income_hobby_spouse"
+  ],
+  "label": "Spouse's hobby income",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Sch 1 line 8j input without a 1099-NEC/MISC document."
+ },
+ {
+  "path": "profile.primary.other_income.jury_duty_pay.income",
+  "data_keys": [
+   "other_income_jury_duty_primary"
+  ],
+  "label": "Jury duty pay",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Sch 1 line 8h jury-duty input."
+ },
+ {
+  "path": "profile.spouse.other_income.jury_duty_pay.income",
+  "data_keys": [
+   "other_income_jury_duty_spouse"
+  ],
+  "label": "Spouse's jury duty pay",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No Sch 1 line 8h jury-duty input."
+ },
+ {
+  "path": "profile.primary.other_income.prize_income.income",
+  "data_keys": [
+   "other_income_prize_primary"
+  ],
+  "label": "Prizes & awards",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Prizes only via f1099m box3 routing prizes_awards; no standalone input."
+ },
+ {
+  "path": "profile.spouse.other_income.prize_income.income",
+  "data_keys": [
+   "other_income_prize_spouse"
+  ],
+  "label": "Spouse's prizes & awards",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Prizes only via f1099m box3 routing prizes_awards; no standalone input."
+ },
+ {
+  "path": "profile.primary.debt_cancellation_income.is_f1099c",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.gambling_income.is_w2g",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.life_events.income_generated.is_gambling_income",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle."
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_alimony_received_selected",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle."
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_unemployment_selected",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI section toggle."
+ },
+ {
+  "path": "profile.primary.other_income.hobby_income.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.other_income.jury_duty_pay.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.other_income.prize_income.is_existing",
+  "data_keys": [
+   "other_income_types_pro",
+   "tax_events_income_types_less_common"
+  ],
+  "label": "other_income_types_pro",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "other_upload_1099_misc"
+  ],
+  "label": "1099-MISC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099nec_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "other_upload_1099_nec"
+  ],
+  "label": "1099-NEC",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.f1099misc_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "payer_street_address"
+  ],
+  "label": "Payer's street address",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "OpenTax f1099m has no payer address fields."
+ },
+ {
+  "path": "profile.primary.government_payments.prior_year_taxable_refund_amt",
+  "data_keys": [
+   "prior_year_taxable_refund_amt"
+  ],
+  "label": "Enter your ${TAX_YEAR-1}$ taxable state refund amount",
+  "status": "partial",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_2_taxable_recovery_verified_amount",
+  "transform": "set box_2_state_refund ≥ amount, prior_year_itemized=true",
+  "note": "OpenTax needs gross box 2 refund and workpaper ref; April collects taxable portion only."
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "data_keys": [
+   "recipient_first_name"
+  ],
+  "label": "Recipient's first name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient) unsupported."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.first_name",
+  "data_keys": [
+   "recipient_first_name"
+  ],
+  "label": "Recipient's first name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient) unsupported."
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "data_keys": [
+   "recipient_last_name"
+  ],
+  "label": "Recipient's last name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient) unsupported."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.last_name",
+  "data_keys": [
+   "recipient_last_name"
+  ],
+  "label": "Recipient's last name",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient) unsupported."
+ },
+ {
+  "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "data_keys": [
+   "recipient_ssn"
+  ],
+  "label": "Recipient's SSN",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient SSN) unsupported; real SSN would be synthesized anyway."
+ },
+ {
+  "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.ssn_social_security_number",
+  "data_keys": [
+   "recipient_ssn"
+  ],
+  "label": "Recipient's SSN",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Alimony-paid deduction (19b recipient SSN) unsupported; real SSN would be synthesized anyway."
+ },
+ {
+  "path": "profile.form_staging_data.jobs",
+  "data_keys": [
+   "returning_worked_at_job"
+  ],
+  "label": "returning_worked_at_job",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Returning-user \"worked at job again\" gate; list itself."
+ },
+ {
+  "path": "profile.spouse.other_income.nontaxable_medical_caregiver_amt",
+  "data_keys": [
+   "sp_nontaxable_medical_caregiver_amt"
+  ],
+  "label": "Nontaxable Medicaid care payments your spouse received",
+  "status": "partial",
+  "opentax_node": "f8812",
+  "opentax_field": "earned_income_worksheet.excluded_medicaid_waiver_payments",
+  "transform": null,
+  "note": "Only ACTC earned-income worksheet; no EIC election or income exclusion input."
+ },
+ {
+  "path": "profile.spouse.government_payments.f1099g_forms[*].taxable_grants",
+  "data_keys": [
+   "spouse_1099g_taxable_grants"
+  ],
+  "label": "6: Taxable grants and scholarships",
+  "status": "mappable_derived",
+  "opentax_node": "f1099g",
+  "opentax_field": "box_6_taxable_grants",
+  "transform": "whole dollars; set box_6_schedule1_nonbusiness_reviewed=true",
+  "note": "Box 6 needs payer, recipient_tin, source_document_reference."
+ },
+ {
+  "path": "profile.primary.other_income.espp_income_amt",
+  "data_keys": [
+   "stock_options"
+  ],
+  "label": "Your income or loss from exercising and holding stock options",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No stock-option/ESPP ordinary income input. Mapper fails if non-empty."
+ },
+ {
+  "path": "profile.spouse.other_income.espp_income_amt",
+  "data_keys": [
+   "stock_options_sp"
+  ],
+  "label": "Your spouse's income or loss from exercising and holding stock options",
+  "status": "no_opentax_equivalent",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "No stock-option/ESPP ordinary income input. Mapper fails if non-empty."
+ },
+ {
+  "path": "profile.primary.other_income.is_medicaid_waiver_payments",
+  "data_keys": [
+   "tax_events_income_types_less_common"
+  ],
+  "label": "tax_events_income_types_less_common",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "UI gate."
+ },
+ {
+  "path": "profile.primary.other_income.nontaxable_medical_caregiver_amt",
+  "data_keys": [
+   "tp_nontaxable_medical_caregiver_amt"
+  ],
+  "label": "Nontaxable Medicaid care payments you received",
+  "status": "partial",
+  "opentax_node": "f8812",
+  "opentax_field": "earned_income_worksheet.excluded_medicaid_waiver_payments",
+  "transform": null,
+  "note": "Only ACTC earned-income worksheet; no EIC election or income exclusion input."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.unreported_tips_amt",
+  "data_keys": [
+   "unreported_tips_amt"
+  ],
+  "label": "Unreported tips received at this job that weren't reported to ${profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.name}$",
+  "status": "mappable_derived",
+  "opentax_node": "form4137",
+  "opentax_field": "forms[].employers[].tips_received",
+  "transform": "per job: tips_received=amount, tips_reported=0; recipient from W-2 owner; name/ein from W-2",
+  "note": "Form 4137 SS/Medicare on unreported tips; also wages line 1c."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_w_2_form"
+  ],
+  "label": "Upload W-2 form",
+  "status": "not_a_tax_input",
+  "opentax_node": null,
+  "opentax_field": null,
+  "transform": null,
+  "note": "Upload/OCR metadata."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box14_info[*].amount",
+  "data_keys": [
+   "w2_box_14_amount_1",
+   "w2_box_14_amount_isolated"
+  ],
+  "label": "Box 14 Amount",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box14_entries[].amount",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.box14_info[*].description",
+  "data_keys": [
+   "w2_box_14_code_1",
+   "w2_box_14_code_isolated"
+  ],
+  "label": "Box 14 Description",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box14_entries[].description",
+  "transform": "also derives is_state_sdi_pfml via SDI/PFML/FLI/TDI regex",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.allocated_tips",
+  "data_keys": [
+   "w2_info_allocated_tips1",
+   "w2_info_allocated_tips_isolated"
+  ],
+  "label": "8: Allocated tips",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box8_allocated_tips",
+  "transform": null,
+  "note": "OpenTax routes to Form 4137; may need tipped occupation code"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.dependent_care_benefits",
+  "data_keys": [
+   "w2_info_dependent_care_benefits1",
+   "w2_info_dependent_care_benefits_isolated"
+  ],
+  "label": "10: Dependent care benefits",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box10_dep_care",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "w2_info_employer_name1",
+   "w2_info_employer_name_isolated"
+  ],
+  "label": "Employer's name",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "w2_info_employer_tin1",
+   "w2_info_employer_tin_isolated"
+  ],
+  "label": "Employer identification number (EIN)",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employer_ein",
+  "transform": "digits only",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.fit_withheld",
+  "data_keys": [
+   "w2_info_fit1",
+   "w2_info_fit_withheld_isolated"
+  ],
+  "label": "2: Federal income tax withheld",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box2_fed_withheld",
+  "transform": null,
+  "note": "null sent as 0 with warning"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_statutory_employee",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "label": "w2_info_line13_info1",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box13_statutory_employee",
+  "transform": null,
+  "note": "Also links schedule_c_business_reference"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_third_party_sick_pay",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "label": "w2_info_line13_info1",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box13_third_party_sick",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.medicare_tax_withheld",
+  "data_keys": [
+   "w2_info_medicare_tax_withheld1",
+   "w2_info_medicare_tax_withheld_isolated"
+  ],
+  "label": "6: Medicare tax withheld",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box6_medicare_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.medicare_wages",
+  "data_keys": [
+   "w2_info_medicare_wages_tips",
+   "w2_info_medicare_wages_tips_isolated"
+  ],
+  "label": "5: Medicare wages and tips",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box5_medicare_wages",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_tax_withheld",
+  "data_keys": [
+   "w2_info_social_security_tax_withheld",
+   "w2_info_social_security_tax_withheld_isolated"
+  ],
+  "label": "4: Social Security tax withheld",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box4_ss_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_tips",
+  "data_keys": [
+   "w2_info_social_security_tips1",
+   "w2_info_social_security_tips_isolated"
+  ],
+  "label": "7: Social Security tips",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box7_ss_tips",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.social_security_wages",
+  "data_keys": [
+   "w2_info_social_security_wages2",
+   "w2_info_social_security_wages_isolated"
+  ],
+  "label": "3: Social Security wages",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box3_ss_wages",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.wages",
+  "data_keys": [
+   "w2_info_wages1",
+   "w2_info_wages_isolated"
+  ],
+  "label": "1: Wages",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "box1_wages",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.qualified_overtime_amt",
+  "data_keys": [
+   "w2_qualified_overtime_amt"
+  ],
+  "label": "${profile.form_staging_data.jobs[*].w2_info.wages_value_embedding}$ was reported in Box 1. How much of this amount was overtime pay?",
+  "status": "partial",
+  "opentax_node": "w2",
+  "opentax_field": "flsa_overtime_review.employer_statement.qualified_overtime_premium",
+  "transform": "amount → qualified_overtime_premium",
+  "note": "OpenTax needs FLSA nonexempt confirmation, employer statement ref/EIN/SSN; April only collects amount. Mapper fails if non-empty."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.qualified_tips_amt",
+  "data_keys": [
+   "w2_qualified_tips_amt"
+  ],
+  "label": "${profile.form_staging_data.jobs[*].w2_info.tips_embedding}$ was reported in Boxes 7 and 8. How much of this amount was tax-deductible tips?",
+  "status": "partial",
+  "opentax_node": "w2",
+  "opentax_field": "qualified_tips_box14_review",
+  "transform": null,
+  "note": "OpenTax needs Treasury tipped occupation code (box14b_tipped_code), box14 description, review refs; April collects amount only."
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "w2_recipient",
+   "w2_recipient_isolated"
+  ],
+  "label": "Whose W-2 is this?",
+  "status": "mapped",
+  "opentax_node": "w2",
+  "opentax_field": "employee_ssn",
+  "transform": "_id → taxpayer/spouse → synthetic SSN",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].fit_withheld",
+  "data_keys": [
+   "w2g_fit_withholding"
+  ],
+  "label": "4: Federal income tax withheld",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "box4_federal_withheld",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "w2g_issuer_name"
+  ],
+  "label": "Payer's name",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_name",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "w2g_payer_address"
+  ],
+  "label": "Payer's address",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.line1",
+  "transform": null,
+  "note": "Object needs line1, city, state, zip together."
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "w2g_payer_city"
+  ],
+  "label": "Payer's city",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.city",
+  "transform": null,
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "w2g_payer_state"
+  ],
+  "label": "Payer's state",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.state",
+  "transform": "2-letter code",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "w2g_payer_tin"
+  ],
+  "label": "Payer's TIN",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_ein",
+  "transform": "must match XX-XXXXXXX or 9 digits",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "w2g_payer_zip_code"
+  ],
+  "label": "Payer's zip code",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "payer_us_address.zip",
+  "transform": "5 or 5-4 digits",
+  "note": null
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].reportable_winnings",
+  "data_keys": [
+   "w2g_reportable_winnings"
+  ],
+  "label": "1: Reportable winnings",
+  "status": "mappable",
+  "opentax_node": "w2g",
+  "opentax_field": "box1_winnings",
+  "transform": null,
+  "note": "Positive winnings need payer_name, payer_ein, source_document_reference; set calendar_year."
+ },
+ {
+  "path": "profile.form_staging_data.gambling_income.w2g_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "w2g_winner"
+  ],
+  "label": "Winner",
+  "status": "mappable_derived",
+  "opentax_node": "w2g",
+  "opentax_field": "box9_winner_tin",
+  "transform": "_id → taxpayer/spouse → synthetic SSN",
+  "note": null
+ }
+]

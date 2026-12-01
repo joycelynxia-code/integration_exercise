@@ -1,0 +1,359 @@
+[
+ {
+  "data_key": "belongs_to",
+  "label": "Whose Section 1256 contract is this?",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #2 screen",
+  "question_type": "SINGLE_CHOICE"
+ },
+ {
+  "data_key": "breturn_document_financial",
+  "label": "Most recent business income and financial documents",
+  "section": "Business Returns",
+  "screen": "[ARCHIVE] Business Documents",
+  "question_type": "FILE_UPLOAD"
+ },
+ {
+  "data_key": "breturn_document_formation",
+  "label": "Business formation documents",
+  "section": "Business Returns",
+  "screen": "[ARCHIVE] Business Documents",
+  "question_type": "FILE_UPLOAD"
+ },
+ {
+  "data_key": "breturn_document_other",
+  "label": "Optional additional documents",
+  "section": "Business Returns",
+  "screen": "[ARCHIVE] Business Documents",
+  "question_type": "FILE_UPLOAD"
+ },
+ {
+  "data_key": "breturn_document_prior_year_return",
+  "label": "${TAX_YEAR - 1}$ business return",
+  "section": "Business Returns",
+  "screen": "[ARCHIVE] Business Documents",
+  "question_type": "FILE_UPLOAD"
+ },
+ {
+  "data_key": "components_description",
+  "label": "Component description",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #4 screen",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "components_gain_loss_amt",
+  "label": "Enter the gain or loss amount",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #4 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "dependent_ip_pin",
+  "label": "PIN",
+  "section": "(unsectioned)",
+  "screen": null,
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "dependent_with_ip_pin",
+  "label": "Dependent",
+  "section": "(unsectioned)",
+  "screen": null,
+  "question_type": "SINGLE_CHOICE"
+ },
+ {
+  "data_key": "foreign_treated_as_ordinary_amt",
+  "label": "Foreign currency contracts treated as ordinary gains or losses",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "foreign_treated_as_ordinary_amt_sp",
+  "label": "Foreign currency contracts treated as ordinary gains or losses",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "form_1099b_other_amt",
+  "label": "Other Adjustments",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "form_1099b_other_amt_sp",
+  "label": "Other Adjustments",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "form_1099b_other_description",
+  "label": "Other Adjustments Description",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "form_1099b_other_description_sp",
+  "label": "Other Adjustments Description",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "hedging_transaction_amt",
+  "label": "Regulated futures part of a hedging transaction",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "hedging_transaction_amt_sp",
+  "label": "Regulated futures part of a hedging transaction",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "is_form_1099b_adjustments",
+  "label": "Does your Form 1099-B include a gain or loss from regulated futures or foreign currency contracts that need an adjustment?",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #2 screen",
+  "question_type": "YES_NO"
+ },
+ {
+  "data_key": "is_mixed_straddle_election\nis_mixed_straddle_account\nis_straddle_by_straddle\nis_net_section_1256",
+  "label": "Check the following election(s) you would like to make or have made regarding your section 1256 contracts and straddles: \n\u2611\ufe0f Mixed straddle election\nSubtitle: Choose a different tax treatment for Section 1256 contracts that are part of a mixed straddle instead of using the default year-end mark-to-market rules\n\u2611\ufe0f Mixed straddle account election\nSubtitle: Group multiple mixed straddles into one or more accounts and report the combined annual gain or loss\n\u2611\ufe0f Straddle-by-straddle identification election\nSubtitle: Report each mixed straddle individually instead of using one overall method\n\u2611\ufe0f Net section 1256 contracts loss election\nSubtitle: Apply a current-year Section 1256 loss to up to three prior tax years to potentially reduce past taxes and receive a refund",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "is_taxes_withheld_business",
+  "label": "is_taxes_withheld_business",
+  "section": "Business",
+  "screen": "[ARCHIVE] Is taxes withheld for business?",
+  "question_type": "YES_NO"
+ },
+ {
+  "data_key": "mixed_straddle_amt",
+  "label": "Regulated futures part of a mixed straddle",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "mixed_straddle_amt_sp",
+  "label": "Regulated futures part of a mixed straddle",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #3 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "mixed_straddle_explanation",
+  "label": "Mixed Straddle Account Election description for the IRS",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #5 screen",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "net_section_1256_carryback_amt",
+  "label": "Enter the amount of the loss you want to carry back to prior tax years",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #5 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "pro_30_minute_kickoff_call_reschedule_time",
+  "label": "pro_30_minute_kickoff_call_reschedule_time",
+  "section": "Pro-Onboarding",
+  "screen": "Re-Scheduling Kickoff",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_30_minute_kickoff_call_reserve_time",
+  "label": "pro_30_minute_kickoff_call_reserve_time",
+  "section": "Pro-Onboarding",
+  "screen": "Scheduling kickoff",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_30_minute_review_call_schedule_time",
+  "label": "pro_30_minute_review_call_schedule_time",
+  "section": "Pro-Onboarding",
+  "screen": "Re-Scheduling Kickoff",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_30_minute_review_call_schedule_time_new",
+  "label": "pro_30_minute_review_call_schedule_time_new",
+  "section": "Pro-Onboarding",
+  "screen": "Re-Scheduling Review",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_90_minute_kickoff_call_reschedule_time",
+  "label": "pro_90_minute_kickoff_call_reschedule_time",
+  "section": "Pro-Onboarding",
+  "screen": "Re-Scheduling Kickoff",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_90_minute_kickoff_call_reserve_time",
+  "label": "pro_90_minute_kickoff_call_reserve_time",
+  "section": "Pro-Onboarding",
+  "screen": "Scheduling kickoff",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_review_30_minute_review_call_reschedule",
+  "label": "pro_review_30_minute_review_call_reschedule",
+  "section": "Submit return",
+  "screen": "Review call re-scheduling",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_review_30_minute_review_call_reserve_time",
+  "label": "pro_review_30_minute_review_call_reserve_time",
+  "section": "Submit return",
+  "screen": "Call scheduling",
+  "question_type": "CONSULTING_RESERVE_TIME"
+ },
+ {
+  "data_key": "pro_review_documents",
+  "label": "Documents for Pro Review",
+  "section": "Submit return",
+  "screen": "[ARCHIVE] Pro review documents",
+  "question_type": "FILE_UPLOAD"
+ },
+ {
+  "data_key": "pro_schedule_c_notes",
+  "label": "pro_schedule_c_notes",
+  "section": "Business",
+  "screen": "[ARCHIVE] Questions about schedule C",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "returning_is_filing_same_state",
+  "label": "returning_is_filing_same_state",
+  "section": "Onboarding",
+  "screen": "Returning state",
+  "question_type": "YES_NO"
+ },
+ {
+  "data_key": "returning_same_filing_status",
+  "label": "returning_same_filing_status",
+  "section": "Onboarding",
+  "screen": "Returning filing status",
+  "question_type": "YES_NO"
+ },
+ {
+  "data_key": "section1256_amt",
+  "label": "Enter your net gain or loss",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #2 screen",
+  "question_type": "NUMBER"
+ },
+ {
+  "data_key": "section1256_identification",
+  "label": "Broker or Account Identification",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #2 screen",
+  "question_type": "TEXT"
+ },
+ {
+  "data_key": "state_tax_payment_method",
+  "label": "Select one",
+  "section": "(unsectioned)",
+  "screen": null,
+  "question_type": "SINGLE_CHOICE"
+ },
+ {
+  "data_key": "straddles_acquired_date",
+  "label": "Date acquired",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": "New gen questions #4 screen",
+  "question_type": "DATE"
+ },
+ {
+  "data_key": "straddles_belongs_to",
+  "label": "Whose straddle is this?",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "straddles_cost_basis_amt",
+  "label": "Cost or other basis plus expense of sale",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "straddles_description",
+  "label": "Description of straddle",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "straddles_gross_sales_amt",
+  "label": "Gross sales price",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "straddles_sold_date",
+  "label": "Date closed out or sold",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "straddles_unrecognized_gain_amt",
+  "label": "Unrecognized gain on offsetting positions",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "unrecognized_group_acquired_date",
+  "label": "Date acquired",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "unrecognized_group_belongs_to",
+  "label": "Whose unrecognized gain is this?",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "unrecognized_group_cost_basis_amt",
+  "label": "Cost or basis amount as adjusted",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "unrecognized_group_description",
+  "label": "Description",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ },
+ {
+  "data_key": "unrecognized_group_fmv_last_day_year_amt",
+  "label": "Fair market value on last business day of the tax year",
+  "section": "Section 1256 / 1099-B adjustments",
+  "screen": null,
+  "question_type": ""
+ }
+]

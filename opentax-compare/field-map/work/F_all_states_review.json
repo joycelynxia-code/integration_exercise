@@ -1,0 +1,1556 @@
+[
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_account_number",
+  "data_keys": [
+   "529_plan_account_number"
+  ],
+  "labels": [
+   "529 plan account number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].account_type",
+  "data_keys": [
+   "529_plan_account_type"
+  ],
+  "labels": [
+   "529 plan account type"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_routing_number",
+  "data_keys": [
+   "529_plan_routing_number"
+  ],
+  "labels": [
+   "529 plan routing number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_first_name",
+  "data_keys": [
+   "529_recipient_first_name"
+  ],
+  "labels": [
+   "First name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_last_name",
+  "data_keys": [
+   "529_recipient_last_name"
+  ],
+  "labels": [
+   "Last name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_ssn",
+  "data_keys": [
+   "529_recipient_social_security_number"
+  ],
+  "labels": [
+   "Social Security number"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].refund_contribution_amt",
+  "data_keys": [
+   "529_state_refund_amt"
+  ],
+  "labels": [
+   "How much of your refund would you like to have deposited into a 529 college savings account?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.reason_for_amending",
+  "data_keys": [
+   "amend_fed_reason"
+  ],
+  "labels": [
+   "Why are you amending your ${profile.flow.embeddings.federal_and_state_amendment_text}$?"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "Amendment landing"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.charity[*].amt",
+  "data_keys": [
+   "charity_contribution_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.charity_contribution_amt}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.charity[*].name",
+  "data_keys": [
+   "charity_name"
+  ],
+  "labels": [
+   "Charity fund"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "coverage_feb_sp",
+   "coverage_january_sp",
+   "coverage_march_sp",
+   "ma_aug_sp",
+   "ma_july_sp",
+   "ma_oct_cov",
+   "ma_sep_cov",
+   "ma_sp_april",
+   "ma_sp_dec",
+   "ma_sp_june",
+   "ma_sp_may",
+   "ma_sp_november",
+   "spouse_coverage_april",
+   "spouse_coverage_august",
+   "spouse_coverage_december",
+   "spouse_coverage_february",
+   "spouse_coverage_january",
+   "spouse_coverage_july",
+   "spouse_coverage_june",
+   "spouse_coverage_march",
+   "spouse_coverage_may",
+   "spouse_coverage_november",
+   "spouse_coverage_october",
+   "spouse_coverage_september"
+  ],
+  "labels": [
+   "February",
+   "January",
+   "March",
+   "August",
+   "July",
+   "October",
+   "September",
+   "April",
+   "December",
+   "June",
+   "May",
+   "November",
+   "April",
+   "August",
+   "December",
+   "February",
+   "January",
+   "July",
+   "June",
+   "March",
+   "May",
+   "November",
+   "October",
+   "September"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Spouse"
+  ],
+  "screens": [
+   "Massachusetts Healthcare - part year",
+   "Spouse healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "dep_coverage_april",
+   "dep_coverage_august",
+   "dep_coverage_december",
+   "dep_coverage_february",
+   "dep_coverage_january",
+   "dep_coverage_july",
+   "dep_coverage_june",
+   "dep_coverage_march",
+   "dep_coverage_may",
+   "dep_coverage_november",
+   "dep_coverage_october",
+   "dep_coverage_september"
+  ],
+  "labels": [
+   "April",
+   "August",
+   "December",
+   "February",
+   "January",
+   "July",
+   "June",
+   "March",
+   "May",
+   "November",
+   "October",
+   "September"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Dependents"
+  ],
+  "screens": [
+   "Dependent healthcare state questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "dep_exemption_number",
+   "dependent_ecn"
+  ],
+  "labels": [
+   "Enter this person's exemption number(s) here",
+   "Enter this person's ECN here"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Dependents"
+  ],
+  "screens": [
+   "California healthcare additional questions",
+   "Dependent healthcare state questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.related_parties[*].affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "dep_is_minimum_essential_coverage"
+  ],
+  "labels": [
+   "In ${TAX_YEAR}$, did this person have health coverage for the entire year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Dependents"
+  ],
+  "screens": [
+   "Dependent healthcare state questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.exempt_retirement_amt",
+  "data_keys": [
+   "exempt_retirement_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_retirement_exclusion_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "State global retirement"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.total_tax_liability_amt",
+  "data_keys": [
+   "extension_estimated_total_state_tax_due"
+  ],
+  "labels": [
+   "Estimated total state tax for ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Extension"
+  ],
+  "screens": [
+   "State Extension (e.g. RI)"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.total_payments_amt",
+  "data_keys": [
+   "extension_estimated_total_state_tax_paid"
+  ],
+  "labels": [
+   "Total state taxes paid for ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Extension"
+  ],
+  "screens": [
+   "State Extension (e.g. RI)"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.penalties.underpayment_penalty_amt",
+  "data_keys": [
+   "interest_due_late_payment"
+  ],
+  "labels": [
+   "Interest due for late payment"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State int and penalties"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.residency_info.localities.all_states.is_address_changed_from_last_year",
+  "data_keys": [
+   "is_address_changed_from_last_year"
+  ],
+  "labels": [
+   "Did you ${profile.flow.embeddings.mfj_or_spouse}$ change addresses since last year's ${profile.flow.embeddings.state_name}$ return?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State Household Questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.charity.localities.all_states.is_donating_refund",
+  "data_keys": [
+   "is_donating_refund"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.is_donating_refund}$"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_electronic_1099g",
+  "data_keys": [
+   "is_electronic_1099g"
+  ],
+  "labels": [
+   "Would you like to receive your ${TAX_YEAR + 1}$ ${profile.flow.embeddings.state_name}$ 1099-G electronically?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State Household Questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.is_household_covered_all_year",
+  "data_keys": [
+   "is_household_covered_all_year"
+  ],
+  "labels": [
+   "Did everyone in your household have minimum essential healthcare coverage for all of ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.is_military_pension",
+  "data_keys": [
+   "is_military_pension"
+  ],
+  "labels": [
+   "is_military_pension"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "All states military pension"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_name_changed_from_last_year",
+  "data_keys": [
+   "is_name_changed_from_last_year"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.name_change_global}$"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State Household Questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.is_name_changed_from_last_year",
+  "data_keys": [
+   "is_sp_name_changed_from_last_year"
+  ],
+  "labels": [
+   "Did your spouse's name change since since last year's ${profile.flow.embeddings.state_name}$ return?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State Household Questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.is_state_campaign_fund",
+  "data_keys": [
+   "is_state_campaign_fund"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.is_state_campaign_fund_text}$"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "About you"
+  ],
+  "screens": [
+   "About you info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.elections_and_disallowances.localities.all_states.is_state_campaign_fund",
+  "data_keys": [
+   "is_state_campaign_fund_sp"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.is_spouse_state_campaign_fund_text}$"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Spouse"
+  ],
+  "screens": [
+   "About your spouse - Married Filing Jointly step 2 of 2"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.deductions.localities.all_states.is_taking_standard_deduction",
+  "data_keys": [
+   "is_taking_standard_deduction"
+  ],
+  "labels": [
+   "is_taking_standard_deduction"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Itemized deductions"
+  ],
+  "screens": [
+   "State itemized question"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.penalties.is_underpayment_penalty",
+  "data_keys": [
+   "is_underpayment_penalty"
+  ],
+  "labels": [
+   "Do you want to calculate and include any underpayment or interest penalties?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State int and penalties"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.is_wants_to_donate_to_529",
+  "data_keys": [
+   "is_wants_529"
+  ],
+  "labels": [
+   "Would you like to contribute to a 529 account using your refund?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State donation list"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "ma_enter_exemption_number",
+   "primary_ecn",
+   "primary_exemption_number"
+  ],
+  "labels": [
+   "Enter your exemption number",
+   "Enter your ECN here",
+   "Enter your exemption number here"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "California healthcare questions",
+   "Massachusetts healthcare - base",
+   "State healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.coverage_code[*]",
+  "data_keys": [
+   "ma_ins_april",
+   "ma_ins_august",
+   "ma_ins_december",
+   "ma_ins_february",
+   "ma_ins_january",
+   "ma_ins_july",
+   "ma_ins_june",
+   "ma_ins_march",
+   "ma_ins_may",
+   "ma_ins_november",
+   "ma_ins_oct",
+   "ma_ins_september",
+   "primary_coverage_april",
+   "primary_coverage_august",
+   "primary_coverage_december",
+   "primary_coverage_february",
+   "primary_coverage_january",
+   "primary_coverage_july",
+   "primary_coverage_june",
+   "primary_coverage_march",
+   "primary_coverage_may",
+   "primary_coverage_november",
+   "primary_coverage_october",
+   "primary_coverage_september"
+  ],
+  "labels": [
+   "April",
+   "August",
+   "December",
+   "February",
+   "January",
+   "July",
+   "June",
+   "March",
+   "May",
+   "November",
+   "October",
+   "September",
+   "April",
+   "August",
+   "December",
+   "February",
+   "January",
+   "July",
+   "June",
+   "March",
+   "May",
+   "November",
+   "October",
+   "September"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "Massachusetts healthcare - part year",
+   "State healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.exemption_number",
+  "data_keys": [
+   "ma_spouse_exemption_number",
+   "sp_exemption_number",
+   "spouse_ecn"
+  ],
+  "labels": [
+   "Enter their exemption number",
+   "Enter your spouse's exemption number(s) here",
+   "Enter your spouse's ECN here"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Spouse"
+  ],
+  "screens": [
+   "California healthcare additional questions",
+   "Massachusetts Healthcare",
+   "Spouse healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.military_retirement_amt",
+  "data_keys": [
+   "military_pension_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_military_retirement_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "State global retirement"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.extension.localities.all_states.paying_amt",
+  "data_keys": [
+   "much_would_like_pay_toward_2025_state_local_taxes",
+   "ny_extension_amount_paid_now"
+  ],
+  "labels": [
+   "How much would you like to pay now toward your ${TAX_YEAR}$ state and local taxes?",
+   "Enter the amount to pay toward your state, local, and MCTMT taxes"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Extension"
+  ],
+  "screens": [
+   "NY Payment",
+   "State Payment (e.g. RI)"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.amend_reason_multiple_choice",
+  "data_keys": [
+   "multichoice_state_amendment"
+  ],
+  "labels": [
+   "Why are you amending your state return?"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "Amendment landing"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.municipality",
+  "data_keys": [
+   "municipality"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.municipality_text}$"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "About you"
+  ],
+  "screens": [
+   "About you info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.national_guard_reserves_pay_amt",
+  "data_keys": [
+   "natlguard_reserves_amt"
+  ],
+  "labels": [
+   "Enter your wages received from national guard or reserves pay"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Military wages cumulative"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.interest_income.localities.all_states.non_fed_oth_state_interest_amt",
+  "data_keys": [
+   "other_state_tax_exempt_interest"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.non_fed_other_interest_global}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "State investment questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.pension_type",
+  "data_keys": [
+   "pension_type"
+  ],
+  "labels": [
+   "What is the source of this 1099-R?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "primary_is_minimum_essential_coverage"
+  ],
+  "labels": [
+   "Did you have minimum essential healthcare coverage for all of ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.military_active_duty_pay_amt",
+  "data_keys": [
+   "primary_military_active_duty_pay_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.military_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Military wages cumulative"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.interest_income.localities.all_states.municipal_state_bond_interest_amt",
+  "data_keys": [
+   "primary_muni_bond"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.municipal_state_bond_interest_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "State municipal bond questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.refund_applied_from_last_years_tax_refund",
+  "data_keys": [
+   "prior_year_refund_applied_state_amount"
+  ],
+  "labels": [
+   "How much did you apply to your ${TAX_YEAR}$ ${profile.flow.embeddings.state_name}$ taxes?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "State Payments"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_addback_amt",
+  "data_keys": [
+   "ptet_addback_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.state_ptet_addback_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 state info"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_credit_amt",
+  "data_keys": [
+   "ptet_credit_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.state_ptet_credit_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 state info"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.error_message",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.file_path",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.ocr_status",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.processed_file_path",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.timestamp_uploaded",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.k1_pdf_attachment.upload_status",
+  "data_keys": [
+   "ptet_file_path"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_ptet_upload_form_text}$"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "State K1 upload"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_state_withholding_amt",
+  "data_keys": [
+   "ptet_state_withholding_amt"
+  ],
+  "labels": [
+   "Enter the amount of pass-through entity state withholding, if any"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 state info"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.apply_refund_to_next_year_amt",
+  "data_keys": [
+   "refund_applied_to_next_year"
+  ],
+  "labels": [
+   "refund_applied_to_next_year"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Payments"
+  ],
+  "screens": [
+   "Amount applied to next year"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.school_district",
+  "data_keys": [
+   "school_district"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.school_district_text}$"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "About you"
+  ],
+  "screens": [
+   "About you info - step 2 of 3"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.amendment.localities.all_states.reason_code",
+  "data_keys": [
+   "singlechoice_state_amendment"
+  ],
+  "labels": [
+   "Why are you amending your state return?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "Amendment landing"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.exempt_retirement_amt",
+  "data_keys": [
+   "sp_exempt_retirement_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_retirement_exclusion_amt_text_spouse}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "State global retirement"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.other_state_adjustments_or_info.all_states.mfs_spouse_fed_agi_amt",
+  "data_keys": [
+   "sp_fed_agi"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.mfs_spouse_fed_agi_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Household"
+  ],
+  "screens": [
+   "State Household Questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.military_retirement_amt",
+  "data_keys": [
+   "sp_military_pension_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.spouse_state_military_retirement_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "State global retirement"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.national_guard_reserves_pay_amt",
+  "data_keys": [
+   "sp_natlguard_reserves_amt"
+  ],
+  "labels": [
+   "Enter your spouse's wages received from national guard or reserves pay"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Military wages cumulative"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.affordable_care_act.localities.all_states.is_minimum_essential_coverage",
+  "data_keys": [
+   "spouse_is_minimum_essential_coverage"
+  ],
+  "labels": [
+   "In ${TAX_YEAR}$, did your spouse have health coverage for the entire year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Spouse"
+  ],
+  "screens": [
+   "Spouse healthcare"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.other_state_adjustments_or_info.all_states.military_active_duty_pay_amt",
+  "data_keys": [
+   "spouse_military_active_duty_pay_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.spouse_military_amt_text}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "Military wages cumulative"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.interest_income.localities.all_states.municipal_state_bond_interest_amt",
+  "data_keys": [
+   "spouse_muni_bond"
+  ],
+  "labels": [
+   "Enter the amount of your spouse's interest income on state and local bonds and obligations that is not taxable in ${profile.flow.embeddings.state_name}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "State municipal bond questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.interest_income.localities.all_states.non_fed_oth_state_interest_amt",
+  "data_keys": [
+   "spouse_non_fed_int"
+  ],
+  "labels": [
+   "Enter the total amount of interest income your spouse received from states other than ${profile.flow.embeddings.state_name}$ if it was not included as part of your federal income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "State investment questions"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.elections_and_disallowances.localities.all_states.state_campaign_fund_choice",
+  "data_keys": [
+   "state_campaign_fund_choice"
+  ],
+  "labels": [
+   "state_campaign_fund_choice"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "About you"
+  ],
+  "screens": [
+   "About you info - step 3 of 3"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.deductions.localities.all_states.gambling_losses_amt",
+  "data_keys": [
+   "state_gambling_losses_amt"
+  ],
+  "labels": [
+   "Enter the total amount of ${profile.flow.embeddings.state_name}$ gambling losses you ${profile.flow.embeddings.mfj_and_spouse}$ realized during ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "State misc income"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.entity_level_tax_adjustment_amt",
+  "data_keys": [
+   "state_k1_adjustment_amt"
+  ],
+  "labels": [
+   "${profile.form_staging_data.k1_related.k1_forms[*].embeddings.ptet_state_adjustment_embedding}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "K-1 Activity"
+  ],
+  "screens": [
+   "K1 state info"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.primary.gambling_income.winnings_localities.all_states.state_lottery_amt",
+  "data_keys": [
+   "state_lottery_amt"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_lottery_amt}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "State misc income"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.gambling_income.winnings_localities.all_states.state_lottery_amt",
+  "data_keys": [
+   "state_lottery_amt_sp"
+  ],
+  "labels": [
+   "Enter your spouse's gambling winnings that come from a lottery or contest in ${profile.flow.embeddings.state_name}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Miscellaneous income"
+  ],
+  "screens": [
+   "State misc income"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.spouse.elections_and_disallowances.localities.all_states.state_campaign_fund_choice",
+  "data_keys": [
+   "state_spouse_election"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.state_name}$: What's your spouse's political party fund designation?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Spouse"
+  ],
+  "screens": [
+   "About your spouse - Married Filing Jointly step 2 of 2"
+  ],
+  "options": [],
+  "kind": "all_states"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.localities.all_states.is_military_pay",
+  "data_keys": [
+   "w_2_military_pay_received_us_armed_forces"
+  ],
+  "labels": [
+   "${profile.flow.embeddings.w2_military_pay}$"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "State active duty question"
+  ],
+  "options": [],
+  "kind": "all_states"
+ }
+]

@@ -1,0 +1,3693 @@
+[
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].error_message",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].file_path",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].ocr_status",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].processed_file_path",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].timestamp_uploaded",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.capital_gain_loss_items.pdf_1099b_attachments[*].upload_status",
+  "data_keys": [
+   "1099b_summary_statement_upload"
+  ],
+  "labels": [
+   "Summary statement upload"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].exempt_interest_dividends_amount",
+  "data_keys": [
+   "1099div_info_exempt_interest_dividends"
+  ],
+  "labels": [
+   "12: Exempt interest dividends"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].private_activity_bond_int_amt",
+  "data_keys": [
+   "1099div_private_activity_bond_int_div"
+  ],
+  "labels": [
+   "13: Private activity bond interest dividends"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjusted_cost_basis",
+  "data_keys": [
+   "adjusted_cost_basis"
+  ],
+  "labels": [
+   "Adjusted cost basis"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.allowable_capital_loss",
+  "data_keys": [
+   "allowable_loss_tax_year_1_schedule_d_line_21"
+  ],
+  "labels": [
+   "Allowable loss"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].backdoor_roth_amt",
+  "data_keys": [
+   "backdoor_roth_amt"
+  ],
+  "labels": [
+   "Enter the amount of this 1099-R distribution that was converted from a traditional IRA to a Roth IRA"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Rollover and Roth Questions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.basis_conversions_rollovers_amt",
+  "data_keys": [
+   "basis_conv_rollovers_amt"
+  ],
+  "labels": [
+   "Enter the basis for any conversions made from a traditional IRA or qualified retirement plan to a Roth IRA before ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.basis_conversions_rollovers_amt",
+  "data_keys": [
+   "basis_conv_rollovers_amt_sp"
+  ],
+  "labels": [
+   "Enter the basis for any conversions your spouse made from a traditional IRA or qualified retirement plan to a Roth IRA before ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "data_keys": [
+   "basis_roth_ira_cont_amt"
+  ],
+  "labels": [
+   "Enter your total basis in Roth IRA contributions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.basis_roth_ira_contributions_amt",
+  "data_keys": [
+   "basis_roth_ira_cont_amt_sp"
+  ],
+  "labels": [
+   "Enter your spouse's total basis in Roth IRA contributions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_sep_simple_plan_selected",
+  "data_keys": [
+   "credits_and_deductions_other_pro_business",
+   "tax_events_deductions"
+  ],
+  "labels": [
+   "Business",
+   "tax_events_deductions"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Deduction types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Deductions - Tax events",
+   "Less common credits and deductions"
+  ],
+  "options": [
+   "made_sep_simple_retirement_contributions",
+   "is_student_loan_expenses",
+   "is_contributed_ira",
+   "is_educator_expenses",
+   "is_paid_alimony",
+   "is_contributed_sep_simple",
+   "is_car_loan_interest_selected"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.ctyplus1_contribution_amt",
+  "data_keys": [
+   "ctyplus1_contribution_amt",
+   "ctyplus1_contribution_amt2"
+  ],
+  "labels": [
+   "Enter your traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15 of ${TAX_YEAR + 1}$",
+   "Enter your traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15 of ${TAX_YEAR+1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.ctyplus1_contribution_amt",
+  "data_keys": [
+   "ctyplus1_contribution_amt_sp",
+   "ctyplus1_contribution_amt_sp2"
+  ],
+  "labels": [
+   "Enter your spouse's traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15 of ${TAX_YEAR+1}$",
+   "Enter your spouse's Traditional IRA contributions for ${TAX_YEAR}$ made between January 1 and April 15, ${TAX_YEAR+1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.disallowed_prior_year_interest_expense_amt",
+  "data_keys": [
+   "disallowed_prior_year_interest_expense_amt"
+  ],
+  "labels": [
+   "Disallowed investment interest expense from ${TAX_YEAR-1}$ Form 4952, line 7"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_treasury_amt",
+  "data_keys": [
+   "f099int_info_treasury_bond_premium"
+  ],
+  "labels": [
+   "12: Bond premium on Treasury obligations"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].amt",
+  "data_keys": [
+   "f1099b_adjustment_amount"
+  ],
+  "labels": [
+   "Basis adjustment amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.adjustments[*].code",
+  "data_keys": [
+   "f1099b_adjustment_code"
+  ],
+  "labels": [
+   "Basis adjustment code"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.applicable_checkbox_on_form_8949",
+  "data_keys": [
+   "f1099b_applicable_checkbox",
+   "f1099b_applicable_checkbox_table_view"
+  ],
+  "labels": [
+   "Select the applicable item for this transaction:",
+   "Sales category"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.purchase_date_or_various",
+  "data_keys": [
+   "f1099b_applicable_checkbox_table_view",
+   "is_f1099b_info_acqusition_single_date"
+  ],
+  "labels": [
+   "Sales category",
+   "Was this asset purchased and sold on a single date or various dates?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [
+   "PURCHASE_DATE",
+   "VARIOUS"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.cost_or_other_basis",
+  "data_keys": [
+   "f1099b_info_cost_or_other_basis",
+   "f1099b_info_cost_or_other_basis_table_view"
+  ],
+  "labels": [
+   "Purchase price or basis",
+   "Cost basis (purchase price)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_acquired",
+  "data_keys": [
+   "f1099b_info_date_acquired_longterm"
+  ],
+  "labels": [
+   "Date purchased"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.date_sold_or_disposed",
+  "data_keys": [
+   "f1099b_info_date_sold"
+  ],
+  "labels": [
+   "Date sold"
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.description_of_property",
+  "data_keys": [
+   "f1099b_info_description_of_property",
+   "f1099b_info_description_of_property_table_view"
+  ],
+  "labels": [
+   "Description of asset sold",
+   "Description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.proceeds",
+  "data_keys": [
+   "f1099b_info_proceeds",
+   "f1099b_info_proceeds_table_view"
+  ],
+  "labels": [
+   "Sale price (Proceeds)",
+   "Proceeds (sale price)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099b_info_recipient",
+   "f1099b_info_recipient2"
+  ],
+  "labels": [
+   "Whose 1099 is this?",
+   "Whose 1099 is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.wash_sale_loss_disallowed",
+  "data_keys": [
+   "f1099b_info_wash_sale_loss_disallowed",
+   "f1099b_info_wash_sale_loss_disallowed_table_view"
+  ],
+  "labels": [
+   "Wash gain or loss disallowed",
+   "Wash sale loss disallowed"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info",
+   "1099-B Repeatable table"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.is_rsu_espp",
+  "data_keys": [
+   "f1099b_is_rsu_espp"
+  ],
+  "labels": [
+   "Do any of these sales include employee stock?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-B Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].capital_gain_distributions_amount",
+  "data_keys": [
+   "f1099div_info_capital_gain_distributions"
+  ],
+  "labels": [
+   "2a: Total capital gain distrbutions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].cash_liquidation_distributions_amount",
+  "data_keys": [
+   "f1099div_info_cash_liquidation_distributions"
+  ],
+  "labels": [
+   "9: Cash liquidation distributions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099div_info_fit_withheld"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_country_or_us_possession",
+  "data_keys": [
+   "f1099div_info_foreign_country_or_us_possession"
+  ],
+  "labels": [
+   "8: Foreign country or US posession"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].foreign_tax_paid_amount",
+  "data_keys": [
+   "f1099div_info_foreign_tax_paid"
+  ],
+  "labels": [
+   "7: Foreign tax paid"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].investment_expenses_amount",
+  "data_keys": [
+   "f1099div_info_investment_expenses"
+  ],
+  "labels": [
+   "6: Investment expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099div_info_issuer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099div_info_issuer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].noncash_liquidation_distributions_amount",
+  "data_keys": [
+   "f1099div_info_noncash_liquidation_distributions"
+  ],
+  "labels": [
+   "10: Noncash liquidation distributions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].nondividend_distributions_amount",
+  "data_keys": [
+   "f1099div_info_nondividend_distributions"
+  ],
+  "labels": [
+   "3: Nondividend distributions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].ordinary_dividends_amount",
+  "data_keys": [
+   "f1099div_info_ordinary_dividends"
+  ],
+  "labels": [
+   "1a: Total ordinary dividends"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].qualified_dividends_amount",
+  "data_keys": [
+   "f1099div_info_qualified_dividends"
+  ],
+  "labels": [
+   "1b: Qualified dividends"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099div_info_recipient"
+  ],
+  "labels": [
+   "Whose 1099-DIV is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].section_199a_dividends_amount",
+  "data_keys": [
+   "f1099div_info_section_199a_dividends"
+  ],
+  "labels": [
+   "5: Section 199a dividends"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_amt",
+  "data_keys": [
+   "f1099int_info_bond_premium"
+  ],
+  "labels": [
+   "11: Bond premium"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].early_withdrawal_penalty_amount",
+  "data_keys": [
+   "f1099int_info_early_withdrawal_penalty"
+  ],
+  "labels": [
+   "2: Early withdrawal penalty"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099int_info_fit_withheld"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].foreign_country_or_us_possession",
+  "data_keys": [
+   "f1099int_info_foreign_country_or_us_possession"
+  ],
+  "labels": [
+   "7: Foreign country or US possession"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].foreign_tax_paid_amount",
+  "data_keys": [
+   "f1099int_info_foreign_tax_paid"
+  ],
+  "labels": [
+   "6: Foreign tax paid"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].interest_income_amount",
+  "data_keys": [
+   "f1099int_info_interest_income"
+  ],
+  "labels": [
+   "1: Interest income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].interest_us_savings_bond_treasury_obligations_amount",
+  "data_keys": [
+   "f1099int_info_interest_us_savings_bond_treasury_obligations"
+  ],
+  "labels": [
+   "3: Interest on US savings bond and treasury obligations"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].investment_expenses_amount",
+  "data_keys": [
+   "f1099int_info_investment_expenses"
+  ],
+  "labels": [
+   "5: Investment expenses"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099int_info_issuer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099int_info_issuer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].market_discount_amt",
+  "data_keys": [
+   "f1099int_info_market_discount"
+  ],
+  "labels": [
+   "10: Market discount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099int_info_recipient"
+  ],
+  "labels": [
+   "Whose 1099-INT is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].specified_private_activity_bond_interest_amount",
+  "data_keys": [
+   "f1099int_info_specified_private_activity_bond_interest"
+  ],
+  "labels": [
+   "9: Specified private activity bond interest"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].bond_premium_tax_exempt_amt",
+  "data_keys": [
+   "f1099int_info_tax_exempt_bond_premium"
+  ],
+  "labels": [
+   "13: Bond premium on tax-exempt bonds"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].tax_exempt_cusip",
+  "data_keys": [
+   "f1099int_info_tax_exempt_cusip_bond_number"
+  ],
+  "labels": [
+   "14: Tax-exempt and tax credit bond CUSIP no."
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].tax_exempt_interest_amount",
+  "data_keys": [
+   "f1099int_info_tax_exempt_interest"
+  ],
+  "labels": [
+   "8: Tax exempt interest"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].acquisition_premium_amt",
+  "data_keys": [
+   "f1099oid_info_acquisition_premium"
+  ],
+  "labels": [
+   "6: Acquisition premium"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].description",
+  "data_keys": [
+   "f1099oid_info_description"
+  ],
+  "labels": [
+   "7: Description"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].early_withdrawal_penalty",
+  "data_keys": [
+   "f1099oid_info_early_withdrawal_penalty"
+  ],
+  "labels": [
+   "3: Early withdrawal penalty"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099oid_info_fit_withheld"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099oid_info_issuer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099oid_info_issuer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].oid_amount",
+  "data_keys": [
+   "f1099oid_info_oid_amount"
+  ],
+  "labels": [
+   "1: Amount of original issue discount for the year"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].other_periodic_interest",
+  "data_keys": [
+   "f1099oid_info_periodic_interest"
+  ],
+  "labels": [
+   "2: Other periodic interest"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099oid_info_recipient"
+  ],
+  "labels": [
+   "Whose 1099-OID is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].tax_exempt_oid_amt",
+  "data_keys": [
+   "f1099oid_info_tax_exempt_original_issue_discount"
+  ],
+  "labels": [
+   "11: Tax exempt original issue discount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].capital_gain",
+  "data_keys": [
+   "f1099r_capital_gain"
+  ],
+  "labels": [
+   "3: Capital gain"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].distribution_codes",
+  "data_keys": [
+   "f1099r_distribution_codes"
+  ],
+  "labels": [
+   "7: Distribution code(s)"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].employee_contributions_amt",
+  "data_keys": [
+   "f1099r_employee_contributions"
+  ],
+  "labels": [
+   "5: Employee contributions or insurance premiums"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].first_year_of_designated_roth_contribution",
+  "data_keys": [
+   "f1099r_first_year_of_designated_roth_contribution"
+  ],
+  "labels": [
+   "11: First year of designated Roth contrib."
+  ],
+  "question_types": [
+   "DATE"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].fit_withheld",
+  "data_keys": [
+   "f1099r_fit_withheld_1"
+  ],
+  "labels": [
+   "4: Federal income tax withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].gross_distribution",
+  "data_keys": [
+   "f1099r_gross_distribution"
+  ],
+  "labels": [
+   "1: Gross distribution"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_ira_sep_simple",
+  "data_keys": [
+   "f1099r_is_ira_sep_simple"
+  ],
+  "labels": [
+   "Is the \"IRA/SEP/SIMPLE\" box checked?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_taxable_amount_not_determined",
+  "data_keys": [
+   "f1099r_is_taxable_amount_not_determined"
+  ],
+  "labels": [
+   "2b: Is the \"Taxable amount not determined\" box checked?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_total_distribution",
+  "data_keys": [
+   "f1099r_is_total_distribution"
+  ],
+  "labels": [
+   "2b: Is the 'Total distribution' box checked?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+  "data_keys": [
+   "f1099r_issuer_address"
+  ],
+  "labels": [
+   "Payer's street address"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.city",
+  "data_keys": [
+   "f1099r_issuer_city"
+  ],
+  "labels": [
+   "City"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.name",
+  "data_keys": [
+   "f1099r_issuer_name"
+  ],
+  "labels": [
+   "Payer's name"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.state",
+  "data_keys": [
+   "f1099r_issuer_state"
+  ],
+  "labels": [
+   "State"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+  "data_keys": [
+   "f1099r_issuer_tin"
+  ],
+  "labels": [
+   "Payer's TIN"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.zip_code",
+  "data_keys": [
+   "f1099r_issuer_zip_code"
+  ],
+  "labels": [
+   "ZIP code"
+  ],
+  "question_types": [
+   "TEXT"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].percentage_of_total_distribution",
+  "data_keys": [
+   "f1099r_percentage_of_total_distribution"
+  ],
+  "labels": [
+   "9a: Your percentage of total distribution"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.recipients[*]._id",
+  "data_keys": [
+   "f1099r_recipient"
+  ],
+  "labels": [
+   "Whose 1099-R is this?"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].taxable_amount",
+  "data_keys": [
+   "f1099r_taxable_amount"
+  ],
+  "labels": [
+   "2a: Taxable amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].benefits_repaid_to_ssa",
+  "data_keys": [
+   "fssa_1099_benefits_repaid_to_ssa_primary"
+  ],
+  "labels": [
+   "4: Benefits Repaid to the SSA in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].benefits_repaid_to_ssa",
+  "data_keys": [
+   "fssa_1099_benefits_repaid_to_ssa_spouse"
+  ],
+  "labels": [
+   "4: Benefits Repaid to the SSA in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].fit_withheld",
+  "data_keys": [
+   "fssa_1099_fit_withheld_primary"
+  ],
+  "labels": [
+   "Voluntary Federal Income Tax Withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].fit_withheld",
+  "data_keys": [
+   "fssa_1099_fit_withheld_spouse"
+  ],
+  "labels": [
+   "Voluntary Federal Income Tax Withheld"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].ssa_benefits_paid",
+  "data_keys": [
+   "fssa_1099_ssa_benefits_paid_primary"
+  ],
+  "labels": [
+   "3: Benefits Paid During ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].ssa_benefits_paid",
+  "data_keys": [
+   "fssa_1099_ssa_benefits_paid_spouse"
+  ],
+  "labels": [
+   "3: Benefits Paid During ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.fssa1099_forms[*].ssa_net_benefits",
+  "data_keys": [
+   "fssa_1099_ssa_net_benefits_primary"
+  ],
+  "labels": [
+   "5: Net Benefits for ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.fssa1099_forms[*].ssa_net_benefits",
+  "data_keys": [
+   "fssa_1099_ssa_net_benefits_spouse"
+  ],
+  "labels": [
+   "5: Net Benefits for ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.fthb_expenses_amt",
+  "data_keys": [
+   "fthb_expenses_amt"
+  ],
+  "labels": [
+   "Enter the amount of your Roth IRA distribution used to buy, build, or rebuild a first home"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.fthb_expenses_amt",
+  "data_keys": [
+   "fthb_expenses_amt_sp"
+  ],
+  "labels": [
+   "Enter the amount of your spouse's Roth IRA distribution used to buy, build, or rebuild a first home"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.gross_income_prop_held_for_investment_amt",
+  "data_keys": [
+   "gross_income_prop_held_for_investment_amt"
+  ],
+  "labels": [
+   "Gross income from investment property (excluding net gain from sales)"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.life_events.sections_used.is_retirement_distributions_1099r_selected",
+  "data_keys": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "labels": [
+   "income_types_pro",
+   "tax_events_income_types_common"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Income types",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types",
+   "Taxable Events - Income"
+  ],
+  "options": [
+   "w_2_job",
+   "self_employment_freelance",
+   "bank_interest",
+   "dividends",
+   "sold_stock_crypto",
+   "rental_property_income",
+   "social_security_benefits",
+   "retirement_income_withdrawals",
+   "income_corp_partnership_trust",
+   "backdoor_roth_ira",
+   "income",
+   "is_wages",
+   "is_self_employed",
+   "is_investment_income",
+   "is_retirement_income",
+   "is_k1",
+   "is_social_security_income",
+   "is_rental_income",
+   "is_other_income_selected"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.investment_interest_expense_amt",
+  "data_keys": [
+   "investment_interest_expense_amt"
+  ],
+  "labels": [
+   "Investment interest expense you paid or accrued in ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_backdoor_roth_rollover",
+  "data_keys": [
+   "is_backdoor_roth"
+  ],
+  "labels": [
+   "Did you convert any of this distribution from a Traditional IRA to a Roth IRA? Or traditional SEP/SIMPLE to a Roth SEP/SIMPLE"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Rollover and Roth Questions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.is_investment_interest_expenses",
+  "data_keys": [
+   "is_investment_interest_expenses",
+   "other_income_types_pro"
+  ],
+  "labels": [
+   "Did you have investment interest expenses, or file Form 4952 last year with an amount on line 7?",
+   "other_income_types_pro"
+  ],
+  "question_types": [
+   "MULTI_CHOICE",
+   "YES_NO"
+  ],
+  "sections": [
+   "Investment income",
+   "Pro-Onboarding"
+  ],
+  "screens": [
+   "Income Types Other",
+   "Investment interest expenses"
+  ],
+  "options": [
+   "original_issue_discount_income",
+   "unemployment",
+   "money_withdrew_health_savings_account_hsa",
+   "alimony",
+   "gambling_winnings_reported_w_2g",
+   "gambling_winnings_not_reported_w_2g",
+   "jury_duty_pay",
+   "prizes_awards",
+   "hobby_income",
+   "cancellation_debt",
+   "investment_interest_expenses",
+   "digital_asset_received_sold"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.is_prior_nondeductible_contribution",
+  "data_keys": [
+   "is_py_nondeductible_contribution"
+  ],
+  "labels": [
+   "Have you made nondeductible contributions or nontaxable rollovers from a qualified retirement plan in previous years?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.is_prior_nondeductible_contribution",
+  "data_keys": [
+   "is_py_nondeductible_contribution_sp"
+  ],
+  "labels": [
+   "Has your spouse made nondeductible contributions or nontaxable rollovers from a qualified retirement plan in previous years?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.ofx.is_ofx_import_retirement_selected",
+  "data_keys": [
+   "is_retirement_ofx_import_requested"
+  ],
+  "labels": [
+   "is_retirement_ofx_import_requested"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Retirement OFX Import"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_rolled_over",
+  "data_keys": [
+   "is_rolled_over",
+   "is_rolled_over2"
+  ],
+  "labels": [
+   "Did you roll over part or all of this distribution into a Traditional IRA or another qualified retirement account within 60 days of receiving this distribution?",
+   "Did you roll over part or all of this distribution into a Roth IRA or another qualified retirement account within 60 days of receiving this distribution?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Rollover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.is_roth_py_excess_contributions",
+  "data_keys": [
+   "is_roth_py_excess_cont"
+  ],
+  "labels": [
+   "Did you make excess Roth IRA contributions last year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.is_roth_py_excess_contributions",
+  "data_keys": [
+   "is_roth_py_excess_cont_sp"
+  ],
+  "labels": [
+   "Did your spouse make excess Roth IRA contributions last year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.is_trad_py_excess_contributions",
+  "data_keys": [
+   "is_trad_py_excess_cont"
+  ],
+  "labels": [
+   "Did you make excess traditional IRA contributions last year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.is_trad_py_excess_contributions",
+  "data_keys": [
+   "is_trad_py_excess_cont_sp"
+  ],
+  "labels": [
+   "Did your spouse make excess traditional IRA contributions last year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.long_term_capital_gain_loss",
+  "data_keys": [
+   "long_term_loss_carryover"
+  ],
+  "labels": [
+   "Net long-term capital gain or loss"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_capital_gain_from_disposition_amt",
+  "data_keys": [
+   "net_capital_gain_from_disposition_amt"
+  ],
+  "labels": [
+   "Net capital gain from the sale of investment property"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_gain_from_disposition_amt",
+  "data_keys": [
+   "net_gain_from_disposition_amt"
+  ],
+  "labels": [
+   "Net gain from the sale of investment property"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.net_gains_to_include_in_income_amt",
+  "data_keys": [
+   "net_gains_to_include_in_income_amt"
+  ],
+  "labels": [
+   "Amount of qualified dividends and net gain from the sale or exchange of investment property you choose to include in investment income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].non_backdoor_rollover_amt",
+  "data_keys": [
+   "non_backdoor_rollover_amt"
+  ],
+  "labels": [
+   "non_backdoor_rollover_amt"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Rollover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.other_investment_expenses_amt",
+  "data_keys": [
+   "other_investment_expenses_amt"
+  ],
+  "labels": [
+   "Other investment expenses not already entered here"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "data_keys": [
+   "py_conv_nontax_amt"
+  ],
+  "labels": [
+   "If you made Roth IRA conversions before ${TAX_YEAR}$, enter your nontaxable basis in those conversions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.py_conversions_nontaxable_amt",
+  "data_keys": [
+   "py_conv_nontax_amt_sp"
+  ],
+  "labels": [
+   "If your spouse made Roth IRA conversions before ${TAX_YEAR}$, enter their nontaxable basis in those conversions"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "Roth basis"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].qcd_amt",
+  "data_keys": [
+   "qcd_amt"
+  ],
+  "labels": [
+   "How much of the amount in 2a above was a Qualified Charitable Distribution (QCD)?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.investment_exp.qual_dividends_in_gross_income_amt",
+  "data_keys": [
+   "qual_dividends_in_gross_income_amt"
+  ],
+  "labels": [
+   "Qualified dividends included in your gross investment income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.is_fssa1099",
+  "data_keys": [
+   "received_fssa1099"
+  ],
+  "labels": [
+   "received_fssa1099"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "data_keys": [
+   "roth_excess_withdrawn_amt"
+  ],
+  "labels": [
+   "Amount of prior year excess Roth IRA contributions withdrawn by the filing deadline"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_excess_withdrawn_amt",
+  "data_keys": [
+   "roth_excess_withdrawn_amt_sp"
+  ],
+  "labels": [
+   "Amount of your spouse's prior year excess Roth IRA contributions withdrawn by the filing deadline"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_ira_amount",
+  "data_keys": [
+   "roth_ira_contributions_primary"
+  ],
+  "labels": [
+   "How much did you contribute to your Roth IRA account(s) for ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_ira_amount",
+  "data_keys": [
+   "roth_ira_contributions_spouse"
+  ],
+  "labels": [
+   "How much did your spouse contribute to their Roth IRA account(s) for ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "data_keys": [
+   "roth_py_excess_cont_amt"
+  ],
+  "labels": [
+   "Enter the excess contributions reported on line 24 of your Form 5329 for ${TAX_YEAR-1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.roth_py_excess_contributions_amt",
+  "data_keys": [
+   "roth_py_excess_cont_amt_sp"
+  ],
+  "labels": [
+   "Enter the excess contributions reported on line 24 of their Form 5329 for ${TAX_YEAR-1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.countries[*].name",
+  "data_keys": [
+   "sch_b_country_name"
+  ],
+  "labels": [
+   "Select the country or countries where you own or control a foreign financial account(s)"
+  ],
+  "question_types": [
+   "SINGLE_CHOICE"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.is_fin_cen_filing_required",
+  "data_keys": [
+   "sch_b_is_fin_cen_filing_required"
+  ],
+  "labels": [
+   "Are you required to file FinCEN Form 114 Report of Foreign Bank and Financial Accounts (FBAR) to report that financial interest or signature authority?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.schedule_b.is_foreign_accounts",
+  "data_keys": [
+   "sch_b_is_foreign_accounts"
+  ],
+  "labels": [
+   "Did you own or control a foreign financial account in ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Investment interest expenses"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.sep_simple_qualified_plan_deductible_amount",
+  "data_keys": [
+   "sep_simple_qualified_plan_deductible_amount_primary"
+  ],
+  "labels": [
+   "Your contribution amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "SimpleSEP Plans"
+  ],
+  "screens": [
+   "Simple/SEP Plans"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.sep_simple_qualified_plan_deductible_amount",
+  "data_keys": [
+   "sep_simple_qualified_plan_deductible_amount_spouse"
+  ],
+  "labels": [
+   "Your spouse's contribution amount"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "SimpleSEP Plans"
+  ],
+  "screens": [
+   "Simple/SEP Plans"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.short_term_capital_gain_loss",
+  "data_keys": [
+   "short_term_loss_carryover"
+  ],
+  "labels": [
+   "Net short-term capital gain or loss"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.is_fssa1099",
+  "data_keys": [
+   "sp_received_fssa1099"
+  ],
+  "labels": [
+   "Did your spouse receive a form SSA-1099 this year?"
+  ],
+  "question_types": [
+   "YES_NO"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "SSA-1099 Input"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.capital_gain_loss.carryover.prior_year.taxable_income",
+  "data_keys": [
+   "taxable_income_tax_year_1_form_1040"
+  ],
+  "labels": [
+   "Taxable income"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "Prior year loss carryover"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "data_keys": [
+   "trad_excess_withdrawn_amt"
+  ],
+  "labels": [
+   "Amount of prior year excess Traditional IRA contributions withdrawn by the filing deadline"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.trad_excess_withdrawn_amt",
+  "data_keys": [
+   "trad_excess_withdrawn_amt_sp"
+  ],
+  "labels": [
+   "Amount of your spouse's prior year excess Traditional IRA contributions withdrawn by the filing deadline"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "data_keys": [
+   "trad_py_excess_cont_amt"
+  ],
+  "labels": [
+   "Enter the excess contributions reported on line 16 of your Form 5329 for ${TAX_YEAR-1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.trad_py_excess_contributions_amt",
+  "data_keys": [
+   "trad_py_excess_cont_amt_sp"
+  ],
+  "labels": [
+   "Enter the excess contributions reported on line 16 of your spouse\u2019s Form 5329 for ${TAX_YEAR-1}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.traditional_ira_amount",
+  "data_keys": [
+   "traditional_ira_contributions_primary"
+  ],
+  "labels": [
+   "How much did you contribute to your traditional IRA account(s) for ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.traditional_ira_amount",
+  "data_keys": [
+   "traditional_ira_contributions_spouse"
+  ],
+  "labels": [
+   "How much did your spouse contribute to their traditional IRA account(s) for ${TAX_YEAR}$?"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "Traditional IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.form_8606.traditional_iras_basis_amt",
+  "data_keys": [
+   "traditional_iras_basis_amt",
+   "traditional_iras_basis_amt2"
+  ],
+  "labels": [
+   "Enter your total basis in traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and earlier years",
+   "Enter your total basis in Traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and prior years"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.form_8606.traditional_iras_basis_amt",
+  "data_keys": [
+   "traditional_iras_basis_amt_sp",
+   "traditional_iras_basis_amt_sp2"
+  ],
+  "labels": [
+   "Enter your spouse's total basis in traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and earlier years",
+   "Enter your spouse's total basis in Traditional, SEP, and SIMPLE IRAs for ${TAX_YEAR-1}$ and prior years"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.dividend_income.f1099div_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_div_form"
+  ],
+  "labels": [
+   "Upload 1099-DIV form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-DIV Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099int_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_int_form"
+  ],
+  "labels": [
+   "Upload 1099-INT form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-INT Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.interest_income.f1099oid_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_oid_form"
+  ],
+  "labels": [
+   "Upload 1099-OID form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Investment income"
+  ],
+  "screens": [
+   "1099-OID Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.error_message",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.file_path",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.ocr_status",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.processed_file_path",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.timestamp_uploaded",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.retirement.f1099r_forms[*].uploaded_document.upload_status",
+  "data_keys": [
+   "upload_1099_r_form"
+  ],
+  "labels": [
+   "Upload 1099-R form"
+  ],
+  "question_types": [
+   "FILE_UPLOAD"
+  ],
+  "sections": [
+   "Retirement income"
+  ],
+  "screens": [
+   "1099-R Info"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.form_staging_data.jobs[*].w2_info.is_retirement_plan",
+  "data_keys": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "labels": [
+   "w2_info_line13_info1",
+   "w2_info_line13_isolated"
+  ],
+  "question_types": [
+   "MULTI_CHOICE"
+  ],
+  "sections": [
+   "Employment"
+  ],
+  "screens": [
+   "W-2 Info consolidated",
+   "W2 - box 13"
+  ],
+  "options": [
+   "is_retirement_plan",
+   "is_third_party_sick_pay",
+   "is_statutory_employee"
+  ],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.year_end_roth_ira_amt",
+  "data_keys": [
+   "year_end_roth_amt"
+  ],
+  "labels": [
+   "Value of your Roth IRAs as of December 31, ${TAX_YEAR}$."
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.year_end_roth_ira_amt",
+  "data_keys": [
+   "year_end_roth_amt_sp"
+  ],
+  "labels": [
+   "Value of your spouse's Roth IRAs as of December 31, ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions"
+  ],
+  "screens": [
+   "ROTH IRA Contributions"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.primary.retirement.plan_contributions.year_end_trad_ira_amt",
+  "data_keys": [
+   "year_end_trad_ira_amt",
+   "year_end_trad_ira_amt2"
+  ],
+  "labels": [
+   "Enter the total value of all your traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$",
+   "Enter the total value of all your Traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ },
+ {
+  "path": "profile.spouse.retirement.plan_contributions.year_end_trad_ira_amt",
+  "data_keys": [
+   "year_end_trad_ira_amt_sp",
+   "year_end_trad_ira_amt_sp2"
+  ],
+  "labels": [
+   "Enter the total value of all your spouse's traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$",
+   "Enter the total value of all your spouse's Traditional, SEP, and SIMPLE IRAs as of December 31, ${TAX_YEAR}$"
+  ],
+  "question_types": [
+   "NUMBER"
+  ],
+  "sections": [
+   "IRA contributions",
+   "Retirement income"
+  ],
+  "screens": [
+   "Traditional IRA basis",
+   "Traditional IRA basis and value"
+  ],
+  "options": [],
+  "kind": "federal"
+ }
+]

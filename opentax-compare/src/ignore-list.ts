@@ -37,7 +37,9 @@ const RULES: IgnoreRule[] = [
   { pattern: `${PERSON}.address.residency_address.county`, reason: "state returns" },
   { pattern: `${PERSON}.address.residency_status`, reason: "state property-tax relief" },
   { pattern: `${PERSON}.residency_info.**`, reason: "state returns" },
-  { pattern: `${PERSON}.elections_and_disallowances.localities.**`, reason: "state campaign fund" },
+  // Not localities.** — localities.federal.refund_applied_from_last_years_tax_refund is a federal payment.
+  { pattern: `${PERSON}.elections_and_disallowances.localities.all_states.**`, reason: "state campaign fund" },
+  { pattern: `${PERSON}.elections_and_disallowances.localities.state_*.**`, reason: "state-specific elections" },
   { pattern: `${PERSON}.affordable_care_act.localities.**`, reason: "state individual mandate" },
   { pattern: `${PERSON}.state_use_tax.**`, reason: "state use tax" },
   { pattern: `${PERSON}.charity.localities.**`, reason: "state refund donations" },
@@ -57,6 +59,15 @@ const RULES: IgnoreRule[] = [
   { pattern: `${PERSON}.retirement.is_fssa1099`, reason: "UI gate" },
   { pattern: `${P}.household.tax_situation_indicators.is_filed_extension_previously`, reason: "extension already filed; no effect on 1040 amounts beyond payments" },
   { pattern: `${PERSON}.affordable_care_act.localities`, reason: "state" },
+
+  // ── Dependents: state-only and non-calculation data ───────────────────────
+  { pattern: `${P}.related_parties[].identification.ssn_social_security_number`, reason: "real SSN is never sent; synthetic SSNs are used" },
+  { pattern: `${P}.related_parties[].**.localities.**`, reason: "state-specific dependent data (school expenses, state ACA, disability)" },
+  { pattern: `${P}.related_parties[].other_state_adjustments_or_info.**`, reason: "state" },
+  { pattern: `${P}.related_parties[].affordable_care_act.**`, reason: "state individual mandate coverage" },
+  { pattern: `${P}.related_parties[].dependent_info.qualifiers.trump_account.**`, reason: "Form 4547 account election; no 1040 calculation effect" },
+  { pattern: `${P}.form_staging_data.dependent_ip_pins[].**`, reason: "dependent IP PINs (e-file identity only; PINs are never sent)" },
+  { pattern: `${P}.flow.misc.is_dependent_ip_pin`, reason: "UI gate" },
 
   // ── Issuer metadata that OpenTax does not need for the calculation ────────
   { pattern: `${P}.form_staging_data.**.input_form_addressing_info.issuer.address.**`, reason: "issuer address (W-2 issuer address is mapped)" },

@@ -33,10 +33,19 @@ export function isEmpty(value: Json): boolean {
   return false;
 }
 
+/** One segment: `*` matches any segment; `state_*` matches by prefix glob. */
+function segmentMatches(segment: string, pattern: string): boolean {
+  if (pattern === "*") return true;
+  if (!pattern.includes("*")) return pattern === segment;
+  const re = new RegExp("^" + pattern.split("*").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^.]*") + "$");
+  return re.test(segment);
+}
+
 /**
  * Glob match for generic paths. `*` matches one segment, `**` matches any
- * number of segments (including zero). Segments are split on "." so
- * "jobs[]" is one segment.
+ * number of segments (including zero), and `*` inside a segment is a
+ * wildcard within it (`state_*`). Segments are split on "." so "jobs[]" is
+ * one segment.
  */
 export function matchesPattern(path: string, pattern: string): boolean {
   const p = path.split(".");
@@ -48,7 +57,7 @@ export function matchesPattern(path: string, pattern: string): boolean {
       return false;
     }
     if (i === p.length) return false;
-    if (q[j] !== "*" && q[j] !== p[i]) return false;
+    if (!segmentMatches(p[i], q[j])) return false;
     return go(i + 1, j + 1);
   };
   return go(0, 0);
