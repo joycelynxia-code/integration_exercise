@@ -1,3 +1,0 @@
-[submodule "opentax-compare/vendor/opentax"]
-	path = opentax-compare/vendor/opentax
-	url = https://github.com/filedcom/opentax.git
