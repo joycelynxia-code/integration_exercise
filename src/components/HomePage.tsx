@@ -71,6 +71,10 @@ const HomePage = ({
 
         <div className="sidebar__spacer" />
 
+        <button type="button" className="sidebar__logout" onClick={onFileTaxes}>
+          Go to april
+        </button>
+
         <button type="button" className="sidebar__logout" onClick={onLogout}>
           <LogoutIcon />
           Log out

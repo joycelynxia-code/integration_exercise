@@ -557,8 +557,10 @@ const TaxQuestionnaireTab = ({
   }
 
   if (!consented) {
+
     return (
       <div className="questionnaire">
+ 
         <div className="card questionnaire__question">
           <h3>Before you start</h3>
           <p className="questionnaire__helper">
@@ -589,6 +591,15 @@ const TaxQuestionnaireTab = ({
 
   return (
     <div className="questionnaire">
+      <button
+            type="button"
+            className="landing__cta questionnaire__submit"
+            onClick={onFileTaxes}
+            // disabled={!isFilingReady}
+          >
+            {/* {isFilingReady ? "Finish filing here" : "Setting up…"} */}
+            april
+          </button>
       {error && <p className="home__error">{error}</p>}
 
       {sections.length > 0 && (
@@ -681,17 +692,6 @@ const TaxQuestionnaireTab = ({
           </button>
         </div>
       )}
-
-
-
-          {/* <button
-            type="button"
-            className="landing__cta questionnaire__submit"
-            onClick={onFileTaxes}
-            disabled={!isFilingReady}
-          >
-            go to april
-          </button> */}
 
 
 

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">April WebView</string>
+    <string name="email_hint">Test user email (userId)</string>
+    <string name="start_filing">Start filing</string>
+    <string name="fetching_code">Requesting user auth code…</string>
+    <string name="email_required">Enter an email first.</string>
+    <string name="fetch_failed">Could not get an auth code: %1$s\n\nIs `npm run dev` running and did you run `adb reverse tcp:3000 tcp:3000`?</string>
+    <string name="april_exited">april exited</string>
+    <string name="repro_wrap_content">Repro: WebView inside ScrollView (wrap_content height)</string>
+    <string name="partial_screen">WebView in part of the screen (native panel on top)</string>
+    <string name="host_app_panel">Host app content\n(native view; the WebView fills the rest of the screen)</string>
+    <string name="select_file">Select file</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_from_library">Choose from library</string>
+</resources>

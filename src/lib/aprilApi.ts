@@ -7,7 +7,7 @@
 // other endpoint can be called directly from the client using the
 // tokens those exchanges return.
 
-const APRIL_API_BASE = "https://public-sandbox.getapril.com/";
+const APRIL_API_BASE = "https://public.getapril.com/";
 
 interface ApiStatus {
   code: string;
